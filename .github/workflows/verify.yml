@@ -1,0 +1,24 @@
+name: Verify Formal Philosophy & Books
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & Lean 4 toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build & verify Lean 4 proofs
+        run: lake build
+
+      - name: Audit axioms & check generated treatises are in sync
+        run: python3 scripts/build_book.py --check

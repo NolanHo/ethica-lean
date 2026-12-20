@@ -1,0 +1,6 @@
+name = "ethica-lean"
+version = "0.1.0"
+defaultTargets = ["Ethica"]
+
+[[lean_lib]]
+name = "Ethica"
