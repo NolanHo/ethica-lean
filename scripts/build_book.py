@@ -4,13 +4,11 @@ Literate Formal Philosophy Compiler (`scripts/build_book.py`)
 =============================================================
 Single Source of Truth: Lean 4 files under `Ethica/`.
 
-1. Parses all `/- @entry ... @end -/` metadata blocks from Lean source files.
-2. Runs `lake env lean --stdin` to machine-verify every referenced declaration
-   (`#check` + `#print axioms`) and rejects any occurrence of `sorryAx`.
-3. Compiles human-readable bilingual philosophical prose books (`book/zh/`, `book/en/`)
-   with collapsible Lean verification cards, plus a full system dependency DAG
-   in `book/BLUEPRINT.md`.
-4. Supports `--check` for CI drift detection.
+Two-layer readability design:
+  - Main prose (visible to everyone): zero logical symbols, zero code identifiers—
+    just a crisp thesis, an everyday example, and plain-language reasoning.
+  - Verification card (collapsible): formal statement, live `#print axioms` audit,
+    dependency chain, and Lean 4 source proof.
 """
 
 from __future__ import annotations
@@ -34,43 +32,43 @@ VOLUMES = [
     (
         "I",
         "vol1-epistemology.md",
-        "第一卷：可错论认知哲学",
-        "Volume I: Fallibilist Epistemology",
-        "在吸收 Gettier、Fitch 与 Williamson 等历史反例的教训后，以模态安全条件重构知识，证明有限主体的认知谦逊与真实证据更新律。",
-        "Responding to Gettier, Fitch, and Williamson, this volume rebuilds knowledge on Modal Safety, proving principled epistemic humility and truthful evidence growth.",
+        "第一卷：我们凭什么说自己“知道”？",
+        "Volume I: What Does It Mean to Truly Know?",
+        "从一块停摆的钟说起：为什么“恰好猜对”不算知识？如果人永远无法保证自己绝不出错，我们又该如何稳步接近真相？这一卷不靠空泛口号，而是用四步清晰的推理，把“可靠知识”“认知谦逊”和“证据成长”搭成一个站得住脚的起点。",
+        "Starting from a stopped clock: why doesn't a lucky guess count as knowledge? If finite minds can never guarantee infallibility, how do we steadily approach truth? Four clear steps build a grounded account of reliable knowledge, humility, and evidence.",
     ),
     (
         "II",
         "vol2-ethics.md",
-        "第二卷：公理化尊严伦理学",
-        "Volume II: Axiomatic Dignity Ethics",
-        "遵循休谟铡刀的界限，显式声明尊严底线与繁荣门槛公理，以词典式规范排序阻断帕菲特厌恶结论，并以二元偏好序保障违约后的补救义务。",
-        "Respecting Hume's Guillotine, this volume explicitly declares dignity and flourishing axioms that block Parfit's Repugnant Conclusion while preserving coherent remedial duties.",
+        "第二卷：怎样的世界才算“更好”？",
+        "Volume II: What Makes One World Better Than Another?",
+        "事实不能自动决定对错，所以我们坦诚地把两条基本价值摆在桌面：每个人的基本尊严不可牺牲，生命的充实质量不能被廉价的数量稀释。在这一卷里，你会看到这两条朴素原则如何堵住功利主义最危险的漏洞，并在人类犯错后依然给出可行的补救方向。",
+        "Facts alone cannot settle right from wrong, so we place two foundational values in the open: no individual's dignity may be traded away, and genuine flourishing cannot be diluted by sheer headcount. See how these rules block utilitarian traps and keep moral repair coherent after mistakes.",
     ),
     (
         "III",
         "vol3-epistemic-ethics.md",
-        "第三卷：认知伦理学——不确定性下的责任行动",
-        "Volume III: Epistemic Ethics — Responsible Action Under Uncertainty",
-        "将第一卷的有限认知模型与第二卷的尊严底线约束融为一体，推导出不确定性下的谨慎原则、故意无知不可免责定理与理性对话的认知协同律。",
-        "Synthesizing fallibilist epistemology and dignity ethics to prove precautionary duties under uncertainty, the culpability of willful ignorance, and the epistemic synergy of honest dialogue.",
+        "第三卷：看不清未来时，人该怎么负责任地行动？",
+        "Volume III: How Should We Act When We Cannot Be Certain?",
+        "现实世界里，我们几乎总是在信息不全的时候做决定。当第一卷的“有限认知”遇上第二卷的“尊严底线”，三条极富现实力量的结论自然浮现：面对严重风险时的谨慎、对“故意装不知道”的追责，以及为什么诚实对话比单打独斗更接近真相。",
+        "In real life we almost always act under incomplete information. When Volume I's bounded knowledge meets Volume II's dignity boundary, three practical laws follow: precaution under severe risk, accountability for willful ignorance, and why honest dialogue brings us closer to truth.",
     ),
     (
         "A",
         "appendix-audits.md",
-        "附录：哲学史公理检验",
-        "Appendix: Historical Audits",
-        "以 Lean 4 对柏拉图 JTB、菲奇可知性悖论、KK 原理、休谟铡刀、齐硕姆悖论、帕菲特厌恶结论与康德普遍法则进行机械检验，阐明本体系公理选型的历史动因。",
-        "Machine-checked audits of landmark arguments—Gettier, Fitch, Williamson, Hume, Chisholm, Parfit, and Kant—motivating the design choices of Volumes I–III.",
+        "附录：历史上七个著名的思想陷阱",
+        "Appendix: Seven Classic Traps in the History of Philosophy",
+        "为什么要建立前面三卷的体系？因为过去两千多年里，许多听起来天经地义的哲学直觉，一经严格检验就会崩塌。这里收录了七个最经典的历史思想实验——从停摆的钟到休谟的“是与应当”，再到康德的虚假承诺——它们正是前面三卷的出发点。",
+        "Why build the system in Volumes I–III? Because across two millennia, several seemingly obvious intuitions break down under rigorous inspection. These seven classic thought experiments—from Gettier's clock to Hume's gap and Kant's false promise—motivate every design choice above.",
     ),
 ]
 
 KIND_META = {
-    "axiom": ("公理", "Axiom", "⚖️"),
-    "definition": ("定义", "Definition", "📐"),
-    "theorem": ("定理", "Theorem", "✅"),
-    "refutation": ("反证", "Refutation", "🛡️"),
-    "tension": ("公理张力", "Tension", "⚡"),
+    "axiom": ("出发点", "Starting Principle", "⚖️"),
+    "definition": ("核心概念", "Core Concept", "📐"),
+    "theorem": ("推论", "Conclusion", "✅"),
+    "refutation": ("反例检验", "Counterexample", "🛡️"),
+    "tension": ("悖论警示", "Paradox", "⚡"),
 }
 
 
@@ -83,10 +81,12 @@ class Entry:
     depends: List[str]
     title_zh: str
     title_en: str
-    statement_zh: str
-    statement_en: str
-    commentary_zh: str
-    commentary_en: str
+    thesis_zh: str
+    thesis_en: str
+    prose_zh: str
+    prose_en: str
+    formal_zh: str
+    formal_en: str
     rel_path: str
     line_no: int
     code_snippet: str = ""
@@ -128,8 +128,10 @@ def parse_entry_block(body: str, rel_path: str, line_no: int, snippet: str) -> E
 
     required = [
         "id", "kind", "volume", "lean_name",
-        "title_zh", "title_en", "statement_zh", "statement_en",
-        "commentary_zh", "commentary_en",
+        "title_zh", "title_en",
+        "thesis_zh", "thesis_en",
+        "prose_zh", "prose_en",
+        "formal_zh", "formal_en",
     ]
     for r in required:
         if r not in data:
@@ -143,10 +145,12 @@ def parse_entry_block(body: str, rel_path: str, line_no: int, snippet: str) -> E
         depends=deps,
         title_zh=data["title_zh"],
         title_en=data["title_en"],
-        statement_zh=data["statement_zh"],
-        statement_en=data["statement_en"],
-        commentary_zh=data["commentary_zh"],
-        commentary_en=data["commentary_en"],
+        thesis_zh=data["thesis_zh"],
+        thesis_en=data["thesis_en"],
+        prose_zh=data["prose_zh"],
+        prose_en=data["prose_en"],
+        formal_zh=data["formal_zh"],
+        formal_en=data["formal_en"],
         rel_path=rel_path,
         line_no=line_no,
         code_snippet=snippet,
@@ -183,7 +187,6 @@ def load_entries() -> List[Entry]:
         for m in ENTRY_BLOCK_RE.finditer(text):
             line_no = text[: m.start()].count("\n") + 1
             body = m.group(1)
-            # Peek lean_name for snippet extraction
             nm = re.search(r"^lean_name:\s*(.+)$", body, re.MULTILINE)
             lean_name = nm.group(1).strip() if nm else ""
             snippet = extract_snippet(text, m.end(), lean_name) if lean_name else ""
@@ -241,69 +244,122 @@ def verify_with_lean(entries: List[Entry]) -> None:
 
 def format_axioms_badge(e: Entry, lang: str) -> str:
     if e.kind in ("axiom", "definition"):
-        return "显式形式定义 / 公理（已通过类型检查）" if lang == "zh" else "Explicit formal definition/axiom (type-checked)"
+        return "显式公理 / 概念定义（已通过 Lean 4 类型检查）" if lang == "zh" else "Explicit axiom/definition (Lean 4 type-checked)"
     if not e.axioms:
         return "纯构造性证明（零经典公理、零 sorry）" if lang == "zh" else "Purely constructive (zero classical axioms, zero sorry)"
     ax_str = ", ".join(f"`{a}`" for a in e.axioms)
     return f"依赖 Lean 标准公理：{ax_str}（零 sorry）" if lang == "zh" else f"Depends on Lean axioms: {ax_str} (zero sorry)"
 
 
+def render_entry_block(e: Entry, lang: str, rel_prefix: str = "../..") -> List[str]:
+    k_zh, k_en, icon = KIND_META.get(e.kind, (e.kind, e.kind, "•"))
+    k_label = k_zh if lang == "zh" else k_en
+    etitle = e.title_zh if lang == "zh" else e.title_en
+    ethesis = e.thesis_zh if lang == "zh" else e.thesis_en
+    eprose = e.prose_zh if lang == "zh" else e.prose_en
+    eformal = e.formal_zh if lang == "zh" else e.formal_en
+    deps_str = ", ".join(f"`{d}`" for d in e.depends) if e.depends else ("无（起点）" if lang == "zh" else "None (foundational)")
+    ax_badge = format_axioms_badge(e, lang)
+
+    out: List[str] = []
+    out.append(f"## {e.id} · {etitle}")
+    out.append("")
+    out.append(f"> **{ethesis}**")
+    out.append("")
+    out.append(eprose)
+    out.append("")
+    summary = (
+        f"🔬 展开查看：严格形式化表述与 Lean 4 机检证明（{icon} {k_label} · 零 sorry）"
+        if lang == "zh"
+        else f"🔬 Inspect formal statement & Lean 4 machine-checked proof ({icon} {k_label} · 0 sorry)"
+    )
+    out.append("<details>")
+    out.append(f"<summary>{summary}</summary>")
+    out.append("")
+    out.append(f"- **{'形式化陈述' if lang == 'zh' else 'Formal Statement'}**：{eformal}")
+    out.append(f"- **{'Lean 标识符' if lang == 'zh' else 'Lean Identifier'}**：`{e.lean_name}`")
+    out.append(f"- **{'逻辑前置依赖' if lang == 'zh' else 'Logical Dependencies'}**：{deps_str}")
+    out.append(f"- **{'公理审计' if lang == 'zh' else 'Axiom Audit'}**：{ax_badge}")
+    out.append(f"- **{'源码位置' if lang == 'zh' else 'Source'}**：[`{e.rel_path}#L{e.line_no}`]({rel_prefix}/{e.rel_path}#L{e.line_no})")
+    if e.code_snippet:
+        out.append("")
+        out.append("```lean")
+        out.append(e.code_snippet)
+        out.append("```")
+    out.append("</details>")
+    out.append("")
+    return out
+
+
 def render_volume(vol_meta: Tuple[str, str, str, str, str, str], entries: List[Entry], lang: str) -> str:
-    vol_id, _, title_zh, title_en, intro_zh, intro_en = vol_meta
+    _, _, title_zh, title_en, intro_zh, intro_en = vol_meta
     title = title_zh if lang == "zh" else title_en
     intro = intro_zh if lang == "zh" else intro_en
 
     out: List[str] = [
-        f"<!-- AUTO-GENERATED by scripts/build_book.py from Ethica/*.lean — DO NOT EDIT DIRECTLY -->",
+        "<!-- AUTO-GENERATED by scripts/build_book.py from Ethica/*.lean — DO NOT EDIT DIRECTLY -->",
         "",
         f"# {title}",
         "",
-        f"> {intro}",
+        intro,
         "",
-        ("---" if lang == "zh" else "---"),
+        "---",
         "",
     ]
 
     for e in entries:
-        k_zh, k_en, icon = KIND_META.get(e.kind, (e.kind, e.kind, "•"))
-        k_label = k_zh if lang == "zh" else k_en
-        etitle = e.title_zh if lang == "zh" else e.title_en
-        estmt = e.statement_zh if lang == "zh" else e.statement_en
-        ecomm = e.commentary_zh if lang == "zh" else e.commentary_en
-        deps_str = ", ".join(f"`{d}`" for d in e.depends) if e.depends else ("无（基础节点）" if lang == "zh" else "None (foundational)")
-        ax_badge = format_axioms_badge(e, lang)
+        out.extend(render_entry_block(e, lang, rel_prefix="../.."))
 
-        out.append(f"## {icon} {e.id} · {etitle}")
-        out.append("")
-        if lang == "zh":
-            out.append(f"**【{k_label}】** {estmt}")
-        else:
-            out.append(f"**[{k_label}]** {estmt}")
-        out.append("")
-        out.append(ecomm)
-        out.append("")
-        summary = (
-            f"✅ Lean 4 机检通过 · `{e.lean_name}` · 前置依赖：{deps_str}"
-            if lang == "zh"
-            else f"✅ Lean 4 Verified · `{e.lean_name}` · Depends on: {deps_str}"
-        )
-        out.append("<details>")
-        out.append(f"<summary>{summary}</summary>")
-        out.append("")
-        out.append(f"- **{'公理审计' if lang == 'zh' else 'Axiom Audit'}**：{ax_badge}")
-        out.append(f"- **{'源码位置' if lang == 'zh' else 'Source'}**：[`{e.rel_path}#L{e.line_no}`](../../{e.rel_path}#L{e.line_no})")
-        if e.code_snippet:
-            out.append("")
-            out.append("```lean")
-            out.append(e.code_snippet)
-            out.append("```")
-        out.append("</details>")
-        out.append("")
-
-    nav_back = "[← 返回中文目录](README.md) · [查看全体系依赖蓝图](../BLUEPRINT.md)" if lang == "zh" else "[← Back to English Table of Contents](README.md) · [View System Blueprint](../BLUEPRINT.md)"
+    nav_back = (
+        "[← 返回中文目录](README.md) · [一页通读全书](FULL_BOOK.md) · [查看全体系依赖蓝图](../BLUEPRINT.md)"
+        if lang == "zh"
+        else "[← Back to Table of Contents](README.md) · [Read Complete Book](FULL_BOOK.md) · [View System Blueprint](../BLUEPRINT.md)"
+    )
     out.append("---")
     out.append(nav_back)
     out.append("")
+    return "\n".join(out)
+
+
+def render_full_book(by_vol: Dict[str, List[Entry]], lang: str) -> str:
+    if lang == "zh":
+        out = [
+            "<!-- AUTO-GENERATED by scripts/build_book.py -->",
+            "",
+            "# Ethica：一本写给普通人读、并由计算机验证的哲学小书",
+            "",
+            "你不需要懂任何数学符号或编程语言就能读完这本书。正文只讲清日常语言里能听懂的道理；如果你对某一条结论的严密性产生怀疑，随时可以点开它下方的折叠卡片，查看零 `sorry` 的 Lean 4 机器证明。",
+            "",
+            "[分卷目录](README.md) · [English Complete Book](../en/FULL_BOOK.md) · [全体系依赖蓝图](../BLUEPRINT.md)",
+            "",
+            "---",
+            "",
+        ]
+    else:
+        out = [
+            "<!-- AUTO-GENERATED by scripts/build_book.py -->",
+            "",
+            "# Ethica: A Readable Philosophy Book Verified by Machine",
+            "",
+            "No logic notation or programming background is required to read this book. Every section is written in plain prose; whenever you want to inspect the deductive skeleton, expand the verification card underneath to see the zero-`sorry` Lean 4 proof.",
+            "",
+            "[Chapter Index](README.md) · [中文通读版](../zh/FULL_BOOK.md) · [System Blueprint](../BLUEPRINT.md)",
+            "",
+            "---",
+            "",
+        ]
+
+    for vmeta in VOLUMES:
+        vid, _, title_zh, title_en, intro_zh, intro_en = vmeta
+        out.append(f"# {title_zh if lang == 'zh' else title_en}")
+        out.append("")
+        out.append(intro_zh if lang == "zh" else intro_en)
+        out.append("")
+        for e in by_vol.get(vid, []):
+            out.extend(render_entry_block(e, lang, rel_prefix="../.."))
+        out.append("---")
+        out.append("")
+
     return "\n".join(out)
 
 
@@ -316,47 +372,45 @@ def render_book_index(entries: List[Entry], lang: str) -> str:
         lines = [
             "<!-- AUTO-GENERATED by scripts/build_book.py -->",
             "",
-            "# Ethica（形式化哲学专著 · 中文版）",
+            "# Ethica（中文可读版）",
             "",
-            "> 本书由 Lean 4 形式化源码自动编译生成。正文以纯自然语言呈现哲学概念、公理取舍与核心命题；每一条结论背后均附有可展开的 **Lean 4 机检证明与公理审计卡片**。",
+            "> **阅读提示**：全书正文采用零符号日常语言编写，像一本哲学小册子一样从头读起即可；每条结论下方都折叠着对应的 **Lean 4 机器证明与公理审计**，随时按需展开。",
             "",
-            "[English Edition](../en/README.md) · [全体系依赖蓝图 (Mermaid DAG)](../BLUEPRINT.md) · [返回仓库首页](../../README.zh-CN.md)",
+            "👉 **[一页通读全书（推荐）](FULL_BOOK.md)** · [English Edition](../en/README.md) · [全体系依赖蓝图](../BLUEPRINT.md) · [返回首页](../../README.zh-CN.md)",
             "",
             "## 目录",
             "",
         ]
         for vid, fname, tzh, _, izh, _ in VOLUMES:
             cnt = len(by_vol.get(vid, []))
-            lines.append(f"### [{tzh}]({fname})（{cnt} 条机检节点）")
+            lines.append(f"### [{tzh}]({fname})（{cnt} 节）")
             lines.append("")
             lines.append(izh)
             lines.append("")
             for e in by_vol.get(vid, []):
-                k_zh, _, icon = KIND_META.get(e.kind, (e.kind, e.kind, "•"))
-                lines.append(f"- {icon} **{e.id}**（{k_zh}）：[{e.title_zh}]({fname})")
+                lines.append(f"- **{e.id}** · [{e.title_zh}]({fname})")
             lines.append("")
     else:
         lines = [
             "<!-- AUTO-GENERATED by scripts/build_book.py -->",
             "",
-            "# Ethica — A Machine-Verified Philosophical Treatise (English Edition)",
+            "# Ethica — Readable Philosophy Edition (English)",
             "",
-            "> Auto-compiled from machine-checked Lean 4 sources. Read it as a self-contained philosophical treatise in plain prose; expand any proposition's verification card to inspect its Lean 4 proof and axiom audit.",
+            "> **How to read**: Every main section is written in plain prose with zero symbolic jargon. Expand any section's collapsible card to inspect the exact **Lean 4 proof and axiom audit**.",
             "",
-            "[简体中文版](../zh/README.md) · [System Dependency Blueprint (Mermaid DAG)](../BLUEPRINT.md) · [Repository Home](../../README.md)",
+            "👉 **[Read the Complete Book on One Page](FULL_BOOK.md)** · [简体中文版](../zh/README.md) · [System Blueprint](../BLUEPRINT.md) · [Repository Home](../../README.md)",
             "",
             "## Table of Contents",
             "",
         ]
         for vid, fname, _, ten, _, ien in VOLUMES:
             cnt = len(by_vol.get(vid, []))
-            lines.append(f"### [{ten}]({fname}) ({cnt} verified nodes)")
+            lines.append(f"### [{ten}]({fname}) ({cnt} sections)")
             lines.append("")
             lines.append(ien)
             lines.append("")
             for e in by_vol.get(vid, []):
-                _, k_en, icon = KIND_META.get(e.kind, (e.kind, e.kind, "•"))
-                lines.append(f"- {icon} **{e.id}** ({k_en}): [{e.title_en}]({fname})")
+                lines.append(f"- **{e.id}** · [{e.title_en}]({fname})")
             lines.append("")
     return "\n".join(lines)
 
@@ -377,10 +431,10 @@ def render_blueprint(entries: List[Entry]) -> str:
     ]
 
     vol_names = {
-        "A": 'subgraph AUD["Appendix: Historical Audits (Motivation)"]',
-        "I": 'subgraph VOL1["Volume I: Fallibilist Epistemology"]',
-        "II": 'subgraph VOL2["Volume II: Axiomatic Dignity Ethics"]',
-        "III": 'subgraph VOL3["Volume III: Epistemic Ethics (Synthesis)"]',
+        "A": 'subgraph AUD["Appendix: Historical Thought Experiments"]',
+        "I": 'subgraph VOL1["Vol. I: What Does It Mean to Know?"]',
+        "II": 'subgraph VOL2["Vol. II: What Makes a World Better?"]',
+        "III": 'subgraph VOL3["Vol. III: Responsible Action Under Uncertainty"]',
     }
     by_vol: Dict[str, List[Entry]] = {}
     for e in entries:
@@ -398,12 +452,10 @@ def render_blueprint(entries: List[Entry]) -> str:
             lines.append(f'    {node_id(e.id)}["{label}"]')
         lines.append("  end")
 
-    # Explicit deductive edges from `@entry depends`
     for e in entries:
         for dep in e.depends:
             lines.append(f"  {node_id(dep)} --> {node_id(e.id)}")
 
-    # Motivational edges from historical audits to constructive axioms/definitions (dashed)
     motivational_links = [
         ("A1", "D1.1"),
         ("A2", "E1.3"),
@@ -427,7 +479,7 @@ def render_blueprint(entries: List[Entry]) -> str:
     ])
 
     for e in entries:
-        k_zh, k_en, icon = KIND_META.get(e.kind, (e.kind, e.kind, "•"))
+        _, k_en, icon = KIND_META.get(e.kind, (e.kind, e.kind, "•"))
         if e.kind in ("axiom", "definition"):
             ax_cell = "Type-checked def/axiom"
         elif not e.axioms:
@@ -475,6 +527,8 @@ def main() -> None:
     outputs: Dict[Path, str] = {}
     outputs[BOOK_DIR / "zh" / "README.md"] = render_book_index(entries, "zh")
     outputs[BOOK_DIR / "en" / "README.md"] = render_book_index(entries, "en")
+    outputs[BOOK_DIR / "zh" / "FULL_BOOK.md"] = render_full_book(by_vol, "zh")
+    outputs[BOOK_DIR / "en" / "FULL_BOOK.md"] = render_full_book(by_vol, "en")
     outputs[BOOK_DIR / "BLUEPRINT.md"] = render_blueprint(entries)
 
     for vmeta in VOLUMES:

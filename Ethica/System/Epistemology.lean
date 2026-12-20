@@ -1,14 +1,7 @@
 /-
   Ethica.System.Epistemology
-  =====================================
+  ===========================
   Volume I of the Constructive System: Fallibilist & Safety-Based Epistemology.
-
-  Responding to Gettier (A1), Fitch (A2), and Williamson (A3), this volume builds
-  a positive epistemic framework for finite rational agents:
-    - Knowledge is defined via Modal Safety (reliable across nearby worlds), not fragile JTB.
-    - Closeness of worlds is reflexive & symmetric, NOT forced to be transitive,
-      yielding a rigorous foundation for Epistemic Humility (Fallibilism).
-    - Public truthful evidence updates strictly refine epistemic precision without losing truth.
 -/
 
 import Ethica.Core.Modal
@@ -25,22 +18,26 @@ kind: definition
 volume: I
 lean_name: Ethica.System.SafeKnowledge
 depends: []
-title_zh: 安全知识（模态安全条件）
-title_en: Safe Knowledge (Modal Safety Condition)
-statement_zh: 给定刻画“环境/感官相近性”的自反关系 `Close`，主体在现实世界 `w` 对命题 `p` 拥有“安全知识”，当且仅当：主体在 `w` 相信 `p`，且在所有与 `w` 相近的可能世界 `v` 中，凡主体相信 `p` 时，`p` 皆为真。
-statement_en: Given a reflexive closeness relation `Close` over possible worlds, an agent has Safe Knowledge of `p` at world `w` iff the agent believes `p` at `w` and, in every world `v` close to `w`, whenever the agent believes `p`, `p` holds.
-commentary_zh: |
-  哲学史上的 Gettier 反例（见附录 A1）表明，“被证成的真信念（JTB）”无法抵御认知运气：
-  一块停摆的钟在正午恰好指向十二点，主体虽偶然持有一个真信念，却并不构成知识。
+title_zh: 知道一件事，不只是这一次恰好猜对
+title_en: Knowing Means More Than Guessing Right Once
+thesis_zh: 真正的知识不是在眼下碰巧答对，而是即便换到稍有差异的相近处境里，你的判断依然不会出错。
+thesis_en: Genuine knowledge is not getting lucky once; it is holding a belief that would not easily have been wrong in closely similar situations.
+prose_zh: |
+  想象你抬头看客厅的挂钟，指针指在十二点整，于是你相信“现在是中午十二点”。凑巧的是，眼下确实是十二点——但这块钟其实昨天午夜就已经停了。
 
-  因此，本体系摒弃 JTB，而以“模态安全（Safety）”重构知识概念：
-  真正的知识不仅在现实世界为真，更要求在所有与现实相近的可能世界中亦不致陷入错误。
-commentary_en: |
-  Gettier's counterexamples (Appendix A1) show that Justified True Belief is vulnerable to epistemic luck:
-  a stopped clock happens to tell the right time twice a day, yet reading it does not yield knowledge.
+  你相信它是十二点，它也确实是十二点，你还有充分理由信任客厅的挂钟。可大多数人都会直觉地摇头：你并不算真正“知道”现在几点，你只是刚好撞上了十二点。
 
-  Our system replaces JTB with Modal Safety: genuine knowledge requires not merely getting things right
-  in the actual world, but being reliable across all nearby worlds where the agent holds the same belief.
+  为什么？因为只要你早一分钟或晚一分钟抬头，你还是会看到指针指着十二点、还是会相信现在是十二点，但那时你就错了。
+
+  因此，我们重新刻画“知识”：只有当一种判断不仅在此时此刻为真，而且在周围相近的情境下也足够可靠、不会轻易出错时，它才配得上被称为**可靠的知识**。
+prose_en: |
+  Imagine glancing at a wall clock that reads 12:00 and believing it is noon. By sheer coincidence, it actually is noon—yet the clock stopped twelve hours ago.
+
+  Your belief is true, and you had an ordinary reason to trust the clock. Still, you do not really *know* the time: had you looked a minute earlier or later, you would have formed the exact same belief and been wrong.
+
+  We therefore define **Safe Knowledge** around stability: a belief counts as knowledge only when it would still be right across all closely similar situations, not just by accident right now.
+formal_zh: 给定刻画“处境相近性”的自反关系 `Close`，主体在现实世界 `w` 对命题 `p` 拥有安全知识，当且仅当主体在 `w` 相信 `p`，且对一切与 `w` 相近的世界 `v`，凡主体相信 `p` 必有 `p v`。
+formal_en: Given a reflexive closeness relation `Close`, an agent has `SafeKnowledge` of `p` at `w` iff `Bel p w` and for every `v` with `Close w v`, `Bel p v → p v`.
 @end
 -/
 
@@ -61,17 +58,20 @@ kind: theorem
 volume: I
 lean_name: Ethica.System.safe_knowledge_is_factive
 depends: [D1.1]
-title_zh: 安全知识必然为真（真理性定理）
-title_en: Safe Knowledge Is Necessarily Factive
-statement_zh: 凡构成安全知识的信念，在现实世界必然为真：`SafeKnowledge F Bel p w → p w`。
-statement_en: Any belief qualifying as Safe Knowledge is necessarily true in the actual world.
-commentary_zh: |
-  即便我们在定义安全知识时没有显式把“p 在当前世界为真”单独列成独立条款，
-  只要“现实世界与自身相近”（自反性），安全条件便自动推导出知识的真理性。
-  换言之，可靠性天然包含真实性。
-commentary_en: |
-  Even without stipulating `p w` as a separate conjunct, reflexivity of closeness ensures that
-  modal safety automatically entails factivity: genuine reliability entails truth.
+title_zh: 凡是真正的知识，必然是真的
+title_en: What You Truly Know Cannot Be False
+thesis_zh: 只要一种判断满足“在相近处境中稳定可靠”，它所指向的事实就必然在现实中成立。
+thesis_en: If a belief is stable across all situations close to reality, then it must be true in reality itself.
+prose_zh: |
+  人们常说“我以为我知道，后来发现弄错了”——严格来说，那不是“曾经是知识后来变假了”，而是它从一开始就只是误信。
+
+  按照上一节对可靠知识的刻画，我们甚至不需要把“必须为真”硬塞成一条额外规定：因为眼前的现实本身就是离现实最近的情况。既然你在一切相近处境里都不会错，你在现实此刻自然也不会错。可靠自然蕴含真实。
+prose_en: |
+  When we say "I thought I knew, but I was wrong," what failed wasn't knowledge turning false—it was a belief that was never knowledge in the first place.
+
+  Because reality is trivially close to itself, reliability across all nearby situations automatically guarantees truth right here and now. Reliability entails truth.
+formal_zh: 对任意满足自反性的安全框架，安全知识必然满足真理性：`SafeKnowledge F Bel p w → p w`。
+formal_en: On any reflexive safety frame, `SafeKnowledge F Bel p w → p w`.
 @end
 -/
 theorem safe_knowledge_is_factive {W : Type u} (F : SafetyFrame W)
@@ -87,17 +87,20 @@ kind: theorem
 volume: I
 lean_name: Ethica.System.safe_knowledge_excludes_lucky_guess
 depends: [D1.1]
-title_zh: 安全知识排斥“认知运气”
-title_en: Safe Knowledge Excludes Epistemic Luck
-statement_zh: 如果在某个与现实相近的可能世界中，主体依然相信 `p` 但 `p` 为假（即该信念仅凭认知运气而在现实中为真），则该信念在现实世界中不构成安全知识。
-statement_en: If there is a nearby world where the agent still believes `p` while `p` is false, the belief cannot be Safe Knowledge even if `p` happens to be true.
-commentary_zh: |
-  本定理从定义结构上排除了 Gettier 式的认知运气：
-  在停摆之钟的情境中，只需时间微移便存在一个与现实相近的世界，主体依据同一视觉经验仍相信正午，而命题已为假。
-  因此，仅靠偶然吻合获得的真信念被本体系严格归为非知识。
-commentary_en: |
-  This theorem formally seals the Gettier loophole: if a slight perturbation produces a false belief,
-  the actual belief is disqualified as lucky coincidence rather than knowledge.
+title_zh: 靠运气蒙对，永远不算知识
+title_en: A Lucky Guess Never Counts as Knowledge
+thesis_zh: 哪怕你此刻碰巧说对了答案，只要稍有风吹草动就会跟着出错，这种信念就绝不是知识。
+thesis_en: Even if your belief happens to match the facts today, the mere presence of a nearby mistake disqualifies it as knowledge.
+prose_zh: |
+  在投资、占卜或盲猜选择题里，人经常因为押对了结果，就误以为自己掌握了规律。
+
+  这条推论把“结果恰好正确”和“真正知道”一刀切开：只要在稍微不同的相近情境中，你的同一套判断方式就会把你带进错误，那你此刻的正确就只是运气。知识考验的不是一次中奖，而是抗干扰的能力。
+prose_en: |
+  In markets, guesses, and bad arguments, people routinely mistake a lucky outcome for genuine insight.
+
+  This theorem draws an uncompromising line between coincidence and knowledge: if a small, easily realized shift in circumstances would have led your same method into error, your current right answer is mere luck, not knowledge.
+formal_zh: 若存在与现实相近的世界 `v` 满足主体相信 `p` 而 `¬ p v`，则主体在 `w` 不具有关于 `p` 的安全知识：`¬ SafeKnowledge F Bel p w`。
+formal_en: If `∃ v, F.Close w v ∧ Bel p v ∧ ¬ p v`, then `¬ SafeKnowledge F Bel p w`.
 @end
 -/
 theorem safe_knowledge_excludes_lucky_guess {W : Type u} (F : SafetyFrame W)
@@ -115,18 +118,26 @@ kind: theorem
 volume: I
 lean_name: Ethica.System.fallibilist_humility
 depends: [D1.1]
-title_zh: 认知谦逊定理（有限主体的非绝对透明性）
-title_en: Theorem of Epistemic Humility (Non-Luminosity of Finite Minds)
-statement_zh: 在满足自反性与对称性（允许存在有限感官误差链）的安全框架中，主体拥有关于 `p` 的安全知识，并不普遍推出主体也拥有“我知道我知道 `p`”的二阶安全知识。
-statement_en: On reflexive, symmetric safety frames with margin-of-error chains, having Safe Knowledge of `p` does not universally entail Safe Knowledge that one safely knows `p`.
-commentary_zh: |
-  传统笛卡尔主义假设心灵对自己完全透明（我只要知道，就必然确定无疑地知道自己知道）。
-  本定理以有限构造模型证明：对具有有限分辨能力的真实理性主体而言，**知道一件事，不等于你对自己“是否安全地知道这件事”免疫误差**。
-  这不是怀疑论的绝望，而是本体系倡导**开放批判与认知谦逊（Fallibilism）**的逻辑根基。
-commentary_en: |
-  Cartesian epistemology assumes a perfectly luminous mind (if I know, I infallibly know that I know).
-  This constructive theorem demonstrates that finite agents with bounded discrimination can safely know `p`
-  without safely knowing that they know `p`, grounding principled fallibilism and epistemic humility.
+title_zh: 知道一件事，不代表你确定无疑地知道自己知道
+title_en: Knowing Does Not Guarantee Knowing That You Know
+thesis_zh: 人的感官和判断总有微小误差，因此我们可能确实知道某个事实，却依然无权宣称“我百分之百确信自己没看错”。
+thesis_en: Because human perception has small margins of error, you can genuinely know a fact without being in a position to know for sure that you know it.
+prose_zh: |
+  想象你站在远处的草坪上估算一棵树的高度。你的肉眼有一英寸的误差——也就是说，100 英寸和 101 英寸在你眼里看起来一模一样，101 英寸和 102 英寸看起来也一模一样，但 100 英寸和 102 英寸你还是分得清的。
+
+  现在这棵树实际高 100 英寸，你判断“这棵树不到 102 英寸”。你确实**知道**这件事，因为在你的误差范围内（100 或 101 英寸），这句话全都是真的。
+
+  但你能不能因此断定“我确定自己知道它不到 102 英寸”呢？不能！因为从你的眼睛看来，树完全有可能是 101 英寸；而如果它真是 101 英寸，你的误差范围就会延伸到 102 英寸，那样你就不再拥有可靠知识了。
+
+  这就是**认知谦逊**的深层来由：承认自己会受限于判断边界，并不是放弃真理，而是诚实地知道，**“我对了”和“我绝对确定我对了”之间，永远隔着一层安全距离**。
+prose_en: |
+  Suppose you judge a tree's height by eye with a margin of error of ±1 inch: you cannot tell 100 from 101, or 101 from 102, though you can tell 100 from 102.
+
+  If the tree is actually 100 inches tall, you genuinely *know* it is under 102 inches—every state within your margin of error (100 or 101) makes that true.
+
+  Yet you do *not* safely know that you know it: for all you can tell, the tree might be 101 inches tall, from which 102 inches lies right within error range. Genuine knowledge coexists with principled epistemic humility.
+formal_zh: 在自反且对称但不要求传递的 ±1 误差安全框架 `marginSafetyFrame` 上，构造反模型证出 `SafeKnowledge p s0` 成立，而二阶安全知识 `SafeKnowledge (SafeKnowledge p) s0` 不成立。
+formal_en: On the reflexive, symmetric, non-transitive margin-of-error frame `marginSafetyFrame`, we exhibit an explicit countermodel where `SafeKnowledge p s0` holds while `SafeKnowledge (SafeKnowledge p) s0` fails.
 @end
 -/
 
@@ -177,19 +188,22 @@ kind: theorem
 volume: I
 lean_name: Ethica.System.evidence_update_preserves_and_gains
 depends: [D1.1]
-title_zh: 真实证据更新的保真与增知定理
-title_en: Truthful Evidence Update Preserves & Expands Knowledge
-statement_zh: 当主体接收一条在现实世界为真的公共证据 `e`（将认知候选世界收缩到满足 `e` 的子集）时：（1）原有所有基于不可区分关系的知识全部得以保留；（2）主体必然获得关于证据 `e` 本身的新知识。
-statement_en: Updating an agent's epistemic relation by truthful evidence `e` (restricting accessible worlds to those satisfying `e`) preserves all prior knowledge and strictly yields knowledge of `e`.
-commentary_zh: |
-  既然有限主体不是全知的，知识如何增长？
-  借助动态认知逻辑（Public Announcement Logic）的收缩算子，我们证明：
-  每一次真实且无损的证据更新，既不会让已有真知退化，又必然把新证据纳入知识边界。
-  这为本体系的“渐进求真（Iterative Verification）”提供了动力机制。
-commentary_en: |
-  If finite agents are not omniscient, how does knowledge grow? Using a public-evidence restriction
-  operator, we prove that truthful evidence updates never destroy prior knowledge while guaranteeing
-  knowledge of the newly incorporated evidence.
+title_zh: 面对真实证据，人的认识只会越来越清晰
+title_en: Honest Evidence Only Sharpens What We Know
+thesis_zh: 每当你接受一条真实的新证据、划掉那些与事实不符的猜想，你原本真正知道的东西不会丢失，而且你会稳步获得新的知识。
+thesis_en: Whenever you incorporate a piece of truthful evidence and rule out possibilities that conflict with it, no genuine prior knowledge is lost and new knowledge is gained.
+prose_zh: |
+  既然人不是全知的，也做不到绝对确定，那我们追求真理是不是徒劳的？
+
+  当然不是。想象你在破案：一开始有十个嫌疑人。每拿到一条真实可靠的线索，你就划掉几个不可能的人选。线索越多，剩下的可能性越少。
+
+  这个朴素的过程藏着一条极其坚固的规律：划掉假想并不会推翻你之前已经确知的一切，同时，每一条真实线索本身都会立刻成为你新掌握的知识。人类的理性不是一步登天的全知，而是靠一条条真实证据不断收紧边界。
+prose_en: |
+  If finite minds are neither omniscient nor infallible, is seeking truth hopeless?
+
+  Think of solving a mystery with ten suspects. Each piece of truthful evidence crosses out scenarios that can no longer hold. Nothing you already genuinely knew is lost by narrowing the field, and the new evidence itself becomes part of what you now know. Knowledge grows incrementally by eliminating error.
+formal_zh: 以真实证据 `e` 限制认知可达关系（`UpdateRel R e w v := R w v ∧ e v`）后，既有知识得以保持（`Box R p w → Box (UpdateRel R e) p w`）且必获新知 `Box (UpdateRel R e) e w`。
+formal_en: Restricting an epistemic relation via `UpdateRel R e w v := R w v ∧ e v` preserves all prior knowledge (`Box R p w → Box (UpdateRel R e) p w`) and yields `Box (UpdateRel R e) e w`.
 @end
 -/
 

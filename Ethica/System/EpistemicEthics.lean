@@ -1,15 +1,7 @@
 /-
   Ethica.System.EpistemicEthics
-  ========================================
+  ==============================
   Volume III of the Constructive System: Epistemic Ethics (The Synthesis).
-
-  Bridges Volume I (Fallibilist Epistemology) and Volume II (Dignity Ethics) to answer:
-  "How ought finite, uncertain agents act responsibly in a morally consequential world?"
-
-  Core Positive Theorems:
-    - EM3.1 Precautionary Obligation Under Uncertainty (avoiding foreseeable dignity catastrophe)
-    - EM3.2 Willful Ignorance Is No Excuse (formal separation of boundedness vs. avoidance)
-    - EM3.3 Rational Dialogue & Epistemic Synergy (honest evidence sharing strictly improves precision)
 -/
 
 import Ethica.Core.Modal
@@ -49,17 +41,22 @@ kind: theorem
 volume: III
 lean_name: Ethica.System.precautionary_duty_under_uncertainty
 depends: [E1.1, M2.2]
-title_zh: 不确定性下的谨慎原则（尊严预防定理）
-title_en: Precautionary Duty Under Epistemic Uncertainty
-statement_zh: 在认知不确定环境下，若行动 `safeAct` 在主体所有认知可能的世界中均能保住尊严底线，则（1）`safeAct` 在真实世界必然保证安全；（2）任何存在“可预见尊严风险”的冒险行动 `riskyAct` 都严格不具备认知安全保障（不可与 `safeAct` 等同辩护）。
-statement_en: Under epistemic uncertainty, if an action `safeAct` preserves dignity across all epistemically possible worlds, it is guaranteed safe in the actual world, whereas any action with foreseeable dignity risk fails epistemic safety.
-commentary_zh: |
-  当第一卷的有限认知模型与第二卷的尊严底线约束相结合，便自然导出一项适用于医学、公共治理与人工智能安全的谨慎原则：
-  在存在可预见的不可逆尊严伤害风险，且同时存在认知上已知安全的替代方案时，不确定性本身不足以构成冒险行动的规范辩护。
-commentary_en: |
-  Where fallibilist epistemology meets dignity ethics, a crisp precautionary theorem emerges:
-  when an agent has an epistemically safe alternative, foreseeable risk of dignity violation
-  cannot be justified merely by appealing to uncertainty.
+title_zh: 看不清后果时，不能拿别人的安全去赌
+title_en: When Uncertain, Do Not Gamble With Others' Dignity
+thesis_zh: 如果一件事在你的认知范围内有酿成严重伤害的可能，而手边明明有公认安全的替代方案，你就不能以“反正还不确定”为由去冒险。
+thesis_en: When a risky choice carries a foreseeable threat to human dignity and a known safe alternative exists, uncertainty is never a license to gamble.
+prose_zh: |
+  生活中最常听见的一句辩解是：“谁也说不准会不会出事，凭什么不让我试？”
+
+  把第一卷的“有限认知”和第二卷的“尊严底线”拼在一起，答案立刻变得无比清晰。假设医生面前有两种药：一种经过充分验证、在所有可能体质下都不会危及生命；另一种还没测清，在某些完全可能出现的体质下会致命。
+
+  这时，即便医生“不确定”眼前这位病人会不会过敏，两种方案在道德上也绝不平等——安全方案在现实中必然守住底线，而冒险方案已经跨进了“可预见伤害”的红区。**不确定性不是免死金牌，反而是应当谨慎的理由。**
+prose_en: |
+  A common excuse for recklessness is: "Nobody knows for sure that anything bad will happen!"
+
+  Put Volume I's bounded knowledge together with Volume II's dignity boundary, and the flaw becomes clear. Imagine a doctor choosing between a thoroughly safe treatment and an untested drug that could be fatal under realistic conditions. Even without knowing for certain how this patient will react, the safe choice guarantees protection while the gamble introduces a foreseeable risk of grave harm. Uncertainty calls for precaution, not reckless betting.
+formal_zh: 在自反认知决策模型 `D` 中，若 `EpistemicallySafe D safeAct w` 且 `ForeseeableRisk D riskyAct w`，则必然 `D.SafeOutcome safeAct w ∧ ¬ EpistemicallySafe D riskyAct w`。
+formal_en: In any reflexive `EpistemicDecision`, `EpistemicallySafe D safeAct w` and `ForeseeableRisk D riskyAct w` imply `D.SafeOutcome safeAct w ∧ ¬ EpistemicallySafe D riskyAct w`.
 @end
 -/
 theorem precautionary_duty_under_uncertainty {W : Type u} {Act : Type v}
@@ -80,18 +77,24 @@ kind: theorem
 volume: III
 lean_name: Ethica.System.willful_ignorance_no_excuse
 depends: [E1.4, EM3.1]
-title_zh: 故意无知不可免责定理
-title_en: Willful Ignorance Provides No Moral Excuse
-statement_zh: 设主体在当前世界 `w` 对行动 `a` 是否会造成伤害尚不确定（存在可预见风险），但存在一条真实的、可低成本获取的公共证据 `e`，一旦查证该证据，主体本可以明确知晓行动 `a` 必然导致尊严伤害（`Box (UpdateRel KRel e) (¬ SafeOutcome a) w`）。则主体在真实世界执行 `a` 必然造成实际伤害，其“我当时不知道”不能构成认知正当性。
-statement_en: If an agent faces foreseeable risk yet has access to truthful inquiry `e` that would reveal `a` causes a dignity violation, then executing `a` in willful ignorance necessarily causes actual harm and violates the Duty to Inquire.
-commentary_zh: |
-  本定理在形式层面清晰区分了两种性质截然不同的“无知”：
-  - **不可避免的认知局限**：即便穷尽合理可得的证据仍无法预见风险，属于有限理性之边界；
-  - **故意无知（Willful Ignorance）**：本可通过查证可得证据 `e` 识别伤害，却刻意回避信息以维持形式上的“不知情”，则仍违背知情义务（Duty to Inquire），不具备规范上的免责效力。
-commentary_en: |
-  This theorem draws a sharp formal boundary between excusable bounded rationality and culpable
-  willful ignorance: refusing an available truthful inquiry that would reveal harm does not
-  shield the agent from moral responsibility.
+title_zh: 故意不看，不能算“不知道”
+title_en: Looking Away Does Not Count as Innocence
+thesis_zh: 如果你只要花一点力气查看手边的真实证据，就能知道一件事会害人，却为了免责而故意闭上眼睛，那么“我当时不知道”不能替你开脱。
+thesis_en: If an easily available piece of truthful evidence would have shown that your action causes harm, refusing to look does not shield you with the excuse "I didn't know."
+prose_zh: |
+  想象一家工厂怀疑废水可能超标有毒，检测报告已经放在办公桌上。厂长却故意不拆信封，直接下令排放。事后他辩解说：“我真不知道它有毒，所以我不是故意的。”
+
+  这里必须把两种“不知道”彻底分开：
+  - **无力得知**：你已经尽力核查，受限于人类的认知边界依然没法预见——这是有限理性的遗憾，值得谅解；
+  - **故意无知**：真相就摆在眼前，你只是为了给自己留借口而拒绝查看。
+
+  本定理表明，只要那份真实证据一旦查看就会揭示伤害，你的行动就既在事实上造成了伤害，也在你原本的认知边界内构成了可预见风险——装睡的人，躲不掉“应当去查明”的责任。
+prose_en: |
+  Suppose a factory manager suspects chemical runoff might be toxic, and the lab report is sitting unopened on the desk. The manager refuses to open it, orders the dump, and later protests: "I genuinely didn't know it was poisonous!"
+
+  We must sharply separate two kinds of ignorance: excusable human limits after honest inquiry, and *willful ignorance*—deliberately staying in the dark to manufacture plausible deniability. Whenever an available truthful check would have revealed the harm, acting without checking both inflicts real harm and carries foreseeable risk.
+formal_zh: 若真实证据 `e`（`e w`）一旦引入即可揭示行动 `a` 必然导致伤害（`Box (UpdateRel D.KRel e) (¬ SafeOutcome a) w`），则行动 `a` 必在现实世界造成伤害且原本即具可预见风险：`¬ D.SafeOutcome a w ∧ ForeseeableRisk D a w`。
+formal_en: If truthful evidence `e w` would establish `Box (UpdateRel D.KRel e) (mNot (D.SafeOutcome a)) w`, then `¬ D.SafeOutcome a w ∧ ForeseeableRisk D a w`.
 @end
 -/
 theorem willful_ignorance_no_excuse {W : Type u} {Act : Type v}
@@ -110,17 +113,24 @@ kind: theorem
 volume: III
 lean_name: Ethica.System.rational_dialogue_epistemic_synergy
 depends: [E1.3, E1.4]
-title_zh: 理性对话的认知协同定理
-title_en: Epistemic Synergy of Honest Rational Dialogue
-statement_zh: 设两个有限理性主体 `A` 与 `B` 各自持有自反的认知关系 `R_A` 与 `R_B`（均不排斥真实世界）。当二者诚实共享证据形成联合认知关系 `R_joint w v := R_A w v ∧ R_B w v` 时：（1）联合认知依然保持自反与真理性；（2）联合认知严格不劣于任何一方单独的认知，即 `A` 原有知识与 `B` 原有知识全部自动汇总进共同知识库。
-statement_en: When two finite agents with reflexive epistemic relations `R_A` and `R_B` honestly pool their information (`R_A ∩ R_B`), the pooled epistemic state remains reflexive (truth-tracking) and preserves every piece of knowledge held by either agent.
-commentary_zh: |
-  由第一卷确立的认知谦逊出发，本定理为公共理性与开放商谈（如密尔与哈贝马斯传统）提供了严格的认知奠基：
-  两个持有真实局部视角的有限主体诚实共享证据时，其联合认知状态既不丧失真理性，又严格保全并整合了双方的既有知识。
-commentary_en: |
-  Combining individual fallibilism with truthful information pooling provides a formal epistemic
-  foundation for open rational dialogue: pooling independent truthful perspectives never forfeits
-  truth and strictly preserves (and often expands) the knowledge of both participants.
+title_zh: 诚实对话，为什么总比一个人闷头想更接近真相？
+title_en: Why Honest Dialogue Brings Us Closer to Truth
+thesis_zh: 当两个诚实但视野有限的人互相分享各自掌握的真实线索时，他们不会因为交流而丢掉原有真理，反而一定会合出一幅更清晰的真相图景。
+thesis_en: When two fallible but honest people pool what they genuinely see, neither loses truth—and together they form a strictly sharper picture of reality.
+prose_zh: |
+  在第一卷里我们承认：每个人的视野都有限，谁也不敢说自己绝不出错。那我们该怎么办？闭门造车，还是彼此交流？
+
+  想象两个站在不同山坡上观察同一片森林的人：东坡的人看清了北边没有起火，西坡的人看清了南边没有起火。只要两人都诚实地说出自己所见，把两份真实观察拼在一起：
+  1. 真实世界依然稳稳落在两人共同认可的范围内（不会因为交换意见就偏离真相）；
+  2. 东坡的人原本知道的事、西坡的人原本知道的事，现在两个人都同时知道了。
+
+  这不只是礼貌或美德，而是有限理性者逼近真理的**结构优势**——开放、诚实的理性对话，天生就比任何单一个体的独断更接近真相。
+prose_en: |
+  Volume I established that every individual perspective is limited. How should finite minds respond?
+
+  Picture two observers watching a valley from opposite ridges: one can rule out smoke on the north side, the other on the south side. When they honestly pool their observations, reality still remains consistent with their joint view, and every fact known to either observer is preserved in their shared picture. Honest dialogue is not just polite—it is structurally superior to solitary certainty.
+formal_zh: 设两个主体持有自反认知关系 `R_A` 与 `R_B`，其联合关系 `PooledRel R_A R_B w v := R_A w v ∧ R_B w v` 仍保持自反，且同时蕴含双方各自的全部原有知识。
+formal_en: For reflexive epistemic relations `R_A` and `R_B`, `PooledRel R_A R_B` remains reflexive and preserves every proposition known under `R_A` or `R_B`.
 @end
 -/
 def PooledRel {W : Type u} (R_A R_B : W → W → Prop) : W → W → Prop :=

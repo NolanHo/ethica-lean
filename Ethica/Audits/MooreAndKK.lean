@@ -105,14 +105,22 @@ kind: refutation
 volume: A
 lean_name: Ethica.Epistemology.kk_fails_without_transitivity
 depends: []
-title_zh: Williamson 反例：有限误差下 KK 原理失效
-title_en: Williamson's Margin-of-Error Refutation of the KK Principle
-statement_zh: 构造 ±1 感官误差的 3-世界链（自反、对称但不传递），证明主体可以知道 `p` 却不知道自己知道 `p`（`K p ⊬ K K p`）。
-statement_en: A reflexive, symmetric, non-transitive margin-of-error chain proves that knowing `p` does not unconditionally entail knowing that one knows `p`.
-commentary_zh: |
-  这一反模型打破了笛卡尔式“心灵绝对透明”的神话，直接成为本体系第一卷《认知谦逊定理（E1.3）》的历史依据。
-commentary_en: |
-  This countermodel dismantles Cartesian luminosity and directly grounds Volume I's Theorem of Epistemic Humility (E1.3).
+title_zh: 看得清大树，却看不清自己“看得多准”
+title_en: Seeing the Tree Clearly Without Seeing Your Own Margin of Error
+thesis_zh: 只要我们的感官存在微小误差，“只要我知道，我就一定知道自己知道”这条经典信念就会轰然失效。
+thesis_en: As soon as perception has even a tiny margin of error, the classic idea that "knowing guarantees knowing that you know" breaks down.
+prose_zh: |
+  很多人直觉地觉得，自己的内心像一间灯火通明的玻璃房：我如果知道一件事，我当然也清清楚楚地知道“我知道这件事”。
+
+  当代哲学家威廉姆森用一个极简单的估高实验打破了这个神话：假设你目测一棵树的高度有一英寸的误差。当树高 100 英寸时，你能确定“它不到 102 英寸”（因为 100 和 101 都不到 102）；但你无法确定“自己知道它不到 102 英寸”，因为在你的眼睛里，它也可能是 101 英寸，而站在 101 英寸的角度看，102 英寸已经在你的误差盲区里了。
+
+  这个清晰的三步反例，正是第一卷《认知谦逊定理》的直接来源。
+prose_en: |
+  We like to imagine our minds are transparent: whenever we know something, we surely know that we know it.
+
+  Timothy Williamson dismantled this picture with a simple margin-of-error chain: if your eyes cannot distinguish heights differing by 1 inch, a 100-inch tree lets you know "it is under 102 inches," yet prevents you from knowing *that you know* it (since 101 inches looks identical, and from 101 inches, 102 is indistinguishable).
+formal_zh: 构造 3-状态误差链 `HeightWorld`（自反、对称但非传递），证出在 `h100` 处 `Box marginRel under102` 成立而 `Box marginRel (Box marginRel under102)` 不成立，从而证伪无条件 KK 原理。
+formal_en: Explicit 3-world reflexive, symmetric, non-transitive countermodel refuting unconditional `K p → K K p`.
 @end
 -/
 theorem kk_fails_without_transitivity :

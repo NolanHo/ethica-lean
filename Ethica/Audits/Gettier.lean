@@ -86,17 +86,22 @@ kind: refutation
 volume: A
 lean_name: Ethica.Epistemology.jtb_does_not_imply_knowledge
 depends: []
-title_zh: Gettier 反例：证成真信念（JTB）不等于知识
-title_en: Gettier Countermodel: Justified True Belief ≠ Knowledge
-statement_zh: 构造罗素/Gettier“停摆之钟” 3-世界反模型，严格证伪柏拉图经典命题“凡被证成的真信念即为知识”。
-statement_en: A 3-world Stopped-Clock countermodel formally refutes Plato's classical thesis that Justified True Belief suffices for Knowledge.
-commentary_zh: |
-  在 `luckyStop` 世界里，现实时间恰好是 12:00，停摆的钟也恰好指着 12:00。
-  主体同时满足“为真”“相信”“有合理依据”，但在视觉完全不可区分的 `unluckyStop`（实际是 3:00）里命题为假。
-  这一反例直接催生了本体系第一卷的“安全知识（D1.1）”。
-commentary_en: |
-  In `luckyStop`, it really is noon and the stopped clock reads noon—yielding True, Believed, and Justified—yet
-  it is indistinguishable from `unluckyStop` where it is 3:00. This refutation motivates Safe Knowledge (D1.1) in Volume I.
+title_zh: 停摆的钟：有理由且恰好说对，为什么还不算知道？
+title_en: The Stopped Clock: Why a Justified True Belief Still Fails
+thesis_zh: 两千年来人们以为“相信一件事、它碰巧为真、而且你有合理理由”就是知识——一块停摆的挂钟就足以把这套定义击穿。
+thesis_en: For two millennia, knowledge was defined as Justified True Belief—yet a single stopped clock dismantles it.
+prose_zh: |
+  从柏拉图开始，哲学家们一直沿用一套直观公式：只要你相信一件事、这件事是真的、并且你有正当理由相信它，你就“知道”它。
+
+  1963 年，哲学家盖梯尔（以及更早的罗素）举出了一个让整个哲学界拍案的例子：你看着客厅一向很准的挂钟指在十二点，便相信现在是正午。巧合的是，此刻确实是正午——只是挂钟昨天半夜就停摆了。
+
+  三个条件你全都满足了，可你显然只是撞了大运。我们在计算机里用三个可能场景严格验证了这个反例：它直接促使我们在第一卷里放弃旧定义，改用“在相近处境里依然可靠”来重新定义知识。
+prose_en: |
+  Since Plato, philosophers treated knowledge as Justified True Belief. Then Bertrand Russell and Edmund Gettier offered a devastating puzzle: you check a normally reliable clock reading 12:00 at actual noon—unaware it stopped twelve hours ago.
+
+  All three classical conditions hold, yet you merely got lucky. Lean verifies this 3-world countermodel directly, motivating our shift to Safe Knowledge in Volume I.
+formal_zh: 构造 3-世界停摆之钟反模型 `clockFrame`，证明存在命题 `isNoon` 在 `luckyStop` 处满足 `JTB` 但不满足 `Knows`，从而证伪 `∀ p w, JTB p w → Knows p w`。
+formal_en: Explicit 3-world countermodel `clockFrame` refuting `∀ p w, JTB p w → Knows p w` at `luckyStop`.
 @end
 -/
 theorem jtb_does_not_imply_knowledge :

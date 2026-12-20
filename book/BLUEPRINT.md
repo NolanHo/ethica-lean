@@ -9,33 +9,33 @@
 
 ```mermaid
 flowchart TD
-  subgraph AUD["Appendix: Historical Audits (Motivation)"]
-    N_A1["A1: Gettier 反例：证成真信念（JTB）不等于知识"]
-    N_A2["A2: 菲奇可知性悖论：温和验证主义坍缩为全知论"]
-    N_A3["A3: Williamson 反例：有限误差下 KK 原理失效"]
-    N_A4["A4: 休谟铡刀：纯事实前提推不出规范应当"]
-    N_A5["A5: 齐硕姆悖论：标准道义逻辑（SDL）无法处理违约后义务"]
-    N_A6["A6: 帕菲特厌恶结论：总功利与平均功利的双重困境"]
-    N_A7["A7: 康德普遍法则审计：虚假承诺的构想矛盾与制度桥接前提"]
+  subgraph AUD["Appendix: Historical Thought Experiments"]
+    N_A1["A1: 停摆的钟：有理由且恰好说对，为什么还不算知道？"]
+    N_A2["A2: 菲奇悖论：如果“一切真理都终能被知道”，那我们现在就已经全知了？"]
+    N_A3["A3: 看得清大树，却看不清自己“看得多准”"]
+    N_A4["A4: 休谟铡刀：再多的“事实上如此”，也推不出“你应该这样”"]
+    N_A5["A5: 爽约的邻居：为什么老式道德逻辑一遇到人犯错就死机？"]
+    N_A6["A6: 帕菲特的难题：算总分太荒唐，算平均分也照样荒唐"]
+    N_A7["A7: 康德的撒谎借钱测试：如果人人都靠假承诺借钱，承诺本身就会消失"]
   end
-  subgraph VOL1["Volume I: Fallibilist Epistemology"]
-    N_D1_1["D1.1: 安全知识（模态安全条件）"]
-    N_E1_1["E1.1: 安全知识必然为真（真理性定理）"]
-    N_E1_2["E1.2: 安全知识排斥“认知运气”"]
-    N_E1_3["E1.3: 认知谦逊定理（有限主体的非绝对透明性）"]
-    N_E1_4["E1.4: 真实证据更新的保真与增知定理"]
+  subgraph VOL1["Vol. I: What Does It Mean to Know?"]
+    N_D1_1["D1.1: 知道一件事，不只是这一次恰好猜对"]
+    N_E1_1["E1.1: 凡是真正的知识，必然是真的"]
+    N_E1_2["E1.2: 靠运气蒙对，永远不算知识"]
+    N_E1_3["E1.3: 知道一件事，不代表你确定无疑地知道自己知道"]
+    N_E1_4["E1.4: 面对真实证据，人的认识只会越来越清晰"]
   end
-  subgraph VOL2["Volume II: Axiomatic Dignity Ethics"]
-    N_A2_1["A2.1: 显式价值公理：尊严底线与繁荣门槛"]
-    N_D2_1["D2.1: 尊严词典序道德排序"]
-    N_M2_1["M2.1: 帕菲特“厌恶结论”阻断定理"]
-    N_M2_2["M2.2: 少数人尊严不可牺牲定理"]
-    N_M2_3["M2.3: 有限世界次优补救义务存在定理"]
+  subgraph VOL2["Vol. II: What Makes a World Better?"]
+    N_A2_1["A2.1: 两条坦诚的价值起点：尊严底线与充实生活"]
+    N_D2_1["D2.1: 比较两个世界好坏的三步顺序"]
+    N_M2_1["M2.1: 再庞大的人海，也不能用“勉强活着”替代“好好活着”"]
+    N_M2_2["M2.2: 任何人的基本尊严，都不能拿来换多数人的快乐"]
+    N_M2_3["M2.3: 即使犯了错，依然存在“当下能做的最好补救”"]
   end
-  subgraph VOL3["Volume III: Epistemic Ethics (Synthesis)"]
-    N_EM3_1["EM3.1: 不确定性下的谨慎原则（尊严预防定理）"]
-    N_EM3_2["EM3.2: 故意无知不可免责定理"]
-    N_EM3_3["EM3.3: 理性对话的认知协同定理"]
+  subgraph VOL3["Vol. III: Responsible Action Under Uncertainty"]
+    N_EM3_1["EM3.1: 看不清后果时，不能拿别人的安全去赌"]
+    N_EM3_2["EM3.2: 故意不看，不能算“不知道”"]
+    N_EM3_3["EM3.3: 诚实对话，为什么总比一个人闷头想更接近真相？"]
   end
   N_D1_1 --> N_E1_1
   N_D1_1 --> N_E1_2
@@ -65,23 +65,23 @@ flowchart TD
 
 | ID | Volume | Kind | Title (ZH / EN) | Lean Axiom Footprint | Source |
 | :--- | :---: | :---: | :--- | :--- | :--- |
-| **D1.1** | I | 📐 Definition | 安全知识（模态安全条件）<br>_Safe Knowledge (Modal Safety Condition)_ | Type-checked def/axiom | [`Epistemology.lean#L21`](../Ethica/System/Epistemology.lean#L21) |
-| **E1.1** | I | ✅ Theorem | 安全知识必然为真（真理性定理）<br>_Safe Knowledge Is Necessarily Factive_ | **Constructive (0 axioms)** | [`Epistemology.lean#L57`](../Ethica/System/Epistemology.lean#L57) |
-| **E1.2** | I | ✅ Theorem | 安全知识排斥“认知运气”<br>_Safe Knowledge Excludes Epistemic Luck_ | **Constructive (0 axioms)** | [`Epistemology.lean#L83`](../Ethica/System/Epistemology.lean#L83) |
-| **E1.3** | I | ✅ Theorem | 认知谦逊定理（有限主体的非绝对透明性）<br>_Theorem of Epistemic Humility (Non-Luminosity of Finite Minds)_ | `propext`, `Classical.choice` | [`Epistemology.lean#L111`](../Ethica/System/Epistemology.lean#L111) |
-| **E1.4** | I | ✅ Theorem | 真实证据更新的保真与增知定理<br>_Truthful Evidence Update Preserves & Expands Knowledge_ | **Constructive (0 axioms)** | [`Epistemology.lean#L173`](../Ethica/System/Epistemology.lean#L173) |
-| **A2.1** | II | ⚖️ Axiom | 显式价值公理：尊严底线与繁荣门槛<br>_Explicit Value Axiom: Dignity Floor & Flourishing Threshold_ | Type-checked def/axiom | [`Ethics.lean#L26`](../Ethica/System/Ethics.lean#L26) |
-| **D2.1** | II | 📐 Definition | 尊严词典序道德排序<br>_Lexicographic Dignity-Bounded Moral Ordering_ | Type-checked def/axiom | [`Ethics.lean#L65`](../Ethica/System/Ethics.lean#L65) |
-| **M2.1** | II | ✅ Theorem | 帕菲特“厌恶结论”阻断定理<br>_Blocking Parfit's Repugnant Conclusion_ | `propext`, `Classical.choice`, `Quot.sound` | [`Ethics.lean#L95`](../Ethica/System/Ethics.lean#L95) |
-| **M2.2** | II | ✅ Theorem | 少数人尊严不可牺牲定理<br>_Protection of Minority Dignity Against Utilitarian Sacrifice_ | **Constructive (0 axioms)** | [`Ethics.lean#L142`](../Ethica/System/Ethics.lean#L142) |
-| **M2.3** | II | ✅ Theorem | 有限世界次优补救义务存在定理<br>_Existence of Coherent Remedial Obligations After Violation_ | `propext`, `Classical.choice`, `Quot.sound` | [`Ethics.lean#L169`](../Ethica/System/Ethics.lean#L169) |
-| **EM3.1** | III | ✅ Theorem | 不确定性下的谨慎原则（尊严预防定理）<br>_Precautionary Duty Under Epistemic Uncertainty_ | **Constructive (0 axioms)** | [`EpistemicEthics.lean#L45`](../Ethica/System/EpistemicEthics.lean#L45) |
-| **EM3.2** | III | ✅ Theorem | 故意无知不可免责定理<br>_Willful Ignorance Provides No Moral Excuse_ | **Constructive (0 axioms)** | [`EpistemicEthics.lean#L76`](../Ethica/System/EpistemicEthics.lean#L76) |
-| **EM3.3** | III | ✅ Theorem | 理性对话的认知协同定理<br>_Epistemic Synergy of Honest Rational Dialogue_ | **Constructive (0 axioms)** | [`EpistemicEthics.lean#L106`](../Ethica/System/EpistemicEthics.lean#L106) |
-| **A1** | A | 🛡️ Refutation | Gettier 反例：证成真信念（JTB）不等于知识<br>_Gettier Countermodel: Justified True Belief ≠ Knowledge_ | **Constructive (0 axioms)** | [`Gettier.lean#L82`](../Ethica/Audits/Gettier.lean#L82) |
-| **A2** | A | ⚡ Tension | 菲奇可知性悖论：温和验证主义坍缩为全知论<br>_Fitch's Knowability Paradox: Collapse into Omniscience_ | `propext`, `Classical.choice`, `Quot.sound` | [`FitchParadox.lean#L57`](../Ethica/Audits/FitchParadox.lean#L57) |
-| **A3** | A | 🛡️ Refutation | Williamson 反例：有限误差下 KK 原理失效<br>_Williamson's Margin-of-Error Refutation of the KK Principle_ | `propext`, `Classical.choice` | [`MooreAndKK.lean#L101`](../Ethica/Audits/MooreAndKK.lean#L101) |
-| **A4** | A | 🛡️ Refutation | 休谟铡刀：纯事实前提推不出规范应当<br>_Hume's Guillotine: The Is-Ought Gap_ | **Constructive (0 axioms)** | [`HumeGuillotine.lean#L44`](../Ethica/Audits/HumeGuillotine.lean#L44) |
-| **A5** | A | 🛡️ Refutation | 齐硕姆悖论：标准道义逻辑（SDL）无法处理违约后义务<br>_Chisholm's Paradox: Collapse of Standard Deontic Logic_ | **Constructive (0 axioms)** | [`ChisholmParadox.lean#L37`](../Ethica/Audits/ChisholmParadox.lean#L37) |
-| **A6** | A | ⚡ Tension | 帕菲特厌恶结论：总功利与平均功利的双重困境<br>_Parfit's Repugnant Conclusion & Average Utilitarian Paradoxes_ | `propext`, `Classical.choice`, `Quot.sound` | [`ParfitRepugnant.lean#L55`](../Ethica/Audits/ParfitRepugnant.lean#L55) |
-| **A7** | A | ✅ Theorem | 康德普遍法则审计：虚假承诺的构想矛盾与制度桥接前提<br>_Kant's Formula of Universal Law: False Promise & Bridge Premise Audit_ | **Constructive (0 axioms)** | [`KantianUniversal.lean#L58`](../Ethica/Audits/KantianUniversal.lean#L58) |
+| **D1.1** | I | 📐 Core Concept | 知道一件事，不只是这一次恰好猜对<br>_Knowing Means More Than Guessing Right Once_ | Type-checked def/axiom | [`Epistemology.lean#L14`](../Ethica/System/Epistemology.lean#L14) |
+| **E1.1** | I | ✅ Conclusion | 凡是真正的知识，必然是真的<br>_What You Truly Know Cannot Be False_ | **Constructive (0 axioms)** | [`Epistemology.lean#L54`](../Ethica/System/Epistemology.lean#L54) |
+| **E1.2** | I | ✅ Conclusion | 靠运气蒙对，永远不算知识<br>_A Lucky Guess Never Counts as Knowledge_ | **Constructive (0 axioms)** | [`Epistemology.lean#L83`](../Ethica/System/Epistemology.lean#L83) |
+| **E1.3** | I | ✅ Conclusion | 知道一件事，不代表你确定无疑地知道自己知道<br>_Knowing Does Not Guarantee Knowing That You Know_ | `propext`, `Classical.choice` | [`Epistemology.lean#L114`](../Ethica/System/Epistemology.lean#L114) |
+| **E1.4** | I | ✅ Conclusion | 面对真实证据，人的认识只会越来越清晰<br>_Honest Evidence Only Sharpens What We Know_ | **Constructive (0 axioms)** | [`Epistemology.lean#L184`](../Ethica/System/Epistemology.lean#L184) |
+| **A2.1** | II | ⚖️ Starting Principle | 两条坦诚的价值起点：尊严底线与充实生活<br>_Two Open Starting Values: Dignity and Flourishing_ | Type-checked def/axiom | [`Ethics.lean#L16`](../Ethica/System/Ethics.lean#L16) |
+| **D2.1** | II | 📐 Core Concept | 比较两个世界好坏的三步顺序<br>_Three Steps for Judging Which World Is Better_ | Type-checked def/axiom | [`Ethics.lean#L62`](../Ethica/System/Ethics.lean#L62) |
+| **M2.1** | II | ✅ Conclusion | 再庞大的人海，也不能用“勉强活着”替代“好好活着”<br>_Sheer Numbers Cannot Replace Flourishing Lives_ | `propext`, `Classical.choice`, `Quot.sound` | [`Ethics.lean#L102`](../Ethica/System/Ethics.lean#L102) |
+| **M2.2** | II | ✅ Conclusion | 任何人的基本尊严，都不能拿来换多数人的快乐<br>_No One's Basic Dignity May Be Traded for the Majority's Pleasure_ | **Constructive (0 axioms)** | [`Ethics.lean#L151`](../Ethica/System/Ethics.lean#L151) |
+| **M2.3** | II | ✅ Conclusion | 即使犯了错，依然存在“当下能做的最好补救”<br>_Even After a Mistake, There Is Always a Best Way to Repair It_ | `propext`, `Classical.choice`, `Quot.sound` | [`Ethics.lean#L181`](../Ethica/System/Ethics.lean#L181) |
+| **EM3.1** | III | ✅ Conclusion | 看不清后果时，不能拿别人的安全去赌<br>_When Uncertain, Do Not Gamble With Others' Dignity_ | **Constructive (0 axioms)** | [`EpistemicEthics.lean#L37`](../Ethica/System/EpistemicEthics.lean#L37) |
+| **EM3.2** | III | ✅ Conclusion | 故意不看，不能算“不知道”<br>_Looking Away Does Not Count as Innocence_ | **Constructive (0 axioms)** | [`EpistemicEthics.lean#L73`](../Ethica/System/EpistemicEthics.lean#L73) |
+| **EM3.3** | III | ✅ Conclusion | 诚实对话，为什么总比一个人闷头想更接近真相？<br>_Why Honest Dialogue Brings Us Closer to Truth_ | **Constructive (0 axioms)** | [`EpistemicEthics.lean#L109`](../Ethica/System/EpistemicEthics.lean#L109) |
+| **A1** | A | 🛡️ Counterexample | 停摆的钟：有理由且恰好说对，为什么还不算知道？<br>_The Stopped Clock: Why a Justified True Belief Still Fails_ | **Constructive (0 axioms)** | [`Gettier.lean#L82`](../Ethica/Audits/Gettier.lean#L82) |
+| **A2** | A | ⚡ Paradox | 菲奇悖论：如果“一切真理都终能被知道”，那我们现在就已经全知了？<br>_Fitch's Paradox: Does "Every Truth Can Be Known" Collapse Into Omniscience?_ | `propext`, `Classical.choice`, `Quot.sound` | [`FitchParadox.lean#L57`](../Ethica/Audits/FitchParadox.lean#L57) |
+| **A3** | A | 🛡️ Counterexample | 看得清大树，却看不清自己“看得多准”<br>_Seeing the Tree Clearly Without Seeing Your Own Margin of Error_ | `propext`, `Classical.choice` | [`MooreAndKK.lean#L101`](../Ethica/Audits/MooreAndKK.lean#L101) |
+| **A4** | A | 🛡️ Counterexample | 休谟铡刀：再多的“事实上如此”，也推不出“你应该这样”<br>_Hume's Guillotine: No Pile of Facts Ever Forces an "Ought"_ | **Constructive (0 axioms)** | [`HumeGuillotine.lean#L44`](../Ethica/Audits/HumeGuillotine.lean#L44) |
+| **A5** | A | 🛡️ Counterexample | 爽约的邻居：为什么老式道德逻辑一遇到人犯错就死机？<br>_The Broken Promise to a Neighbor: Why Classical Duty Logic Crashes_ | **Constructive (0 axioms)** | [`ChisholmParadox.lean#L37`](../Ethica/Audits/ChisholmParadox.lean#L37) |
+| **A6** | A | ⚡ Paradox | 帕菲特的难题：算总分太荒唐，算平均分也照样荒唐<br>_Parfit's Dilemma: Why Both Total and Average Happiness Fail_ | `propext`, `Classical.choice`, `Quot.sound` | [`ParfitRepugnant.lean#L55`](../Ethica/Audits/ParfitRepugnant.lean#L55) |
+| **A7** | A | ✅ Conclusion | 康德的撒谎借钱测试：如果人人都靠假承诺借钱，承诺本身就会消失<br>_Kant's False Promise Test: Universal Deception Destroys Promising Itself_ | **Constructive (0 axioms)** | [`KantianUniversal.lean#L58`](../Ethica/Audits/KantianUniversal.lean#L58) |

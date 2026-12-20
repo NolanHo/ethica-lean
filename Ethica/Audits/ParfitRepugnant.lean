@@ -59,14 +59,24 @@ kind: tension
 volume: A
 lean_name: Ethica.Ethics.parfit_repugnant_conclusion
 depends: []
-title_zh: 帕菲特厌恶结论：总功利与平均功利的双重困境
-title_en: Parfit's Repugnant Conclusion & Average Utilitarian Paradoxes
-statement_zh: 在无约束总功利主义下，对任意极度幸福群体 `A`，必存在海量“勉强值得活”群体 `Z` 严格优于 `A`；而改用平均功利主义又会导出惩罚幸福新增与虐待狂结论。
-statement_en: Unconstrained Total Utilitarianism entails the Repugnant Conclusion, while Average Utilitarianism triggers anti-mere-addition and sadistic paradoxes.
-commentary_zh: |
-  纯总量累加与纯均值比较在人口伦理学中均面临结构性悖论，这直接促使本体系第二卷引入尊严底线与繁荣门槛的词典式排序（D2.1 / M2.1）。
-commentary_en: |
-  Since both total and average aggregation fail, Volume II introduces lexicographic dignity and flourishing guardrails (D2.1 / M2.1).
+title_zh: 帕菲特的难题：算总分太荒唐，算平均分也照样荒唐
+title_en: Parfit's Dilemma: Why Both Total and Average Happiness Fail
+thesis_zh: 只把每个人的幸福加总，会让你偏爱“海量勉强活着的人”；可要是改算平均幸福，又会闹出“多来一个快乐的人反而让世界变差”的怪事。
+thesis_en: Adding up total happiness forces you to prefer billions of barely tolerable lives; switching to average happiness punishes adding happy people and rewards adding suffering ones.
+prose_zh: |
+  如果用分数来衡量社会有多好，普通人最容易想到两种办法：要么算**总分**（总功利主义），要么算**平均分**（平均功利主义）。
+
+  哲学家德里克·帕菲特展示了这两个办法各自令人窒息的漏洞，我们也把它们全部放进了计算机验证：
+  - **算总分的问题（厌恶结论）**：不管一个社会有多幸福，只要把另一个世界的人口堆得足够庞大，哪怕每人每天只比绝望高出微弱的一丁点，总分也一定会碾压前者；
+  - **算平均分的问题**：如果一个幸福社会的平均分是 100 分，新加入一个生活非常美满（90 分）的人，竟然会拉低平均分、让社会在道德上“变差”；更荒唐的是，给一个充满痛苦的负分社会（-10 分）再添一个同样在受苦的人（-5 分），平均分竟然上升了！
+
+  纯算术的两种出口都被堵死了，这正是我们在第二卷中引入“尊严底线与繁荣门槛”的真正原因。
+prose_en: |
+  If you try to score societies purely by arithmetic, two natural formulas come to mind: total happiness or average happiness.
+
+  Derek Parfit revealed fatal flaws in both, and Lean verifies each one: Total Utilitarianism inevitably favors an enormous world of barely worthwhile lives over a thriving society; Average Utilitarianism bizarrely ranks adding a very happy person (90 to an average of 100) as making the world worse, and adding a suffering person (-5 to -10) as making it better. That twin impasse motivates Volume II's dignity-and-flourishing rules.
+formal_zh: 证明在总功利主义下对任意群体 `A` 与正数 `ε > 0` 均存在全员福利为 `ε` 的群体 `Z` 满足 `BetterTotal Z A`；并在同一模块中证出平均功利主义的 `average_util_penalizes_happy_addition` 与 `average_util_sadistic_conclusion`。
+formal_en: Proves `parfit_repugnant_conclusion` for `BetterTotal`, alongside `average_util_penalizes_happy_addition` and `average_util_sadistic_conclusion` for `BetterAverage`.
 @end
 -/
 theorem parfit_repugnant_conclusion (A : PosPopulation) (ε : Nat) (hε : 0 < ε) :
