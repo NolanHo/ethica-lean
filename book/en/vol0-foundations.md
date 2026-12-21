@@ -2,7 +2,7 @@
 
 # Volume 0: Basic Concepts & Notation
 
-Before entering the elimination chains, four short sections introduce the basic tools used throughout the book: world states and propositions, closeness and reflexivity, why real perception breaks transitivity, and universal vs. existential modalities.
+Before entering the main discussion, four short sections introduce the basic tools used throughout the book: world states and propositions, closeness and reflexivity, why real perception breaks transitivity, and universal vs. existential modalities.
 
 ---
 

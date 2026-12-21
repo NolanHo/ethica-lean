@@ -43,12 +43,12 @@ kind: theorem
 volume: II
 lean_name: Ethica.MetaEthics.system_consequentialist_consistent
 depends: [2.2, 2.4]
-title_zh: 相容系统 M-I：后果主义与总量聚合家族（及其必然代价）
-title_en: Consistent System M-I: Consequentialist Aggregation (and Its Logical Cost)
+title_zh: 第一种自洽体系：以总结果为尺度的后果主义
+title_en: System M-I: Consequentialist Aggregation (and Its Logical Cost)
 thesis_zh: 如果选择保留“完备可比性”和“无限可替代性”（把所有人的福利统一折算加总），可以得到一套完全逻辑自洽的伦理系统——但它逻辑上必然要承担接受厌恶结论与允许牺牲少数人的代价。
 thesis_en: Choosing total comparability and unbounded substitutability yields a fully consistent ethical system—at the provably unavoidable cost of accepting the Repugnant Conclusion and allowing minority sacrifice for large aggregate gains.
 prose_zh: |
-  在排除了“既要自由加总又要拒绝厌恶结论”的矛盾愿望后，第一条逻辑上站得住脚的出路，是坦然选择**后果主义 / 总量聚合家族**。
+  既然“既要自由加总又要拒绝厌恶结论”无法同时成立，第一条逻辑上站得住脚的出路，是坦然选择**后果主义 / 总量聚合体系**。
 
   这个系统用单一的福利总分来比较一切状态，我们在 Lean 里直接证明了它的相容性与全部结构特征：
   - **它保住了什么**：
@@ -109,8 +109,8 @@ kind: theorem
 volume: II
 lean_name: Ethica.MetaEthics.system_constraint_lexicographic_consistent
 depends: [2.2, 2.4]
-title_zh: 相容系统 M-II：权利约束与词典序家族（及其必然代价）
-title_en: Consistent System M-II: Constraint & Lexicographic Systems (and Their Logical Cost)
+title_zh: 第二种自洽体系：以底线和门槛为先的约束伦理
+title_en: System M-II: Constraint & Lexicographic Ethics (and Its Logical Cost)
 thesis_zh: 如果选择关闭“无限可替代性”开关，把个体底线和生命繁荣设为优先于总量计算的词典式约束，同样可以得到一套完全相容的系统——其必然代价是放弃跨门槛的连续折算。
 thesis_en: Turning off unbounded substitutability in favor of lexicographic thresholds for basic dignity and flourishing yields a second consistent ethical family—at the cost of giving up continuous trade-offs across thresholds.
 prose_zh: |
@@ -202,8 +202,8 @@ kind: theorem
 volume: II
 lean_name: Ethica.MetaEthics.system_value_pluralism_consistent
 depends: [2.2]
-title_zh: 相容系统 M-III：价值多元论与偏序家族（及其必然代价）
-title_en: Consistent System M-III: Value Pluralism & Partial Orders (and Its Logical Cost)
+title_zh: 第三种自洽体系：承认不同价值无法通约的多元论
+title_en: System M-III: Value Pluralism & Partial Orders (and Its Logical Cost)
 thesis_zh: 如果认为自由、公平与福利等不同价值根本无法按固定比例折算，也不存在统一的词典先后顺序，便可以通过“放弃完备可比性”得到第三类相容系统——其必然代价是承认某些价值冲突在纯排序里没有唯一最优解。
 thesis_en: If distinct values such as liberty and welfare cannot be reduced to one currency or one rigid priority list, dropping total comparability yields a third consistent family—at the cost of admitting genuinely incomparable tragic choices.
 prose_zh: |

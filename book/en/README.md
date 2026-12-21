@@ -2,7 +2,7 @@
 
 # Ethica (English Edition)
 
-> Starting from neutral meta-structures, this book eliminates inconsistent assumptions and classifies the consistent epistemic and ethical systems that remain. Every section is readable in plain prose, with collapsible Lean 4 proofs underneath.
+> Starting from neutral structures and classic philosophical turning points, this book maps out the consistent epistemic and ethical systems that stand up to scrutiny. Every section is readable in plain prose, with collapsible Lean 4 proofs underneath.
 
 **[Read the Complete Book on One Page](FULL_BOOK.md)** · [简体中文版](../zh/README.md) · [System Blueprint](../BLUEPRINT.md) · [Repository Home](../../README.md)
 
@@ -10,43 +10,43 @@
 
 ### [Volume 0: Basic Concepts & Notation](vol0-foundations.md) (4 sections)
 
-Before entering the elimination chains, four short sections introduce the basic tools used throughout the book: world states and propositions, closeness and reflexivity, why real perception breaks transitivity, and universal vs. existential modalities.
+Before entering the main discussion, four short sections introduce the basic tools used throughout the book: world states and propositions, closeness and reflexivity, why real perception breaks transitivity, and universal vs. existential modalities.
 
 - **0.1** · [What Are "Possible Worlds" and "Propositions"?](vol0-foundations.md)
 - **0.2** · [What Are "Closeness Relations" and "Reflexivity"?](vol0-foundations.md)
 - **0.3** · [What Is "Transitivity"—and Why Do Human Senses Break It?](vol0-foundations.md)
 - **0.4** · ["Holding Across All Relevant Scenarios" vs. "Existing as a Possibility"](vol0-foundations.md)
 
-### [Volume I: Meta-Epistemology — From Elimination to Consistent Systems](vol1-epistemology.md) (7 sections)
+### [Volume I: How Do We Come to Know?](vol1-epistemology.md) (7 sections)
 
-Rather than asserting one definition of knowledge upfront, we start from bare subjective belief and proceed by internal elimination—ruling out pure belief, lucky true belief, JTB, and omniscient luminosity—until three distinct, provably consistent epistemic systems emerge: S5, fallibilist safety, and graded credence.
+Starting from bare belief and following the history of epistemology step by step: why isn't belief or lucky true belief enough? Why did a two-thousand-year-old definition break on a stopped clock, forcing the turn to modal logic? Three distinct, consistent epistemic paths emerge: ideal S5, fallibilist safety, and graded credence.
 
-- **1.1** · [Step 1 (Elimination): Why Pure Subjective Belief Fails](vol1-epistemology.md)
-- **1.2** · [Step 2 (Elimination): Why Mere True Belief Is Still Too Weak](vol1-epistemology.md)
-- **1.3** · [Step 3 (Elimination): Why Justified True Belief Breaks Down](vol1-epistemology.md)
-- **1.4** · [Step 4 (Elimination): Why Omniscient Knowability and Unconditional Luminosity Fail](vol1-epistemology.md)
-- **1.5** · [Consistent Branch E-I: Ideal Error-Free Epistemology (S5)](vol1-epistemology.md)
-- **1.6** · [Consistent Branch E-II: Finite Margin-of-Error Fallibilism](vol1-epistemology.md)
-- **1.7** · [Consistent Branch E-III: Graded Credence & Bayesian Conditioning](vol1-epistemology.md)
+- **1.1** · [Does Believing Something Mean Knowing It?](vol1-epistemology.md)
+- **1.2** · [What If You Believe It—and Happen to Be Right?](vol1-epistemology.md)
+- **1.3** · [A Two-Thousand-Year Definition, a Stopped Clock, and the Turn to Modal Logic](vol1-epistemology.md)
+- **1.4** · [Pushing Modal Knowledge to the Extreme: Omniscience and Luminosity](vol1-epistemology.md)
+- **1.5** · [Path E-I: Ideal Error-Free Reasoning (S5)](vol1-epistemology.md)
+- **1.6** · [Path E-II: Reliable Knowledge Under Margins of Error (Fallibilism)](vol1-epistemology.md)
+- **1.7** · [Path E-III: Beyond Binary Knowledge — Graded Credence & Bayesian Updating](vol1-epistemology.md)
 
-### [Volume II: Meta-Ethics — Axiom Switches, Exclusions & Consistent Families](vol2-ethics.md) (9 sections)
+### [Volume II: The Structure of Ethical Systems](vol2-ethics.md) (9 sections)
 
-Without endorsing any single ethical camp, we start from the fact-value boundary, factor evaluative systems into independent structural switches, eliminate inconsistent combinations, and classify three provably consistent ethical families—Consequentialism, Constraint/Lexicographic systems, and Value Pluralism—alongside each family's exact logical trade-off.
+Without endorsing any single ethical camp, we begin with the fact-value boundary, examine the four structural axes behind ethical disagreement, follow classic thought experiments where naive intuitions collide, and map three consistent ethical families—Consequentialism, Constraint Ethics, and Value Pluralism—along with each family's logical trade-off.
 
-- **2.1** · [The Meta-Ethical Boundary: Why Facts Alone Never Entail "Ought"](vol2-ethics.md)
-- **2.2** · [Meta-Ethical Axiom Switches: Classifying Ethical Systems Neutrally](vol2-ethics.md)
-- **2.3** · [Exclusion 1: Why Monadic Duty Logic Collapses Under Moral Repair](vol2-ethics.md)
-- **2.4** · [Exclusion 2: Unbounded Substitutability Cannot Coexist With a Flourishing Guard](vol2-ethics.md)
-- **2.5** · [Exclusion 3: Why Switching to Average Welfare Fails as an Escape](vol2-ethics.md)
-- **2.6** · [Exclusion 4: Kant's Universalizability Test Against Self-Defeating Maxims](vol2-ethics.md)
-- **2.7** · [Consistent System M-I: Consequentialist Aggregation (and Its Logical Cost)](vol2-ethics.md)
-- **2.8** · [Consistent System M-II: Constraint & Lexicographic Systems (and Their Logical Cost)](vol2-ethics.md)
-- **2.9** · [Consistent System M-III: Value Pluralism & Partial Orders (and Its Logical Cost)](vol2-ethics.md)
+- **2.1** · [Can Facts Alone Ever Entail an "Ought"?](vol2-ethics.md)
+- **2.2** · [Four Structural Axes Behind Ethical Disagreement](vol2-ethics.md)
+- **2.3** · [The Broken Promise: How Should Norms Work After a Mistake?](vol2-ethics.md)
+- **2.4** · [The Dilemma of Totals: Can Sheer Numbers Always Outweigh Quality?](vol2-ethics.md)
+- **2.5** · [The Dilemma of Averages: Why Switching to Per-Capita Scores Still Fails](vol2-ethics.md)
+- **2.6** · [The False Promise Test: What Happens When Everyone Follows the Rule?](vol2-ethics.md)
+- **2.7** · [System M-I: Consequentialist Aggregation (and Its Logical Cost)](vol2-ethics.md)
+- **2.8** · [System M-II: Constraint & Lexicographic Ethics (and Its Logical Cost)](vol2-ethics.md)
+- **2.9** · [System M-III: Value Pluralism & Partial Orders (and Its Logical Cost)](vol2-ethics.md)
 
-### [Volume III: Epistemic Responsibility — System-Neutral Structural Laws](vol3-epistemic-ethics.md) (3 sections)
+### [Volume III: When Bounded Knowledge Meets Ethical Choice](vol3-epistemic-ethics.md) (3 sections)
 
-Remaining neutral across Volume II's ethical families, this volume parameterizes over any acceptability standard and derives three universal structural laws whenever bounded agents act under uncertainty: risk asymmetry, separating bounded ignorance from willful avoidance of inquiry, and truth-preserving information pooling.
+Remaining neutral across Volume II's ethical families, this volume examines what follows whenever bounded agents act under any consistent acceptability standard: risk asymmetry under uncertainty, the line between unavoidable ignorance and looking away, and the epistemic value of honest information sharing.
 
-- **3.1** · [Epistemic Risk Asymmetry Under Uncertainty (System-Neutral Law)](vol3-epistemic-ethics.md)
-- **3.2** · [Separating Bounded Ignorance From Willful Avoidance of Evidence](vol3-epistemic-ethics.md)
-- **3.3** · [Truth-Preserving Synergy of Honest Information Pooling](vol3-epistemic-ethics.md)
+- **3.1** · [When Outcomes Are Uncertain, Why Safe and Risky Choices Are Asymmetric](vol3-epistemic-ethics.md)
+- **3.2** · [The Line Between Unavoidable Ignorance and Looking Away](vol3-epistemic-ethics.md)
+- **3.3** · [Why Two Bounded Observers Gain From Pooling Honest Information](vol3-epistemic-ethics.md)

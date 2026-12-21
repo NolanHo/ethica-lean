@@ -57,8 +57,8 @@ kind: theorem
 volume: III
 lean_name: Ethica.Synthesis.epistemic_risk_asymmetry
 depends: [0.2, 0.4, 1.6, 2.7, 2.8, 2.9]
-title_zh: 不确定性下的风险不对称（跨体系成立的结构律）
-title_en: Epistemic Risk Asymmetry Under Uncertainty (System-Neutral Law)
+title_zh: 看不清后果时，安全方案与冒险方案为何并不平等？
+title_en: When Outcomes Are Uncertain, Why Safe and Risky Choices Are Asymmetric
 thesis_zh: 无论你采纳第二卷中的哪一类相容伦理系统，只要某个替代行动在你无法排除的所有状态下都符合该系统的规范要求，而另一个冒险行动在至少一种可能状态下会违背规范，两者在认知责任上便严格不对称。
 thesis_en: Regardless of which consistent ethical family from Volume II supplies the acceptability standard, an action acceptable across all indistinguishable states is guaranteed acceptable in reality, while an action with a foreseeable breach loses epistemic justification.
 prose_zh: |
@@ -93,8 +93,8 @@ kind: theorem
 volume: III
 lean_name: Ethica.Synthesis.willful_ignorance_separable_from_limitation
 depends: [0.2, 3.1]
-title_zh: 认知局限与刻意回避证据的结构分离
-title_en: Separating Bounded Ignorance From Willful Avoidance of Evidence
+title_zh: “无力查明”与“故意不看”的界线
+title_en: The Line Between Unavoidable Ignorance and Looking Away
 thesis_zh: 同样在任意相容规范标准下，只要手边存在一条真实的、一旦核查就能明确揭示违规后果的证据，刻意回避核查就既会导致现实违规，也在原有认知范围内构成了可预见风险。
 thesis_en: Under any chosen acceptability standard, if an available piece of truthful evidence would establish that an action breaches the norm, acting without checking both violates the norm in reality and already carried foreseeable risk beforehand.
 prose_zh: |
@@ -124,8 +124,8 @@ kind: theorem
 volume: III
 lean_name: Ethica.Synthesis.honest_information_pooling_synergy
 depends: [0.2, 1.6]
-title_zh: 有限主体间诚实共享信息的保真增知律
-title_en: Truth-Preserving Synergy of Honest Information Pooling
+title_zh: 两个视野有限的人，为什么值得诚实交换信息？
+title_en: Why Two Bounded Observers Gain From Pooling Honest Information
 thesis_zh: 当两个持有自反认知视野的主体诚实共享各自掌握的真实信息时，他们的联合视野既不会丢失真实状态，又会同时保留双方原本各自知道的全部事实。
 thesis_en: When two agents with reflexive epistemic relations honestly pool their information, their joint epistemic state remains truth-tracking and preserves every fact known by either agent individually.
 prose_zh: |

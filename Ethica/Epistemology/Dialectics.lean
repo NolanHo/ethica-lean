@@ -37,16 +37,16 @@ kind: refutation
 volume: I
 lean_name: Ethica.Epistemology.pure_belief_allows_contradiction
 depends: [0.1]
-title_zh: 第一步排除：为什么“只要相信就算知道”站不住脚？
-title_en: Step 1 (Elimination): Why Pure Subjective Belief Fails
-thesis_zh: 如果把知识仅仅等同于“某人相信一件事”，两个彼此矛盾的判断就会同时获得“知识”的资格，认知将失去区分真假的能力。
+title_zh: 相信一件事，等于知道它吗？
+title_en: Does Believing Something Mean Knowing It?
+thesis_zh: 如果仅仅把知识等同于“某人相信一件事”，两个彼此矛盾的判断就会同时获得知识的资格，认知便失去了区分真假的能力。
 thesis_en: If knowledge meant nothing more than holding a belief, two directly contradictory claims could both count as knowledge, stripping cognition of any tie to truth.
 prose_zh: |
-  要建立认知体系，最朴素的起点是什么？就是问：“我心里确信某件事，算不算知道它？”
+  要追问“什么才算知道”，最朴素的念头就是从自己的确信开始：我心里笃定某件事，算不算知道它？
 
-  不妨顺着这个最简单的假设往下走。设想同一时刻，甲相信“窗外正在下雨”，乙相信“窗外没有下雨”。如果“相信”本身就足以构成知识，那么“正在下雨”和“没有下雨”就必须同时被承认为知识。
+  顺着这个念头往下想一步。同一时刻，甲笃信“窗外正在下雨”，乙笃信“窗外没有下雨”。如果主观相信本身就足以构成知识，那么“正在下雨”和“没有下雨”就必须同时被承认为知识。
 
-  但现实世界在同一地点、同一时刻只能处于其中一种状态。把主观确信直接当成知识，会立刻导致矛盾的判断享有同等地位。因此，纯主观信念被排除，我们被迫加入第一项约束：**知识必须与事实相符（真理性）**。
+  但现实世界在同一地点、同一时刻只能处于其中一种状态。把主观确信直接当成知识，会立刻让互相矛盾的判断享有同等地位。因此，要谈论知识，至少得加上第一项约束：所相信的内容必须与现实相符。
 prose_en: |
   The simplest possible starting point for epistemology is pure belief: "if someone firmly believes a statement, they know it."
 
@@ -71,16 +71,16 @@ kind: refutation
 volume: I
 lean_name: Ethica.Epistemology.true_belief_vulnerable_to_luck
 depends: [0.1, 1.1]
-title_zh: 第二步排除：为什么“相信且恰好对了”还不够？
-title_en: Step 2 (Elimination): Why Mere True Belief Is Still Too Weak
+title_zh: 相信，而且碰巧说对了呢？
+title_en: What If You Believe It—and Happen to Be Right?
 thesis_zh: 加上“必须为真”之后，依然无法把真正的认识和闭眼盲猜区分开来——只要换一个完全可能出现的相反结果，同一套猜法立刻出错。
 thesis_en: Requiring belief to be true still fails to separate genuine understanding from a blind guess that happened to land on the right side.
 prose_zh: |
-  排除了纯主观信念后，最自然的下一步是把知识定义为“为真的信念”：我既相信它，它又确实是真的。
+  既然单靠相信不够，最自然的下一个想法，是把知识理解成“为真的信念”：我既相信它，它又确实是真的。
 
-  但检验一下这个想法就会发现问题。有人在硬币落地前闭着眼睛猜“正面”，揭开手一看，果然是正面。他相信正面，现实也确实是正面。如果这就算知识，那么只要硬币翻向反面（这在完全相同的认知条件下同样可能发生），他凭着一模一样的猜法就会出错。
+  但放进日常情境里一试就会发现不对劲。有人在硬币落地前闭着眼睛猜“正面”，揭开手一看，果然是正面。他相信正面，现实也确实是正面。如果这就算知识，那么只要硬币翻向反面（在完全相同的条件下这同样可能发生），他凭着一模一样的猜法就会出错。
 
-  真信念无法把“知道”与“蒙对”分开。为了补上这个缺口，哲学史被迫迈出下一步：要求信念背后不仅为真，还必须有**合理的依据或证成**。这就是延续了两千年的经典定义——被证成的真信念（JTB）。
+  单靠“相信且为真”，分不清“知道”与“蒙对”。于是人类很自然地又往前走了一步：要求信念背后不仅为真，还必须有**合理的依据或证成**。这就诞生了哲学史上延续了两千年的经典答案——被证成的真信念（JTB）。
 prose_en: |
   After ruling out bare belief, the next natural candidate is true belief: you believe a claim, and it turns out to be true.
 
@@ -104,16 +104,22 @@ kind: refutation
 volume: I
 lean_name: Ethica.Epistemology.jtb_eliminated_by_gettier
 depends: [0.1, 1.2]
-title_zh: 第三步排除：为什么“有理由的真信念（JTB）”依然会失效？
-title_en: Step 3 (Elimination): Why Justified True Belief Breaks Down
-thesis_zh: 即使同时满足相信、为真和有合理依据，理由与事实之间仍然可能发生意外脱节——一块停摆的挂钟就足以击穿 JTB。
-thesis_en: Even when belief, truth, and justification all hold together, the reason and the truth can disconnect by coincidence—as shown by a stopped clock.
+title_zh: 延续两千年的定义，与一块停摆的钟（为什么需要模态逻辑？）
+title_en: A Two-Thousand-Year Definition, a Stopped Clock, and the Turn to Modal Logic
+thesis_zh: 柏拉图提出“有理由的真信念（JTB）”沿用了两千年，却在一块停摆的挂钟面前失效；也正是为了把“恰好撞对”和“真正可靠”区分开，哲学才不得不引入“其它可能情况”——也就是模态逻辑。
+thesis_en: Plato's "Justified True Belief" stood for two millennia until a stopped clock broke it—and trying to separate coincidence from reliability is precisely why epistemology had to bring in alternative possibilities, i.e., modal logic.
 prose_zh: |
-  加上“合理依据”之后，JTB 看起来几乎无懈可击。直到罗素与盖梯尔提出“停摆的钟”反例：
+  从柏拉图的《泰阿泰德篇》开始，西方哲学整整两千年都大体沿用着这套直观公式：只要你相信一件事、这件事为真、而且你有合理理由相信它（简称 JTB），你就“知道”它。
 
-  你抬头看客厅一向很准的挂钟，指针正指十二点，于是相信现在是中午十二点。凑巧的是，现在确实是十二点——只不过挂钟昨天半夜就停了。你的信念为真，也有充分的日常理由信任这块钟，但你并不算知道时间：在视觉上完全无法区分的另一个状态（实际是下午三点，挂钟仍停在十二点）里，你的判断就会出错。
+  直到二十世纪，罗素和盖梯尔举出了“停摆的钟”这个例子，才让整个领域突然意识到问题出在哪里：你抬头看客厅里一向走得很准的挂钟，指针指在十二点，于是相信现在是中午十二点。凑巧的是，眼下确实是十二点——只不过这块钟昨天半夜就已经停摆了。
 
-  这一反例说明，只看静态的“有理由”还不够。要排除运气，认识论必须转而考察**信念在现实及其相近替代状态中的稳定追踪能力**。
+  三个条件你全都满足了：你相信它是十二点，现实确实是十二点，而且看客厅里一向精准的挂钟完全是合情合理的理由。可直觉清楚地告诉我们，你并不算“知道”现在几点，只是刚好在停摆的指针重合的那一刻抬了头。
+
+  **这里藏着现代认知哲学最关键的一次转折：为什么单看眼前这一个静止的现实场景，永远修不好 JTB？**
+
+  因为在这个静止的现实瞬间里，看停摆的钟和看正常的钟，表面上的“相信”“为真”“有理由”全是一模一样的。两者真正的差别，藏在**没发生、但差一点就发生的其他情况**里——如果早一分钟或晚一分钟抬头，正常挂钟依然会让你答对，停摆挂钟却立刻会让你出错。
+
+  一旦我们必须同时考察“现实状态”和“与现实相近的其它可能状态”，传统的静态逻辑就不够用了——这正是哲学引入**可能世界与模态逻辑**（第零卷所介绍的工具）的真正来由：不是为了把简单问题搞复杂，而是只有把视野放进“所有可能出现的相关状态”里，才能真正把可靠认识和巧合分开。
 prose_en: |
   Justified True Belief stood for two millennia until Russell and Gettier's stopped-clock counterexample: you read a normally reliable clock showing 12:00 at actual noon, unaware it stopped twelve hours earlier.
 
@@ -135,18 +141,18 @@ kind: tension
 volume: I
 lean_name: Ethica.Epistemology.ideal_omniscience_and_luminosity_excluded
 depends: [0.3, 0.4, 1.3]
-title_zh: 第四步排除：为什么“一切可知”与“绝对自明”的理想假设走不通？
-title_en: Step 4 (Elimination): Why Omniscient Knowability and Unconditional Luminosity Fail
-thesis_zh: 如果试图用极强的理想假设来修复知识论——一方面主张“一切真理原则上皆可知”，另一方面要求“知道必然意味着知道自己知道”——系统会在经典逻辑和感官误差面前双双撞墙。
-thesis_en: Pushing knowledge to an idealized extreme—claiming every truth is knowable in principle and every piece of knowledge is transparent to itself—collides with both Fitch's collapse and perceptual margins of error.
+title_zh: 把模态要求推向极致：全知与透明心灵的困境
+title_en: Pushing Modal Knowledge to the Extreme: Omniscience and Luminosity
+thesis_zh: 引入模态逻辑之后，如果顺手把要求推到最理想的状态——既认为“一切真理原则上皆可知”，又要求“只要知道就一定知道自己知道”——就会遇到两个意想不到的困境。
+thesis_en: Once modal logic enters the picture, pushing knowledge to an idealized extreme—claiming every truth is knowable and every piece of knowledge is transparent to itself—runs into two sharp difficulties.
 prose_zh: |
-  排除 JTB 之后，逻辑学家曾尝试用极强的模态条件刻画知识，但两个著名的内部张力很快显露出来：
+  既然把视野打开到了“其它可能状态”，逻辑学家很自然地尝试给知识写下最干净、最强有力的规则，但两个问题很快浮了出来：
 
-  第一堵墙是**菲奇可知性悖论**：如果宣称“任何真理原则上都可以被知道”，在经典逻辑下，哪怕只存在一条“尚未被知道的真理”，将可知性原则套用到“它是真的且没人知道它”这句话本身，就会直接推出矛盾——迫使系统坍缩成荒谬的“一切真理现在都已经被知道了”。
+  第一个问题叫**菲奇可知性悖论**：如果相信“任何真理原则上都可以被知道”，那么在经典逻辑里，假设存在哪怕一条“尚未被知道的真理”，把可知性套用到“它是真的且没人知道它”这句话本身，就会立刻自相矛盾——因为一旦有人知道了它，就同时知道了“它是真的”和“没人知道它”。结果，这条看似温和的乐观主张，竟然被迫坍缩成荒谬的“一切真理现在都已经被知道了”。
 
-  第二堵墙是**感官误差链（威廉姆森反例）**：只要主体的分辨能力存在哪怕一英寸的微小误差，三张相近状态就会破坏传递性（见 0.3 节）。你可以确实知道“这棵树不到 102 英寸”，却无法确定地知道“我知道它不到 102 英寸”。
+  第二个问题来自**感官误差**（威廉姆森的估树高例子）：只要人的分辨能力存在哪怕一英寸的微小误差，三个相邻状态就会打破传递性（见 0.3 节）。当树高 100 英寸时，你可以确实知道“它不到 102 英寸”，却无法确定地知道“自己知道它不到 102 英寸”。
 
-  到这里，把所有认知塞进单一“全知且绝对透明”模型的道路被排除了。认识论必然分化为几条各自相容、各守其界的分支系统。
+  这两个困境说明，并不存在一套放之四海而皆准的“单一完美知识模型”。取决于我们面对的是抽象推理、现实感官还是统计风险，认识论自然分化为三条各自自洽的路径。
 prose_en: |
   Trying to fix JTB with overly strong idealizations hits two sharp walls:
 
@@ -174,12 +180,12 @@ kind: theorem
 volume: I
 lean_name: Ethica.Epistemology.branch_s5_consistent
 depends: [0.2, 0.3, 0.4, 1.4]
-title_zh: 相容分支 E-I：理想无误差认知系统（S5）
-title_en: Consistent Branch E-I: Ideal Error-Free Epistemology (S5)
-thesis_zh: 如果明确限定在没有感官模糊的抽象推理或完全信息环境中，要求分辨关系同时满足自反、对称与传递（S5 系统）是完全逻辑相容的。
+title_zh: 第一条路：没有误差的理想推理系统（S5）
+title_en: Path E-I: Ideal Error-Free Reasoning (S5)
+thesis_zh: 如果明确限定在没有感官模糊的抽象推理或离散信息环境中，要求分辨关系同时满足自反、对称与传递（S5 系统）是完全逻辑相容的。
 thesis_en: When explicitly scoped to error-free domains such as pure deduction or discrete partitions, an equivalence-relation knowledge system (S5) is provably consistent.
 prose_zh: |
-  排除了“把 S5 当成放之四海而皆准的普适人类认知”之后，S5 本身并没有死——只要清楚标明它的适用边界，它依然是一套极其干净、内部完全自洽的系统。
+  S5 系统并不是错误的，它只是不能被拿去硬套存在模糊误差的肉眼感知。只要把适用边界划清楚，它依然是一套极其干净、内部完全自洽的系统。
 
   在 S5 分支中，世界状态被严格划分成一个个互不重叠的清晰格子（等价类），没有模糊过渡带。因此它同时满足真理性、正自省和负自省。
   - **适用范围**：纯数学推理、密码学协议、离散信息博弈（如纸牌与公共宣告谜题）。
@@ -214,8 +220,8 @@ kind: theorem
 volume: I
 lean_name: Ethica.Epistemology.branch_fallibilist_consistent
 depends: [0.2, 0.3, 1.4]
-title_zh: 相容分支 E-II：有限误差可错系统（非传递安全知识）
-title_en: Consistent Branch E-II: Finite Margin-of-Error Fallibilism
+title_zh: 第二条路：带着感官误差的可靠知识（可错论安全系统）
+title_en: Path E-II: Reliable Knowledge Under Margins of Error (Fallibilism)
 thesis_zh: 放弃传递性、只保留“相近关系”的自反与对称，并以“在相近状态中稳定不出错”刻画知识，便得到一套能够容纳感官误差与认知谦逊的相容系统。
 thesis_en: Dropping transitivity while keeping reflexivity and symmetry yields a consistent fallibilist system: knowledge is stable truth across nearby states, naturally accommodating perceptual limits.
 prose_zh: |
@@ -268,8 +274,8 @@ kind: theorem
 volume: I
 lean_name: Ethica.Epistemology.branch_credence_consistent
 depends: [0.1, 1.4]
-title_zh: 相容分支 E-III：概率置信度与贝叶斯更新系统
-title_en: Consistent Branch E-III: Graded Credence & Bayesian Conditioning
+title_zh: 第三条路：放弃非黑即白，用概率刻画置信度
+title_en: Path E-III: Beyond Binary Knowledge — Graded Credence & Bayesian Updating
 thesis_zh: 第三条出路是干脆放弃非黑即白的“知或不知”二元划分，引入数学权重为每种可能状态赋予连续的置信程度，并随新证据按比例重新分配权重。
 thesis_en: A third consistent branch abandons all-or-nothing binary knowledge altogether, assigning numerical weights to states and updating degrees of belief proportionally as evidence arrives.
 prose_zh: |

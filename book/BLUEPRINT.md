@@ -23,7 +23,7 @@
 | **M-II: Lexicographic Constraints (`2.8`)** | Yes | Tiered | No | Yes | Must accept sharp threshold cliffs; external thresholds |
 | **M-III: Value Pluralism (`2.9`)** | Yes | No (Partial Order) | No | Dimension-wise | Must accept genuinely incomparable tragic choices |
 
-## 2. Elimination & Branching DAG (Mermaid)
+## 2. Structural Dependency Graph (Mermaid)
 
 ```mermaid
 flowchart TD
@@ -33,30 +33,30 @@ flowchart TD
     N_0_3["0.3: 什么是“传递性”？为什么现实中的感官常常不满足它？"]
     N_0_4["0.4: 什么是“在一切相关处境下都成立”与“存在某种可能”？"]
   end
-  subgraph VOL1["Vol. I: Meta-Epistemology (Elimination -> Branches)"]
-    N_1_1["1.1: 第一步排除：为什么“只要相信就算知道”站不住脚？"]
-    N_1_2["1.2: 第二步排除：为什么“相信且恰好对了”还不够？"]
-    N_1_3["1.3: 第三步排除：为什么“有理由的真信念（JTB）”依然会失效？"]
-    N_1_4["1.4: 第四步排除：为什么“一切可知”与“绝对自明”的理想假设走不通？"]
-    N_1_5["1.5: 相容分支 E-I：理想无误差认知系统（S5）"]
-    N_1_6["1.6: 相容分支 E-II：有限误差可错系统（非传递安全知识）"]
-    N_1_7["1.7: 相容分支 E-III：概率置信度与贝叶斯更新系统"]
+  subgraph VOL1["Vol. I: How Do We Come to Know?"]
+    N_1_1["1.1: 相信一件事，等于知道它吗？"]
+    N_1_2["1.2: 相信，而且碰巧说对了呢？"]
+    N_1_3["1.3: 延续两千年的定义，与一块停摆的钟（为什么需要模态逻辑？）"]
+    N_1_4["1.4: 把模态要求推向极致：全知与透明心灵的困境"]
+    N_1_5["1.5: 第一条路：没有误差的理想推理系统（S5）"]
+    N_1_6["1.6: 第二条路：带着感官误差的可靠知识（可错论安全系统）"]
+    N_1_7["1.7: 第三条路：放弃非黑即白，用概率刻画置信度"]
   end
-  subgraph VOL2["Vol. II: Meta-Ethics (Switches -> Exclusions -> Families)"]
-    N_2_1["2.1: 元伦理边界：为什么事实本身推不出“应当”？"]
-    N_2_2["2.2: 元伦理公理开关：如何中立地刻画不同的伦理体系？"]
-    N_2_3["2.3: 排除一：为什么单层“应当/禁止”逻辑无法处理犯错后的补救？"]
-    N_2_4["2.4: 排除二：“无限可替代性”与“保护生命质量门槛”逻辑不相容"]
-    N_2_5["2.5: 排除三：为什么改用“平均福利”也不能逃出人口伦理困境？"]
-    N_2_6["2.6: 排除四：康德普遍化检验——在普遍化下自我挫败的行动准则"]
-    N_2_7["2.7: 相容系统 M-I：后果主义与总量聚合家族（及其必然代价）"]
-    N_2_8["2.8: 相容系统 M-II：权利约束与词典序家族（及其必然代价）"]
-    N_2_9["2.9: 相容系统 M-III：价值多元论与偏序家族（及其必然代价）"]
+  subgraph VOL2["Vol. II: The Structure of Ethical Systems"]
+    N_2_1["2.1: 事实本身，能推出“应当”吗？"]
+    N_2_2["2.2: 道德排序背后的四条基本分歧"]
+    N_2_3["2.3: 爽约的邻居：当人犯错之后，规则该怎么办？"]
+    N_2_4["2.4: 算总分的困境：数量能永远压过质量吗？"]
+    N_2_5["2.5: 算平均分的困境：改算均值为什么还是不对劲？"]
+    N_2_6["2.6: 撒谎借钱的测试：当一条规则被所有人遵守时"]
+    N_2_7["2.7: 第一种自洽体系：以总结果为尺度的后果主义"]
+    N_2_8["2.8: 第二种自洽体系：以底线和门槛为先的约束伦理"]
+    N_2_9["2.9: 第三种自洽体系：承认不同价值无法通约的多元论"]
   end
   subgraph VOL3["Vol. III: Neutral Synthesis"]
-    N_3_1["3.1: 不确定性下的风险不对称（跨体系成立的结构律）"]
-    N_3_2["3.2: 认知局限与刻意回避证据的结构分离"]
-    N_3_3["3.3: 有限主体间诚实共享信息的保真增知律"]
+    N_3_1["3.1: 看不清后果时，安全方案与冒险方案为何并不平等？"]
+    N_3_2["3.2: “无力查明”与“故意不看”的界线"]
+    N_3_3["3.3: 两个视野有限的人，为什么值得诚实交换信息？"]
   end
   N_0_1 --> N_0_2
   N_0_2 --> N_0_3
@@ -114,22 +114,22 @@ flowchart TD
 | **0.2** | 0 | Definition | 什么是“相近关系”与“自反性”？<br>_What Are "Closeness Relations" and "Reflexivity"?_ | Type-checked definition | [`Modal.lean#L102`](../Ethica/Core/Modal.lean#L102) |
 | **0.3** | 0 | Definition | 什么是“传递性”？为什么现实中的感官常常不满足它？<br>_What Is "Transitivity"—and Why Do Human Senses Break It?_ | Type-checked definition | [`Modal.lean#L133`](../Ethica/Core/Modal.lean#L133) |
 | **0.4** | 0 | Definition | 什么是“在一切相关处境下都成立”与“存在某种可能”？<br>_"Holding Across All Relevant Scenarios" vs. "Existing as a Possibility"_ | Type-checked definition | [`Modal.lean#L58`](../Ethica/Core/Modal.lean#L58) |
-| **1.1** | I | Elimination | 第一步排除：为什么“只要相信就算知道”站不住脚？<br>_Step 1 (Elimination): Why Pure Subjective Belief Fails_ | **Constructive (0 axioms)** | [`Dialectics.lean#L33`](../Ethica/Epistemology/Dialectics.lean#L33) |
-| **1.2** | I | Elimination | 第二步排除：为什么“相信且恰好对了”还不够？<br>_Step 2 (Elimination): Why Mere True Belief Is Still Too Weak_ | **Constructive (0 axioms)** | [`Dialectics.lean#L67`](../Ethica/Epistemology/Dialectics.lean#L67) |
-| **1.3** | I | Elimination | 第三步排除：为什么“有理由的真信念（JTB）”依然会失效？<br>_Step 3 (Elimination): Why Justified True Belief Breaks Down_ | **Constructive (0 axioms)** | [`Dialectics.lean#L100`](../Ethica/Epistemology/Dialectics.lean#L100) |
-| **1.4** | I | Inconsistency | 第四步排除：为什么“一切可知”与“绝对自明”的理想假设走不通？<br>_Step 4 (Elimination): Why Omniscient Knowability and Unconditional Luminosity Fail_ | **Constructive (0 axioms)** | [`Dialectics.lean#L131`](../Ethica/Epistemology/Dialectics.lean#L131) |
-| **1.5** | I | Consistent System / Theorem | 相容分支 E-I：理想无误差认知系统（S5）<br>_Consistent Branch E-I: Ideal Error-Free Epistemology (S5)_ | **Constructive (0 axioms)** | [`Dialectics.lean#L170`](../Ethica/Epistemology/Dialectics.lean#L170) |
-| **1.6** | I | Consistent System / Theorem | 相容分支 E-II：有限误差可错系统（非传递安全知识）<br>_Consistent Branch E-II: Finite Margin-of-Error Fallibilism_ | `propext`, `Classical.choice` | [`Dialectics.lean#L210`](../Ethica/Epistemology/Dialectics.lean#L210) |
-| **1.7** | I | Consistent System / Theorem | 相容分支 E-III：概率置信度与贝叶斯更新系统<br>_Consistent Branch E-III: Graded Credence & Bayesian Conditioning_ | `propext`, `Classical.choice`, `Quot.sound` | [`Dialectics.lean#L264`](../Ethica/Epistemology/Dialectics.lean#L264) |
-| **2.1** | II | Elimination | 元伦理边界：为什么事实本身推不出“应当”？<br>_The Meta-Ethical Boundary: Why Facts Alone Never Entail "Ought"_ | **Constructive (0 axioms)** | [`Structure.lean#L25`](../Ethica/MetaEthics/Structure.lean#L25) |
-| **2.2** | II | Definition | 元伦理公理开关：如何中立地刻画不同的伦理体系？<br>_Meta-Ethical Axiom Switches: Classifying Ethical Systems Neutrally_ | Type-checked definition | [`Structure.lean#L56`](../Ethica/MetaEthics/Structure.lean#L56) |
-| **2.3** | II | Elimination | 排除一：为什么单层“应当/禁止”逻辑无法处理犯错后的补救？<br>_Exclusion 1: Why Monadic Duty Logic Collapses Under Moral Repair_ | `propext` | [`Exclusions.lean#L25`](../Ethica/MetaEthics/Exclusions.lean#L25) |
-| **2.4** | II | Inconsistency | 排除二：“无限可替代性”与“保护生命质量门槛”逻辑不相容<br>_Exclusion 2: Unbounded Substitutability Cannot Coexist With a Flourishing Guard_ | **Constructive (0 axioms)** | [`Exclusions.lean#L68`](../Ethica/MetaEthics/Exclusions.lean#L68) |
-| **2.5** | II | Inconsistency | 排除三：为什么改用“平均福利”也不能逃出人口伦理困境？<br>_Exclusion 3: Why Switching to Average Welfare Fails as an Escape_ | **Constructive (0 axioms)** | [`Exclusions.lean#L110`](../Ethica/MetaEthics/Exclusions.lean#L110) |
-| **2.6** | II | Consistent System / Theorem | 排除四：康德普遍化检验——在普遍化下自我挫败的行动准则<br>_Exclusion 4: Kant's Universalizability Test Against Self-Defeating Maxims_ | **Constructive (0 axioms)** | [`Exclusions.lean#L142`](../Ethica/MetaEthics/Exclusions.lean#L142) |
-| **2.7** | II | Consistent System / Theorem | 相容系统 M-I：后果主义与总量聚合家族（及其必然代价）<br>_Consistent System M-I: Consequentialist Aggregation (and Its Logical Cost)_ | `propext`, `Classical.choice`, `Quot.sound` | [`Systems.lean#L39`](../Ethica/MetaEthics/Systems.lean#L39) |
-| **2.8** | II | Consistent System / Theorem | 相容系统 M-II：权利约束与词典序家族（及其必然代价）<br>_Consistent System M-II: Constraint & Lexicographic Systems (and Their Logical Cost)_ | **Constructive (0 axioms)** | [`Systems.lean#L105`](../Ethica/MetaEthics/Systems.lean#L105) |
-| **2.9** | II | Consistent System / Theorem | 相容系统 M-III：价值多元论与偏序家族（及其必然代价）<br>_Consistent System M-III: Value Pluralism & Partial Orders (and Its Logical Cost)_ | `propext`, `Classical.choice`, `Quot.sound` | [`Systems.lean#L198`](../Ethica/MetaEthics/Systems.lean#L198) |
-| **3.1** | III | Consistent System / Theorem | 不确定性下的风险不对称（跨体系成立的结构律）<br>_Epistemic Risk Asymmetry Under Uncertainty (System-Neutral Law)_ | **Constructive (0 axioms)** | [`EpistemicResponsibility.lean#L53`](../Ethica/Synthesis/EpistemicResponsibility.lean#L53) |
-| **3.2** | III | Consistent System / Theorem | 认知局限与刻意回避证据的结构分离<br>_Separating Bounded Ignorance From Willful Avoidance of Evidence_ | **Constructive (0 axioms)** | [`EpistemicResponsibility.lean#L89`](../Ethica/Synthesis/EpistemicResponsibility.lean#L89) |
-| **3.3** | III | Consistent System / Theorem | 有限主体间诚实共享信息的保真增知律<br>_Truth-Preserving Synergy of Honest Information Pooling_ | **Constructive (0 axioms)** | [`EpistemicResponsibility.lean#L120`](../Ethica/Synthesis/EpistemicResponsibility.lean#L120) |
+| **1.1** | I | Counterexample | 相信一件事，等于知道它吗？<br>_Does Believing Something Mean Knowing It?_ | **Constructive (0 axioms)** | [`Dialectics.lean#L33`](../Ethica/Epistemology/Dialectics.lean#L33) |
+| **1.2** | I | Counterexample | 相信，而且碰巧说对了呢？<br>_What If You Believe It—and Happen to Be Right?_ | **Constructive (0 axioms)** | [`Dialectics.lean#L67`](../Ethica/Epistemology/Dialectics.lean#L67) |
+| **1.3** | I | Counterexample | 延续两千年的定义，与一块停摆的钟（为什么需要模态逻辑？）<br>_A Two-Thousand-Year Definition, a Stopped Clock, and the Turn to Modal Logic_ | **Constructive (0 axioms)** | [`Dialectics.lean#L100`](../Ethica/Epistemology/Dialectics.lean#L100) |
+| **1.4** | I | Inconsistency | 把模态要求推向极致：全知与透明心灵的困境<br>_Pushing Modal Knowledge to the Extreme: Omniscience and Luminosity_ | **Constructive (0 axioms)** | [`Dialectics.lean#L137`](../Ethica/Epistemology/Dialectics.lean#L137) |
+| **1.5** | I | Theorem / Consistent System | 第一条路：没有误差的理想推理系统（S5）<br>_Path E-I: Ideal Error-Free Reasoning (S5)_ | **Constructive (0 axioms)** | [`Dialectics.lean#L176`](../Ethica/Epistemology/Dialectics.lean#L176) |
+| **1.6** | I | Theorem / Consistent System | 第二条路：带着感官误差的可靠知识（可错论安全系统）<br>_Path E-II: Reliable Knowledge Under Margins of Error (Fallibilism)_ | `propext`, `Classical.choice` | [`Dialectics.lean#L216`](../Ethica/Epistemology/Dialectics.lean#L216) |
+| **1.7** | I | Theorem / Consistent System | 第三条路：放弃非黑即白，用概率刻画置信度<br>_Path E-III: Beyond Binary Knowledge — Graded Credence & Bayesian Updating_ | `propext`, `Classical.choice`, `Quot.sound` | [`Dialectics.lean#L270`](../Ethica/Epistemology/Dialectics.lean#L270) |
+| **2.1** | II | Counterexample | 事实本身，能推出“应当”吗？<br>_Can Facts Alone Ever Entail an "Ought"?_ | **Constructive (0 axioms)** | [`Structure.lean#L25`](../Ethica/MetaEthics/Structure.lean#L25) |
+| **2.2** | II | Definition | 道德排序背后的四条基本分歧<br>_Four Structural Axes Behind Ethical Disagreement_ | Type-checked definition | [`Structure.lean#L56`](../Ethica/MetaEthics/Structure.lean#L56) |
+| **2.3** | II | Counterexample | 爽约的邻居：当人犯错之后，规则该怎么办？<br>_The Broken Promise: How Should Norms Work After a Mistake?_ | `propext` | [`Exclusions.lean#L25`](../Ethica/MetaEthics/Exclusions.lean#L25) |
+| **2.4** | II | Inconsistency | 算总分的困境：数量能永远压过质量吗？<br>_The Dilemma of Totals: Can Sheer Numbers Always Outweigh Quality?_ | **Constructive (0 axioms)** | [`Exclusions.lean#L68`](../Ethica/MetaEthics/Exclusions.lean#L68) |
+| **2.5** | II | Inconsistency | 算平均分的困境：改算均值为什么还是不对劲？<br>_The Dilemma of Averages: Why Switching to Per-Capita Scores Still Fails_ | **Constructive (0 axioms)** | [`Exclusions.lean#L110`](../Ethica/MetaEthics/Exclusions.lean#L110) |
+| **2.6** | II | Theorem / Consistent System | 撒谎借钱的测试：当一条规则被所有人遵守时<br>_The False Promise Test: What Happens When Everyone Follows the Rule?_ | **Constructive (0 axioms)** | [`Exclusions.lean#L142`](../Ethica/MetaEthics/Exclusions.lean#L142) |
+| **2.7** | II | Theorem / Consistent System | 第一种自洽体系：以总结果为尺度的后果主义<br>_System M-I: Consequentialist Aggregation (and Its Logical Cost)_ | `propext`, `Classical.choice`, `Quot.sound` | [`Systems.lean#L39`](../Ethica/MetaEthics/Systems.lean#L39) |
+| **2.8** | II | Theorem / Consistent System | 第二种自洽体系：以底线和门槛为先的约束伦理<br>_System M-II: Constraint & Lexicographic Ethics (and Its Logical Cost)_ | **Constructive (0 axioms)** | [`Systems.lean#L105`](../Ethica/MetaEthics/Systems.lean#L105) |
+| **2.9** | II | Theorem / Consistent System | 第三种自洽体系：承认不同价值无法通约的多元论<br>_System M-III: Value Pluralism & Partial Orders (and Its Logical Cost)_ | `propext`, `Classical.choice`, `Quot.sound` | [`Systems.lean#L198`](../Ethica/MetaEthics/Systems.lean#L198) |
+| **3.1** | III | Theorem / Consistent System | 看不清后果时，安全方案与冒险方案为何并不平等？<br>_When Outcomes Are Uncertain, Why Safe and Risky Choices Are Asymmetric_ | **Constructive (0 axioms)** | [`EpistemicResponsibility.lean#L53`](../Ethica/Synthesis/EpistemicResponsibility.lean#L53) |
+| **3.2** | III | Theorem / Consistent System | “无力查明”与“故意不看”的界线<br>_The Line Between Unavoidable Ignorance and Looking Away_ | **Constructive (0 axioms)** | [`EpistemicResponsibility.lean#L89`](../Ethica/Synthesis/EpistemicResponsibility.lean#L89) |
+| **3.3** | III | Theorem / Consistent System | 两个视野有限的人，为什么值得诚实交换信息？<br>_Why Two Bounded Observers Gain From Pooling Honest Information_ | **Constructive (0 axioms)** | [`EpistemicResponsibility.lean#L120`](../Ethica/Synthesis/EpistemicResponsibility.lean#L120) |

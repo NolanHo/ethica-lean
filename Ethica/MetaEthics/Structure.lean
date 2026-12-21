@@ -29,16 +29,16 @@ kind: refutation
 volume: II
 lean_name: Ethica.MetaEthics.fact_value_separation
 depends: [0.1, 0.4]
-title_zh: 元伦理边界：为什么事实本身推不出“应当”？
-title_en: The Meta-Ethical Boundary: Why Facts Alone Never Entail "Ought"
+title_zh: 事实本身，能推出“应当”吗？
+title_en: Can Facts Alone Ever Entail an "Ought"?
 thesis_zh: 只陈述世界实际上处于什么状态，在逻辑上无法推出任何非平凡的道德规范；任何伦理体系都必须独立引入自己的评价结构。
 thesis_en: Purely descriptive statements about what is the case never deductively entail a non-trivial moral obligation; every ethical system requires its own evaluative structure.
 prose_zh: |
-  在比较任何具体伦理学派之前，元伦理学首先要画清一道边界：描述“世界是什么样”和判断“我们应该怎么做”之间，能不能仅靠逻辑连通？
+  讨论不同的伦理学派之前，有一个更靠前的问题：描述“世界是什么样”和判断“我们应该怎么做”之间，能不能仅靠逻辑连通？
 
-  休谟在十八世纪指出，许多论证前面几页全在描述经验事实，最后突然跳到了“应当”和“不应该”。我们在语义层面严格检验了这一点：只要一件事本身既可能发生、也可能不发生，那么即使把现实世界的所有客观事实完全固定不变，逻辑上仍然存在两套各自无矛盾的规范框架——一套要求去做这件事，另一套禁止去做同一件事。
+  休谟在十八世纪指出，许多著作前面几页全在描述经验事实，最后突然跳到了“应当”和“不应该”。从语义结构上看，只要一件事本身既可能发生、也可能不发生，那么即使把现实世界的所有客观事实完全固定不变，逻辑上仍然可以存在两套各自无矛盾的规范框架——一套要求去做这件事，另一套禁止去做同一件事。
 
-  因此，试图从纯事实里“推出”唯一伦理立场的路被排除了。元伦理学真正的工作，是把各种评价标准拆成透明的结构公理，再去检验哪些组合彼此相容、哪些会互相冲突。
+  既然事实本身不能替我们自动选出唯一的道德准则，真正值得做的，就是把各种评价标准拆成清晰透明的结构条件，看哪些条件合在一起自洽，哪些会互相打架。
 prose_en: |
   Before comparing ethical schools, meta-ethics asks a prior question: can purely descriptive facts ever deductively force a moral obligation?
 
@@ -60,20 +60,20 @@ kind: definition
 volume: II
 lean_name: Ethica.MetaEthics.IsNormativelyConsistent
 depends: [0.1, 2.1]
-title_zh: 元伦理公理开关：如何中立地刻画不同的伦理体系？
-title_en: Meta-Ethical Axiom Switches: Classifying Ethical Systems Neutrally
-thesis_zh: 不预设功利主义、义务论或多元论，而是把所有候选伦理排序共有的结构特征拆成几个独立的公理开关：一致性、完备可比性、可替代性与底线保护。
-thesis_en: Rather than endorsing any single school, we represent any candidate ethical system as a strict "better-than" relation and analyze it through independent structural switches: consistency, comparability, substitutability, and threshold protection.
+title_zh: 道德排序背后的四条基本分歧
+title_en: Four Structural Axes Behind Ethical Disagreement
+thesis_zh: 不预设功利主义、义务论或多元论，而是把任何道德排序拆成四个可以独立考察的结构特征：一致性、完备可比性、可替代性与底线约束。
+thesis_en: Rather than endorsing any single school, we represent any candidate ethical system as a strict "better-than" relation and analyze it through four independent structural properties: consistency, comparability, substitutability, and threshold protection.
 prose_zh: |
   既然事实不能替我们选定唯一的伦理体系，那不同的伦理学派到底分歧在哪里？
 
-  与其在口号上争吵，不如把任何一套伦理体系抽象成同一个中立对象：给定两个可能的结果状态，它回答“前者是否严格优于后者”。在此之上，我们可以像几何学区分公设那样，列出四组最核心的结构开关：
+  与其在口号上争吵，不如把任何一套伦理体系抽象成同一个中立对象：给定两个可能的结果状态，它回答“前者是否严格优于后者”。在此之上，我们可以像几何学区分公设那样，考察四个最核心的结构特征：
   1. **规范一致性（反对称）**：不能同时宣称甲严格优于乙、又宣称乙严格优于甲；
   2. **完备可比性**：任意两个状态是不是总能比出高低或打平，还是允许某些冲突在理性上“无法比较”；
   3. **无限可替代性**：单个人的损失或生活质量的下降，能不能总靠足够多人的收益来完全抵消；
   4. **底线约束性**：是否存在某些不可拿来参与总量折算的最低门槛。
 
-  接下来我们会看到：并不是所有开关都能同时打开。排除掉自相矛盾的组合后，真正逻辑相容的伦理系统家族就会清晰地浮现出来。
+  接下来沿着几个经典思想实验往下看，就会发现这四个特征并不能全部同时成立——不同的取舍，恰好生长出不同的相容伦理体系。
 prose_en: |
   If facts do not single out one ethical theory, where do rival theories actually diverge?
 
