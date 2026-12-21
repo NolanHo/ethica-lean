@@ -17,7 +17,7 @@
 这时，即便医生“不确定”眼前这位病人会不会过敏，两种方案在道德上也绝不平等——安全方案在现实中必然守住底线，而冒险方案已经跨进了“可预见伤害”的红区。**不确定性不是免死金牌，反而是应当谨慎的理由。**
 
 <details>
-<summary>🔬 展开查看：严格形式化表述与 Lean 4 机检证明（✅ 推论 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 机检证明（推论 · 零 sorry）</summary>
 
 - **形式化陈述**：在自反认知决策模型 `D` 中，若 `EpistemicallySafe D safeAct w` 且 `ForeseeableRisk D riskyAct w`，则必然 `D.SafeOutcome safeAct w ∧ ¬ EpistemicallySafe D riskyAct w`。
 - **Lean 标识符**：`Ethica.System.precautionary_duty_under_uncertainty`
@@ -52,7 +52,7 @@ theorem precautionary_duty_under_uncertainty {W : Type u} {Act : Type v}
 本定理表明，只要那份真实证据一旦查看就会揭示伤害，你的行动就既在事实上造成了伤害，也在你原本的认知边界内构成了可预见风险——装睡的人，躲不掉“应当去查明”的责任。
 
 <details>
-<summary>🔬 展开查看：严格形式化表述与 Lean 4 机检证明（✅ 推论 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 机检证明（推论 · 零 sorry）</summary>
 
 - **形式化陈述**：若真实证据 `e`（`e w`）一旦引入即可揭示行动 `a` 必然导致伤害（`Box (UpdateRel D.KRel e) (¬ SafeOutcome a) w`），则行动 `a` 必在现实世界造成伤害且原本即具可预见风险：`¬ D.SafeOutcome a w ∧ ForeseeableRisk D a w`。
 - **Lean 标识符**：`Ethica.System.willful_ignorance_no_excuse`
@@ -85,7 +85,7 @@ theorem willful_ignorance_no_excuse {W : Type u} {Act : Type v}
 这不只是礼貌或美德，而是有限理性者逼近真理的**结构优势**——开放、诚实的理性对话，天生就比任何单一个体的独断更接近真相。
 
 <details>
-<summary>🔬 展开查看：严格形式化表述与 Lean 4 机检证明（✅ 推论 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 机检证明（推论 · 零 sorry）</summary>
 
 - **形式化陈述**：设两个主体持有自反认知关系 `R_A` 与 `R_B`，其联合关系 `PooledRel R_A R_B w v := R_A w v ∧ R_B w v` 仍保持自反，且同时蕴含双方各自的全部原有知识。
 - **Lean 标识符**：`Ethica.System.rational_dialogue_epistemic_synergy`

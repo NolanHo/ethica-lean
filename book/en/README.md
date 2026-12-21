@@ -4,7 +4,7 @@
 
 > **How to read**: Every main section is written in plain prose with zero symbolic jargon. Expand any section's collapsible card to inspect the exact **Lean 4 proof and axiom audit**.
 
-👉 **[Read the Complete Book on One Page](FULL_BOOK.md)** · [简体中文版](../zh/README.md) · [System Blueprint](../BLUEPRINT.md) · [Repository Home](../../README.md)
+**[Read the Complete Book on One Page](FULL_BOOK.md)** · [简体中文版](../zh/README.md) · [System Blueprint](../BLUEPRINT.md) · [Repository Home](../../README.md)
 
 ## Table of Contents
 

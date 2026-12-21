@@ -15,7 +15,7 @@ Since Plato, philosophers treated knowledge as Justified True Belief. Then Bertr
 All three classical conditions hold, yet you merely got lucky. Lean verifies this 3-world countermodel directly, motivating our shift to Safe Knowledge in Volume I.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (🛡️ Counterexample · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Counterexample · 0 sorry)</summary>
 
 - **Formal Statement**：Explicit 3-world countermodel `clockFrame` refuting `∀ p w, JTB p w → Knows p w` at `luckyStop`.
 - **Lean Identifier**：`Ethica.Epistemology.jtb_does_not_imply_knowledge`
@@ -40,7 +40,7 @@ It sounds humble to say: "We don't know everything yet, but every truth is at le
 Frederic Fitch proved a shocking twist: if there exists an unknown truth—say, "P is true and nobody knows P"—then by that principle, someone must be able to know *"P is true and nobody knows P."* Yet knowing that sentence means simultaneously knowing P and knowing nobody knows P, an immediate contradiction! Under classical logic, modest knowability collapses into omniscience.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (⚡ Paradox · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Paradox · 0 sorry)</summary>
 
 - **Formal Statement**：In `FitchSystem`, `∀ p w, p w → ◇ K p w` entails `∀ p w, p w → K p w` (relying on classical double-negation elimination, as surfaced by `#print axioms`).
 - **Lean Identifier**：`Ethica.Epistemology.fitch_omniscience_collapse`
@@ -70,7 +70,7 @@ We like to imagine our minds are transparent: whenever we know something, we sur
 Timothy Williamson dismantled this picture with a simple margin-of-error chain: if your eyes cannot distinguish heights differing by 1 inch, a 100-inch tree lets you know "it is under 102 inches," yet prevents you from knowing *that you know* it (since 101 inches looks identical, and from 101 inches, 102 is indistinguishable).
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (🛡️ Counterexample · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Counterexample · 0 sorry)</summary>
 
 - **Formal Statement**：Explicit 3-world reflexive, symmetric, non-transitive countermodel refuting unconditional `K p → K K p`.
 - **Lean Identifier**：`Ethica.Epistemology.kk_fails_without_transitivity`
@@ -95,7 +95,7 @@ Debates about ethics constantly try to smuggle values out of facts—"that's jus
 David Hume exposed the leap from *is* to *ought*. Lean verifies this semantic gap directly: holding every factual truth completely fixed, two equally consistent normative systems can still command opposite duties. That is why Volume II declares its starting values in plain sight.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (🛡️ Counterexample · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Counterexample · 0 sorry)</summary>
 
 - **Formal Statement**：Semantic independence theorem: keeping all descriptive premises at `w` identical, two valid `DeonticFrame`s yield `Obligatory F1 p w` and `Forbidden F2 p w` for any contingent `p`.
 - **Lean Identifier**：`Ethica.Ethics.hume_guillotine`
@@ -128,7 +128,7 @@ Consider four ordinary statements: (1) John ought to help his neighbor; (2) if h
 Roderick Chisholm showed in 1963 that Standard Deontic Logic explodes into contradiction when fed these four common-sense sentences. In the very same Lean file, we prove both the collapse of SDL and a clean 4-world preference-ranked model where all four statements hold together consistently.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (🛡️ Counterexample · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Counterexample · 0 sorry)</summary>
 
 - **Formal Statement**：Proves joint inconsistency of Chisholm's four premises in SDL (`DeonticFrame`), followed by a verified 4-world consistent reconstruction under `DyadicOught`.
 - **Lean Identifier**：`Ethica.Ethics.chisholm_paradox_sdl_inconsistent`
@@ -160,7 +160,7 @@ If you try to score societies purely by arithmetic, two natural formulas come to
 Derek Parfit revealed fatal flaws in both, and Lean verifies each one: Total Utilitarianism inevitably favors an enormous world of barely worthwhile lives over a thriving society; Average Utilitarianism bizarrely ranks adding a very happy person (90 to an average of 100) as making the world worse, and adding a suffering person (-5 to -10) as making it better. That twin impasse motivates Volume II's dignity-and-flourishing rules.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (⚡ Paradox · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Paradox · 0 sorry)</summary>
 
 - **Formal Statement**：Proves `parfit_repugnant_conclusion` for `BetterTotal`, alongside `average_util_penalizes_happy_addition` and `average_util_sadistic_conclusion` for `BetterAverage`.
 - **Lean Identifier**：`Ethica.Ethics.parfit_repugnant_conclusion`
@@ -191,7 +191,7 @@ Immanuel Kant offered a famous test for any rule of action: imagine it became a 
 A false promise to repay a loan only works because people still trust promises. Make false promising universal, and lenders immediately stop believing promises—destroying the very institution the deceiver hoped to exploit. Lean verifies Kant's deduction while making the underlying institutional trust premises completely explicit.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (✅ Conclusion · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Conclusion · 0 sorry)</summary>
 
 - **Formal Statement**：Within `PromiseInstitution`, proves `¬ PassesUniversalizability I .falsePromise` (Contradiction in Conception) alongside non-vacuity witness `honest_promise_is_universalizable`.
 - **Lean Identifier**：`Ethica.Ethics.kant_false_promise_self_defeating`

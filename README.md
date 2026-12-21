@@ -5,7 +5,7 @@
 **A Readable Philosophy Book Verified by Machine (Lean 4)**  
 *No symbolic notation required to read · Expand any section to inspect its zero-`sorry` Lean 4 proof*
 
-**English** | [简体中文](README.zh-CN.md) | 👉 **[Read the Book (EN)](book/en/FULL_BOOK.md)** | 👉 **[一页通读中文书](book/zh/FULL_BOOK.md)** | [Dependency Blueprint](book/BLUEPRINT.md)
+**English** | [简体中文](README.zh-CN.md) | **[Read the Book (EN)](book/en/FULL_BOOK.md)** | **[一页通读中文书](book/zh/FULL_BOOK.md)** | [Dependency Blueprint](book/BLUEPRINT.md)
 
 </div>
 
@@ -26,7 +26,7 @@ In **ethica-lean**, every chapter is compiled directly from Lean 4 sources into 
 | **Vol. III** | **How Should We Act When We Cannot Be Certain?** — Precaution under risk, accountability for willful ignorance, and why honest dialogue sharpens truth. | [English](book/en/vol3-epistemic-ethics.md) · [中文](book/zh/vol3-epistemic-ethics.md) |
 | **Appendix** | **Seven Classic Traps in the History of Philosophy** — Gettier, Fitch, Williamson, Hume, Chisholm, Parfit, and Kant verified by machine. | [English](book/en/appendix-audits.md) · [中文](book/zh/appendix-audits.md) |
 
-👉 Want to read straight through? Open **[`book/en/FULL_BOOK.md`](book/en/FULL_BOOK.md)** or inspect the visual dependency graph in **[`book/BLUEPRINT.md`](book/BLUEPRINT.md)**.
+Want to read straight through? Open **[`book/en/FULL_BOOK.md`](book/en/FULL_BOOK.md)** or inspect the visual dependency graph in **[`book/BLUEPRINT.md`](book/BLUEPRINT.md)**.
 
 ---
 

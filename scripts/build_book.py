@@ -64,11 +64,11 @@ VOLUMES = [
 ]
 
 KIND_META = {
-    "axiom": ("出发点", "Starting Principle", "⚖️"),
-    "definition": ("核心概念", "Core Concept", "📐"),
-    "theorem": ("推论", "Conclusion", "✅"),
-    "refutation": ("反例检验", "Counterexample", "🛡️"),
-    "tension": ("悖论警示", "Paradox", "⚡"),
+    "axiom": ("出发点", "Starting Principle"),
+    "definition": ("核心概念", "Core Concept"),
+    "theorem": ("推论", "Conclusion"),
+    "refutation": ("反例检验", "Counterexample"),
+    "tension": ("悖论警示", "Paradox"),
 }
 
 
@@ -252,7 +252,7 @@ def format_axioms_badge(e: Entry, lang: str) -> str:
 
 
 def render_entry_block(e: Entry, lang: str, rel_prefix: str = "../..") -> List[str]:
-    k_zh, k_en, icon = KIND_META.get(e.kind, (e.kind, e.kind, "•"))
+    k_zh, k_en = KIND_META.get(e.kind, (e.kind, e.kind))
     k_label = k_zh if lang == "zh" else k_en
     etitle = e.title_zh if lang == "zh" else e.title_en
     ethesis = e.thesis_zh if lang == "zh" else e.thesis_en
@@ -269,9 +269,9 @@ def render_entry_block(e: Entry, lang: str, rel_prefix: str = "../..") -> List[s
     out.append(eprose)
     out.append("")
     summary = (
-        f"🔬 展开查看：严格形式化表述与 Lean 4 机检证明（{icon} {k_label} · 零 sorry）"
+        f"查看形式化陈述与 Lean 4 机检证明（{k_label} · 零 sorry）"
         if lang == "zh"
-        else f"🔬 Inspect formal statement & Lean 4 machine-checked proof ({icon} {k_label} · 0 sorry)"
+        else f"Inspect formal statement & Lean 4 proof ({k_label} · 0 sorry)"
     )
     out.append("<details>")
     out.append(f"<summary>{summary}</summary>")
@@ -376,7 +376,7 @@ def render_book_index(entries: List[Entry], lang: str) -> str:
             "",
             "> **阅读提示**：全书正文采用零符号日常语言编写，像一本哲学小册子一样从头读起即可；每条结论下方都折叠着对应的 **Lean 4 机器证明与公理审计**，随时按需展开。",
             "",
-            "👉 **[一页通读全书（推荐）](FULL_BOOK.md)** · [English Edition](../en/README.md) · [全体系依赖蓝图](../BLUEPRINT.md) · [返回首页](../../README.zh-CN.md)",
+            "**[一页通读全书](FULL_BOOK.md)** · [English Edition](../en/README.md) · [全体系依赖蓝图](../BLUEPRINT.md) · [返回首页](../../README.zh-CN.md)",
             "",
             "## 目录",
             "",
@@ -398,7 +398,7 @@ def render_book_index(entries: List[Entry], lang: str) -> str:
             "",
             "> **How to read**: Every main section is written in plain prose with zero symbolic jargon. Expand any section's collapsible card to inspect the exact **Lean 4 proof and axiom audit**.",
             "",
-            "👉 **[Read the Complete Book on One Page](FULL_BOOK.md)** · [简体中文版](../zh/README.md) · [System Blueprint](../BLUEPRINT.md) · [Repository Home](../../README.md)",
+            "**[Read the Complete Book on One Page](FULL_BOOK.md)** · [简体中文版](../zh/README.md) · [System Blueprint](../BLUEPRINT.md) · [Repository Home](../../README.md)",
             "",
             "## Table of Contents",
             "",
@@ -479,7 +479,7 @@ def render_blueprint(entries: List[Entry]) -> str:
     ])
 
     for e in entries:
-        _, k_en, icon = KIND_META.get(e.kind, (e.kind, e.kind, "•"))
+        _, k_en = KIND_META.get(e.kind, (e.kind, e.kind))
         if e.kind in ("axiom", "definition"):
             ax_cell = "Type-checked def/axiom"
         elif not e.axioms:
@@ -487,7 +487,7 @@ def render_blueprint(entries: List[Entry]) -> str:
         else:
             ax_cell = ", ".join(f"`{a}`" for a in e.axioms)
         lines.append(
-            f"| **{e.id}** | {e.volume} | {icon} {k_en} | {e.title_zh}<br>_{e.title_en}_ | {ax_cell} | [`{Path(e.rel_path).name}#L{e.line_no}`](../{e.rel_path}#L{e.line_no}) |"
+            f"| **{e.id}** | {e.volume} | {k_en} | {e.title_zh}<br>_{e.title_en}_ | {ax_cell} | [`{Path(e.rel_path).name}#L{e.line_no}`](../{e.rel_path}#L{e.line_no}) |"
         )
 
     lines.append("")

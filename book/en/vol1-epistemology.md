@@ -17,7 +17,7 @@ Your belief is true, and you had an ordinary reason to trust the clock. Still, y
 We therefore define **Safe Knowledge** around stability: a belief counts as knowledge only when it would still be right across all closely similar situations, not just by accident right now.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (📐 Core Concept · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Core Concept · 0 sorry)</summary>
 
 - **Formal Statement**：Given a reflexive closeness relation `Close`, an agent has `SafeKnowledge` of `p` at `w` iff `Bel p w` and for every `v` with `Close w v`, `Bel p v → p v`.
 - **Lean Identifier**：`Ethica.System.SafeKnowledge`
@@ -41,7 +41,7 @@ When we say "I thought I knew, but I was wrong," what failed wasn't knowledge tu
 Because reality is trivially close to itself, reliability across all nearby situations automatically guarantees truth right here and now. Reliability entails truth.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (✅ Conclusion · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Conclusion · 0 sorry)</summary>
 
 - **Formal Statement**：On any reflexive safety frame, `SafeKnowledge F Bel p w → p w`.
 - **Lean Identifier**：`Ethica.System.safe_knowledge_is_factive`
@@ -67,7 +67,7 @@ In markets, guesses, and bad arguments, people routinely mistake a lucky outcome
 This theorem draws an uncompromising line between coincidence and knowledge: if a small, easily realized shift in circumstances would have led your same method into error, your current right answer is mere luck, not knowledge.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (✅ Conclusion · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Conclusion · 0 sorry)</summary>
 
 - **Formal Statement**：If `∃ v, F.Close w v ∧ Bel p v ∧ ¬ p v`, then `¬ SafeKnowledge F Bel p w`.
 - **Lean Identifier**：`Ethica.System.safe_knowledge_excludes_lucky_guess`
@@ -97,7 +97,7 @@ If the tree is actually 100 inches tall, you genuinely *know* it is under 102 in
 Yet you do *not* safely know that you know it: for all you can tell, the tree might be 101 inches tall, from which 102 inches lies right within error range. Genuine knowledge coexists with principled epistemic humility.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (✅ Conclusion · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Conclusion · 0 sorry)</summary>
 
 - **Formal Statement**：On the reflexive, symmetric, non-transitive margin-of-error frame `marginSafetyFrame`, we exhibit an explicit countermodel where `SafeKnowledge p s0` holds while `SafeKnowledge (SafeKnowledge p) s0` fails.
 - **Lean Identifier**：`Ethica.System.fallibilist_humility`
@@ -135,7 +135,7 @@ If finite minds are neither omniscient nor infallible, is seeking truth hopeless
 Think of solving a mystery with ten suspects. Each piece of truthful evidence crosses out scenarios that can no longer hold. Nothing you already genuinely knew is lost by narrowing the field, and the new evidence itself becomes part of what you now know. Knowledge grows incrementally by eliminating error.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (✅ Conclusion · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Conclusion · 0 sorry)</summary>
 
 - **Formal Statement**：Restricting an epistemic relation via `UpdateRel R e w v := R w v ∧ e v` preserves all prior knowledge (`Box R p w → Box (UpdateRel R e) p w`) and yields `Box (UpdateRel R e) e w`.
 - **Lean Identifier**：`Ethica.System.evidence_update_preserves_and_gains`

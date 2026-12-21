@@ -17,7 +17,7 @@ We instead place two transparent benchmarks at the foundation of our ethics:
 2. **A Flourishing Threshold**, strictly higher than bare dignity, distinguishing richly worthwhile lives from lives that are barely worth living.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (⚖️ Starting Principle · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Starting Principle · 0 sorry)</summary>
 
 - **Formal Statement**：Structure `DignityStandards` explicitly stipulates `dignityFloor`, `flourishingFloor`, and the strict ordering `dignityFloor < flourishingFloor`.
 - **Lean Identifier**：`Ethica.System.DignityStandards`
@@ -45,7 +45,7 @@ Yet total well-being still matters once basic boundaries are respected. We there
 3. **Aggregate welfare third**: once both guardrails are satisfied, more total well-being is better.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (📐 Core Concept · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Core Concept · 0 sorry)</summary>
 
 - **Formal Statement**：Three-tier lexicographic ordering `DignityBetter S P Q` over populations: Tier 1 enforces universal `dignityFloor`, Tier 2 enforces `flourishingFloor`, and Tier 3 breaks ties by `BetterTotal P Q`.
 - **Lean Identifier**：`Ethica.System.DignityBetter`
@@ -76,7 +76,7 @@ Derek Parfit famously showed (Appendix A6) that pure Total Utilitarianism forces
 Under our three-step ordering, Lean certifies that no population size can ever cross the flourishing barrier—Parfit's Repugnant Conclusion is strictly impossible here.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (✅ Conclusion · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Conclusion · 0 sorry)</summary>
 
 - **Formal Statement**：For any `A` with `AllAtLeast A S.flourishingFloor` and any `Z` with `AllBelow Z S.flourishingFloor`, `¬ DignityBetter S Z A`.
 - **Lean Identifier**：`Ethica.System.dignity_ethics_blocks_repugnant_conclusion`
@@ -122,7 +122,7 @@ Ursula K. Le Guin's story *The Ones Who Walk Away from Omelas* imagines a blissf
 Pure arithmetic says one child's suffering is easily outweighed by ten thousand happy citizens. This theorem makes individual dignity non-tradable: no collective surplus can justify pushing even one person below the basic floor.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (✅ Conclusion · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Conclusion · 0 sorry)</summary>
 
 - **Formal Statement**：Whenever `AllAtLeast Fair S.dignityFloor` and `HasMemberBelow Exploit S.dignityFloor`, `DignityBetter S Fair Exploit` holds regardless of total welfare.
 - **Lean Identifier**：`Ethica.System.dignity_floor_protects_minority`
@@ -149,7 +149,7 @@ Classical deontic logic suffered from an absurd flaw (Appendix A5): once you bro
 Real people make mistakes, and real ethics must still guide what we do *next*. By ranking reachable outcomes by preference, we prove that as long as finitely many options remain after a failure, a best remedial action always exists.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (✅ Conclusion · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Conclusion · 0 sorry)</summary>
 
 - **Formal Statement**：For any `PreferenceModel W` and any finite non-empty list `options`, there exists `best ∈ options` maximizing `M.rank`.
 - **Lean Identifier**：`Ethica.System.subideal_repair_always_exists`

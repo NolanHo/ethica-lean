@@ -23,7 +23,7 @@ Your belief is true, and you had an ordinary reason to trust the clock. Still, y
 We therefore define **Safe Knowledge** around stability: a belief counts as knowledge only when it would still be right across all closely similar situations, not just by accident right now.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (📐 Core Concept · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Core Concept · 0 sorry)</summary>
 
 - **Formal Statement**：Given a reflexive closeness relation `Close`, an agent has `SafeKnowledge` of `p` at `w` iff `Bel p w` and for every `v` with `Close w v`, `Bel p v → p v`.
 - **Lean Identifier**：`Ethica.System.SafeKnowledge`
@@ -47,7 +47,7 @@ When we say "I thought I knew, but I was wrong," what failed wasn't knowledge tu
 Because reality is trivially close to itself, reliability across all nearby situations automatically guarantees truth right here and now. Reliability entails truth.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (✅ Conclusion · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Conclusion · 0 sorry)</summary>
 
 - **Formal Statement**：On any reflexive safety frame, `SafeKnowledge F Bel p w → p w`.
 - **Lean Identifier**：`Ethica.System.safe_knowledge_is_factive`
@@ -73,7 +73,7 @@ In markets, guesses, and bad arguments, people routinely mistake a lucky outcome
 This theorem draws an uncompromising line between coincidence and knowledge: if a small, easily realized shift in circumstances would have led your same method into error, your current right answer is mere luck, not knowledge.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (✅ Conclusion · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Conclusion · 0 sorry)</summary>
 
 - **Formal Statement**：If `∃ v, F.Close w v ∧ Bel p v ∧ ¬ p v`, then `¬ SafeKnowledge F Bel p w`.
 - **Lean Identifier**：`Ethica.System.safe_knowledge_excludes_lucky_guess`
@@ -103,7 +103,7 @@ If the tree is actually 100 inches tall, you genuinely *know* it is under 102 in
 Yet you do *not* safely know that you know it: for all you can tell, the tree might be 101 inches tall, from which 102 inches lies right within error range. Genuine knowledge coexists with principled epistemic humility.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (✅ Conclusion · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Conclusion · 0 sorry)</summary>
 
 - **Formal Statement**：On the reflexive, symmetric, non-transitive margin-of-error frame `marginSafetyFrame`, we exhibit an explicit countermodel where `SafeKnowledge p s0` holds while `SafeKnowledge (SafeKnowledge p) s0` fails.
 - **Lean Identifier**：`Ethica.System.fallibilist_humility`
@@ -141,7 +141,7 @@ If finite minds are neither omniscient nor infallible, is seeking truth hopeless
 Think of solving a mystery with ten suspects. Each piece of truthful evidence crosses out scenarios that can no longer hold. Nothing you already genuinely knew is lost by narrowing the field, and the new evidence itself becomes part of what you now know. Knowledge grows incrementally by eliminating error.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (✅ Conclusion · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Conclusion · 0 sorry)</summary>
 
 - **Formal Statement**：Restricting an epistemic relation via `UpdateRel R e w v := R w v ∧ e v` preserves all prior knowledge (`Box R p w → Box (UpdateRel R e) p w`) and yields `Box (UpdateRel R e) e w`.
 - **Lean Identifier**：`Ethica.System.evidence_update_preserves_and_gains`
@@ -179,7 +179,7 @@ We instead place two transparent benchmarks at the foundation of our ethics:
 2. **A Flourishing Threshold**, strictly higher than bare dignity, distinguishing richly worthwhile lives from lives that are barely worth living.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (⚖️ Starting Principle · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Starting Principle · 0 sorry)</summary>
 
 - **Formal Statement**：Structure `DignityStandards` explicitly stipulates `dignityFloor`, `flourishingFloor`, and the strict ordering `dignityFloor < flourishingFloor`.
 - **Lean Identifier**：`Ethica.System.DignityStandards`
@@ -207,7 +207,7 @@ Yet total well-being still matters once basic boundaries are respected. We there
 3. **Aggregate welfare third**: once both guardrails are satisfied, more total well-being is better.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (📐 Core Concept · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Core Concept · 0 sorry)</summary>
 
 - **Formal Statement**：Three-tier lexicographic ordering `DignityBetter S P Q` over populations: Tier 1 enforces universal `dignityFloor`, Tier 2 enforces `flourishingFloor`, and Tier 3 breaks ties by `BetterTotal P Q`.
 - **Lean Identifier**：`Ethica.System.DignityBetter`
@@ -238,7 +238,7 @@ Derek Parfit famously showed (Appendix A6) that pure Total Utilitarianism forces
 Under our three-step ordering, Lean certifies that no population size can ever cross the flourishing barrier—Parfit's Repugnant Conclusion is strictly impossible here.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (✅ Conclusion · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Conclusion · 0 sorry)</summary>
 
 - **Formal Statement**：For any `A` with `AllAtLeast A S.flourishingFloor` and any `Z` with `AllBelow Z S.flourishingFloor`, `¬ DignityBetter S Z A`.
 - **Lean Identifier**：`Ethica.System.dignity_ethics_blocks_repugnant_conclusion`
@@ -284,7 +284,7 @@ Ursula K. Le Guin's story *The Ones Who Walk Away from Omelas* imagines a blissf
 Pure arithmetic says one child's suffering is easily outweighed by ten thousand happy citizens. This theorem makes individual dignity non-tradable: no collective surplus can justify pushing even one person below the basic floor.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (✅ Conclusion · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Conclusion · 0 sorry)</summary>
 
 - **Formal Statement**：Whenever `AllAtLeast Fair S.dignityFloor` and `HasMemberBelow Exploit S.dignityFloor`, `DignityBetter S Fair Exploit` holds regardless of total welfare.
 - **Lean Identifier**：`Ethica.System.dignity_floor_protects_minority`
@@ -311,7 +311,7 @@ Classical deontic logic suffered from an absurd flaw (Appendix A5): once you bro
 Real people make mistakes, and real ethics must still guide what we do *next*. By ranking reachable outcomes by preference, we prove that as long as finitely many options remain after a failure, a best remedial action always exists.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (✅ Conclusion · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Conclusion · 0 sorry)</summary>
 
 - **Formal Statement**：For any `PreferenceModel W` and any finite non-empty list `options`, there exists `best ∈ options` maximizing `M.rank`.
 - **Lean Identifier**：`Ethica.System.subideal_repair_always_exists`
@@ -365,7 +365,7 @@ A common excuse for recklessness is: "Nobody knows for sure that anything bad wi
 Put Volume I's bounded knowledge together with Volume II's dignity boundary, and the flaw becomes clear. Imagine a doctor choosing between a thoroughly safe treatment and an untested drug that could be fatal under realistic conditions. Even without knowing for certain how this patient will react, the safe choice guarantees protection while the gamble introduces a foreseeable risk of grave harm. Uncertainty calls for precaution, not reckless betting.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (✅ Conclusion · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Conclusion · 0 sorry)</summary>
 
 - **Formal Statement**：In any reflexive `EpistemicDecision`, `EpistemicallySafe D safeAct w` and `ForeseeableRisk D riskyAct w` imply `D.SafeOutcome safeAct w ∧ ¬ EpistemicallySafe D riskyAct w`.
 - **Lean Identifier**：`Ethica.System.precautionary_duty_under_uncertainty`
@@ -396,7 +396,7 @@ Suppose a factory manager suspects chemical runoff might be toxic, and the lab r
 We must sharply separate two kinds of ignorance: excusable human limits after honest inquiry, and *willful ignorance*—deliberately staying in the dark to manufacture plausible deniability. Whenever an available truthful check would have revealed the harm, acting without checking both inflicts real harm and carries foreseeable risk.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (✅ Conclusion · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Conclusion · 0 sorry)</summary>
 
 - **Formal Statement**：If truthful evidence `e w` would establish `Box (UpdateRel D.KRel e) (mNot (D.SafeOutcome a)) w`, then `¬ D.SafeOutcome a w ∧ ForeseeableRisk D a w`.
 - **Lean Identifier**：`Ethica.System.willful_ignorance_no_excuse`
@@ -425,7 +425,7 @@ Volume I established that every individual perspective is limited. How should fi
 Picture two observers watching a valley from opposite ridges: one can rule out smoke on the north side, the other on the south side. When they honestly pool their observations, reality still remains consistent with their joint view, and every fact known to either observer is preserved in their shared picture. Honest dialogue is not just polite—it is structurally superior to solitary certainty.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (✅ Conclusion · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Conclusion · 0 sorry)</summary>
 
 - **Formal Statement**：For reflexive epistemic relations `R_A` and `R_B`, `PooledRel R_A R_B` remains reflexive and preserves every proposition known under `R_A` or `R_B`.
 - **Lean Identifier**：`Ethica.System.rational_dialogue_epistemic_synergy`
@@ -464,7 +464,7 @@ Since Plato, philosophers treated knowledge as Justified True Belief. Then Bertr
 All three classical conditions hold, yet you merely got lucky. Lean verifies this 3-world countermodel directly, motivating our shift to Safe Knowledge in Volume I.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (🛡️ Counterexample · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Counterexample · 0 sorry)</summary>
 
 - **Formal Statement**：Explicit 3-world countermodel `clockFrame` refuting `∀ p w, JTB p w → Knows p w` at `luckyStop`.
 - **Lean Identifier**：`Ethica.Epistemology.jtb_does_not_imply_knowledge`
@@ -489,7 +489,7 @@ It sounds humble to say: "We don't know everything yet, but every truth is at le
 Frederic Fitch proved a shocking twist: if there exists an unknown truth—say, "P is true and nobody knows P"—then by that principle, someone must be able to know *"P is true and nobody knows P."* Yet knowing that sentence means simultaneously knowing P and knowing nobody knows P, an immediate contradiction! Under classical logic, modest knowability collapses into omniscience.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (⚡ Paradox · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Paradox · 0 sorry)</summary>
 
 - **Formal Statement**：In `FitchSystem`, `∀ p w, p w → ◇ K p w` entails `∀ p w, p w → K p w` (relying on classical double-negation elimination, as surfaced by `#print axioms`).
 - **Lean Identifier**：`Ethica.Epistemology.fitch_omniscience_collapse`
@@ -519,7 +519,7 @@ We like to imagine our minds are transparent: whenever we know something, we sur
 Timothy Williamson dismantled this picture with a simple margin-of-error chain: if your eyes cannot distinguish heights differing by 1 inch, a 100-inch tree lets you know "it is under 102 inches," yet prevents you from knowing *that you know* it (since 101 inches looks identical, and from 101 inches, 102 is indistinguishable).
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (🛡️ Counterexample · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Counterexample · 0 sorry)</summary>
 
 - **Formal Statement**：Explicit 3-world reflexive, symmetric, non-transitive countermodel refuting unconditional `K p → K K p`.
 - **Lean Identifier**：`Ethica.Epistemology.kk_fails_without_transitivity`
@@ -544,7 +544,7 @@ Debates about ethics constantly try to smuggle values out of facts—"that's jus
 David Hume exposed the leap from *is* to *ought*. Lean verifies this semantic gap directly: holding every factual truth completely fixed, two equally consistent normative systems can still command opposite duties. That is why Volume II declares its starting values in plain sight.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (🛡️ Counterexample · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Counterexample · 0 sorry)</summary>
 
 - **Formal Statement**：Semantic independence theorem: keeping all descriptive premises at `w` identical, two valid `DeonticFrame`s yield `Obligatory F1 p w` and `Forbidden F2 p w` for any contingent `p`.
 - **Lean Identifier**：`Ethica.Ethics.hume_guillotine`
@@ -577,7 +577,7 @@ Consider four ordinary statements: (1) John ought to help his neighbor; (2) if h
 Roderick Chisholm showed in 1963 that Standard Deontic Logic explodes into contradiction when fed these four common-sense sentences. In the very same Lean file, we prove both the collapse of SDL and a clean 4-world preference-ranked model where all four statements hold together consistently.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (🛡️ Counterexample · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Counterexample · 0 sorry)</summary>
 
 - **Formal Statement**：Proves joint inconsistency of Chisholm's four premises in SDL (`DeonticFrame`), followed by a verified 4-world consistent reconstruction under `DyadicOught`.
 - **Lean Identifier**：`Ethica.Ethics.chisholm_paradox_sdl_inconsistent`
@@ -609,7 +609,7 @@ If you try to score societies purely by arithmetic, two natural formulas come to
 Derek Parfit revealed fatal flaws in both, and Lean verifies each one: Total Utilitarianism inevitably favors an enormous world of barely worthwhile lives over a thriving society; Average Utilitarianism bizarrely ranks adding a very happy person (90 to an average of 100) as making the world worse, and adding a suffering person (-5 to -10) as making it better. That twin impasse motivates Volume II's dignity-and-flourishing rules.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (⚡ Paradox · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Paradox · 0 sorry)</summary>
 
 - **Formal Statement**：Proves `parfit_repugnant_conclusion` for `BetterTotal`, alongside `average_util_penalizes_happy_addition` and `average_util_sadistic_conclusion` for `BetterAverage`.
 - **Lean Identifier**：`Ethica.Ethics.parfit_repugnant_conclusion`
@@ -640,7 +640,7 @@ Immanuel Kant offered a famous test for any rule of action: imagine it became a 
 A false promise to repay a loan only works because people still trust promises. Make false promising universal, and lenders immediately stop believing promises—destroying the very institution the deceiver hoped to exploit. Lean verifies Kant's deduction while making the underlying institutional trust premises completely explicit.
 
 <details>
-<summary>🔬 Inspect formal statement & Lean 4 machine-checked proof (✅ Conclusion · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Conclusion · 0 sorry)</summary>
 
 - **Formal Statement**：Within `PromiseInstitution`, proves `¬ PassesUniversalizability I .falsePromise` (Contradiction in Conception) alongside non-vacuity witness `honest_promise_is_universalizable`.
 - **Lean Identifier**：`Ethica.Ethics.kant_false_promise_self_defeating`

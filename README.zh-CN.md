@@ -5,7 +5,7 @@
 **一本写给普通人读、并由计算机验证的哲学小书（Lean 4）**  
 *正文零数学符号，打开就能顺畅读完 · 点开每节下方的折叠卡片即可查验零 `sorry` 的 Lean 4 机器证明*
 
-[English](README.md) | **简体中文** | 👉 **[一页通读中文全书](book/zh/FULL_BOOK.md)** | [Read in English](book/en/FULL_BOOK.md) | [全体系依赖蓝图](book/BLUEPRINT.md)
+[English](README.md) | **简体中文** | **[一页通读中文全书](book/zh/FULL_BOOK.md)** | [Read in English](book/en/FULL_BOOK.md) | [全体系依赖蓝图](book/BLUEPRINT.md)
 
 </div>
 
@@ -26,7 +26,7 @@
 | **第三卷** | **看不清未来时，人该怎么负责任地行动？** —— 风险面前的谨慎、“故意不看”的责任，以及为什么诚实对话比独断更接近真相。 | [中文版](book/zh/vol3-epistemic-ethics.md) · [English](book/en/vol3-epistemic-ethics.md) |
 | **附录** | **历史上七个著名的思想陷阱** —— 停摆的钟、菲奇悖论、休谟铡刀、爽约的邻居、帕菲特难题与康德撒谎借钱测试。 | [中文版](book/zh/appendix-audits.md) · [English](book/en/appendix-audits.md) |
 
-👉 推荐直接打开 **[一页通读全书 `book/zh/FULL_BOOK.md`](book/zh/FULL_BOOK.md)**；如果想看整套思想的逻辑脉络，可以查看 **[Mermaid 依赖图谱与公理账本 `book/BLUEPRINT.md`](book/BLUEPRINT.md)**。
+推荐直接打开 **[一页通读全书 `book/zh/FULL_BOOK.md`](book/zh/FULL_BOOK.md)**；如果想看整套思想的逻辑脉络，可以查看 **[Mermaid 依赖图谱与公理账本 `book/BLUEPRINT.md`](book/BLUEPRINT.md)**。
 
 ---
 

@@ -4,7 +4,7 @@
 
 > **阅读提示**：全书正文采用零符号日常语言编写，像一本哲学小册子一样从头读起即可；每条结论下方都折叠着对应的 **Lean 4 机器证明与公理审计**，随时按需展开。
 
-👉 **[一页通读全书（推荐）](FULL_BOOK.md)** · [English Edition](../en/README.md) · [全体系依赖蓝图](../BLUEPRINT.md) · [返回首页](../../README.zh-CN.md)
+**[一页通读全书](FULL_BOOK.md)** · [English Edition](../en/README.md) · [全体系依赖蓝图](../BLUEPRINT.md) · [返回首页](../../README.zh-CN.md)
 
 ## 目录
 

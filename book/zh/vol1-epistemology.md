@@ -19,7 +19,7 @@
 因此，我们重新刻画“知识”：只有当一种判断不仅在此时此刻为真，而且在周围相近的情境下也足够可靠、不会轻易出错时，它才配得上被称为**可靠的知识**。
 
 <details>
-<summary>🔬 展开查看：严格形式化表述与 Lean 4 机检证明（📐 核心概念 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 机检证明（核心概念 · 零 sorry）</summary>
 
 - **形式化陈述**：给定刻画“处境相近性”的自反关系 `Close`，主体在现实世界 `w` 对命题 `p` 拥有安全知识，当且仅当主体在 `w` 相信 `p`，且对一切与 `w` 相近的世界 `v`，凡主体相信 `p` 必有 `p v`。
 - **Lean 标识符**：`Ethica.System.SafeKnowledge`
@@ -43,7 +43,7 @@ def SafeKnowledge {W : Type u} (F : SafetyFrame W) (Bel : WorldProp W → WorldP
 按照上一节对可靠知识的刻画，我们甚至不需要把“必须为真”硬塞成一条额外规定：因为眼前的现实本身就是离现实最近的情况。既然你在一切相近处境里都不会错，你在现实此刻自然也不会错。可靠自然蕴含真实。
 
 <details>
-<summary>🔬 展开查看：严格形式化表述与 Lean 4 机检证明（✅ 推论 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 机检证明（推论 · 零 sorry）</summary>
 
 - **形式化陈述**：对任意满足自反性的安全框架，安全知识必然满足真理性：`SafeKnowledge F Bel p w → p w`。
 - **Lean 标识符**：`Ethica.System.safe_knowledge_is_factive`
@@ -69,7 +69,7 @@ theorem safe_knowledge_is_factive {W : Type u} (F : SafetyFrame W)
 这条推论把“结果恰好正确”和“真正知道”一刀切开：只要在稍微不同的相近情境中，你的同一套判断方式就会把你带进错误，那你此刻的正确就只是运气。知识考验的不是一次中奖，而是抗干扰的能力。
 
 <details>
-<summary>🔬 展开查看：严格形式化表述与 Lean 4 机检证明（✅ 推论 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 机检证明（推论 · 零 sorry）</summary>
 
 - **形式化陈述**：若存在与现实相近的世界 `v` 满足主体相信 `p` 而 `¬ p v`，则主体在 `w` 不具有关于 `p` 的安全知识：`¬ SafeKnowledge F Bel p w`。
 - **Lean 标识符**：`Ethica.System.safe_knowledge_excludes_lucky_guess`
@@ -101,7 +101,7 @@ theorem safe_knowledge_excludes_lucky_guess {W : Type u} (F : SafetyFrame W)
 这就是**认知谦逊**的深层来由：承认自己会受限于判断边界，并不是放弃真理，而是诚实地知道，**“我对了”和“我绝对确定我对了”之间，永远隔着一层安全距离**。
 
 <details>
-<summary>🔬 展开查看：严格形式化表述与 Lean 4 机检证明（✅ 推论 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 机检证明（推论 · 零 sorry）</summary>
 
 - **形式化陈述**：在自反且对称但不要求传递的 ±1 误差安全框架 `marginSafetyFrame` 上，构造反模型证出 `SafeKnowledge p s0` 成立，而二阶安全知识 `SafeKnowledge (SafeKnowledge p) s0` 不成立。
 - **Lean 标识符**：`Ethica.System.fallibilist_humility`
@@ -141,7 +141,7 @@ theorem fallibilist_humility :
 这个朴素的过程藏着一条极其坚固的规律：划掉假想并不会推翻你之前已经确知的一切，同时，每一条真实线索本身都会立刻成为你新掌握的知识。人类的理性不是一步登天的全知，而是靠一条条真实证据不断收紧边界。
 
 <details>
-<summary>🔬 展开查看：严格形式化表述与 Lean 4 机检证明（✅ 推论 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 机检证明（推论 · 零 sorry）</summary>
 
 - **形式化陈述**：以真实证据 `e` 限制认知可达关系（`UpdateRel R e w v := R w v ∧ e v`）后，既有知识得以保持（`Box R p w → Box (UpdateRel R e) p w`）且必获新知 `Box (UpdateRel R e) e w`。
 - **Lean 标识符**：`Ethica.System.evidence_update_preserves_and_gains`

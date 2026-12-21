@@ -17,7 +17,7 @@
 2. **充实门槛**：高于基本尊严之上，还存在着真正丰盈、有意义、值得去过的生活水准，它与“刚刚好不算受苦的勉强存活”有着本质差别。
 
 <details>
-<summary>🔬 展开查看：严格形式化表述与 Lean 4 机检证明（⚖️ 出发点 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 机检证明（出发点 · 零 sorry）</summary>
 
 - **形式化陈述**：定义规范参数结构 `DignityStandards`，显式包含尊严底线 `dignityFloor`、繁荣门槛 `flourishingFloor` 及严格序关系 `dignityFloor < flourishingFloor`。
 - **Lean 标识符**：`Ethica.System.DignityStandards`
@@ -45,7 +45,7 @@ structure DignityStandards where
 - **第三顺位（增进总福利）**：只有前两道关都过关且不相上下时，才把大家的幸福加总，谁的总分高谁更好。
 
 <details>
-<summary>🔬 展开查看：严格形式化表述与 Lean 4 机检证明（📐 核心概念 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 机检证明（核心概念 · 零 sorry）</summary>
 
 - **形式化陈述**：在 `DignityStandards` 上定义三层词典式道德排序 `DignityBetter S P Q`：先比全员尊严底线，次比繁荣门槛，最后在反稀释约束下比较总福利 `BetterTotal P Q`。
 - **Lean 标识符**：`Ethica.System.DignityBetter`
@@ -76,7 +76,7 @@ def DignityBetter (S : DignityStandards) (P Q : PosPopulation) : Prop :=
 这显然违背了我们对美好生活最起码的直觉。而在我们刚才确立的三步顺序里，计算机已经严格证明：**数量再大，也跨不过质量的门槛**。那个令人不安的“厌恶结论”，在这里被彻底挡在了门外。
 
 <details>
-<summary>🔬 展开查看：严格形式化表述与 Lean 4 机检证明（✅ 推论 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 机检证明（推论 · 零 sorry）</summary>
 
 - **形式化陈述**：对任意满足全员繁荣的群体 `A` 与任意全员低于繁荣门槛的群体 `Z`，恒有 `¬ DignityBetter S Z A`。
 - **Lean 标识符**：`Ethica.System.dignity_ethics_blocks_repugnant_conclusion`
@@ -122,7 +122,7 @@ theorem dignity_ethics_blocks_repugnant_conclusion
 如果道德只是一笔算术账，一万个人的幸福加起来轻而易举就能碾压一个孩子的痛苦，替罪羊就会显得“划算”。但本定理在体系最底层画下了一道不可逾越的红线：**人的尊严不是可以拿来凑总分的筹码**。哪怕只伤害一个无辜者的基本尊严，再庞大的集体红利也不能让这件事变得正当。
 
 <details>
-<summary>🔬 展开查看：严格形式化表述与 Lean 4 机检证明（✅ 推论 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 机检证明（推论 · 零 sorry）</summary>
 
 - **形式化陈述**：凡全员满足 `dignityFloor` 的群体 `Fair`，对任意存在成员低于 `dignityFloor` 的群体 `Exploit`，恒有 `DignityBetter S Fair Exploit`。
 - **Lean 标识符**：`Ethica.System.dignity_floor_protects_minority`
@@ -149,7 +149,7 @@ theorem dignity_floor_protects_minority
 现实中的人总会犯错。一套好用的伦理体系，必须能在“已经搞砸了”之后继续给人指路。在这里，只要我们按好坏顺序为各种处境排个名，那么无论你眼下已经偏离理想多远，只要手里还有有限个可选方案，就一定能挑出**当下最好的补救做法**，绝不会陷入逻辑死机。
 
 <details>
-<summary>🔬 展开查看：严格形式化表述与 Lean 4 机检证明（✅ 推论 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 机检证明（推论 · 零 sorry）</summary>
 
 - **形式化陈述**：对任意偏好模型 `M : PreferenceModel W` 及任意有限非空候选世界列表 `options`，必存在 `best ∈ options` 使得对所有 `u ∈ options` 均有 `M.rank u ≤ M.rank best`。
 - **Lean 标识符**：`Ethica.System.subideal_repair_always_exists`
