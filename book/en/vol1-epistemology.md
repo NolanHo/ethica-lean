@@ -2,7 +2,7 @@
 
 # Volume I: How Do We Come to Know?
 
-Starting from bare belief and following the history of epistemology step by step: why isn't belief or lucky true belief enough? Why did a two-thousand-year-old definition break on a stopped clock, forcing the turn to modal logic? Three distinct, consistent epistemic paths emerge: ideal S5, fallibilist safety, and graded credence.
+Starting from bare belief and tracing why Plato's two-thousand-year JTB broke on a stopped clock—forcing the turn to modal logic—we then relax ideal assumptions one layer at a time (Ideal S5 ⊂ Fallibilist Safety ⊂ Graded Credence) and derive four substantive laws: Everyone Knows ≠ Common Knowledge, Cromwell's Rule, Order Invariance, and Confirmation of Risky Predictions.
 
 ---
 
@@ -12,7 +12,7 @@ Starting from bare belief and following the history of epistemology step by step
 
 The simplest possible starting point for epistemology is pure belief: "if someone firmly believes a statement, they know it."
 
-Follow that assumption one step forward. Suppose person A believes it is raining outside while person B believes it is not. If belief alone constituted knowledge, two incompatible statements would simultaneously qualify as knowledge. Since the world cannot both be raining and not raining in the same state, pure belief collapses and forces our first requirement: knowledge must track truth.
+Follow that assumption one step forward. Suppose person A believes it is raining outside while person B believes it is not. If belief alone constituted knowledge, two incompatible statements would simultaneously qualify as knowledge. Since the world cannot both be raining and not raining in the same state, knowledge must at minimum track truth.
 
 <details>
 <summary>Inspect formal statement & Lean 4 proof (Counterexample)</summary>
@@ -21,7 +21,7 @@ Follow that assumption one step forward. Suppose person A believes it is raining
 - **Lean Identifier**：`Ethica.Epistemology.pure_belief_allows_contradiction`
 - **Logical Dependencies**：`0.1`
 - **Axiom Dependencies**：Purely constructive (no classical axioms)
-- **Source**：[`Ethica/Epistemology/Dialectics.lean#L33`](../../Ethica/Epistemology/Dialectics.lean#L33)
+- **Source**：[`Ethica/Epistemology/Dialectics.lean#L36`](../../Ethica/Epistemology/Dialectics.lean#L36)
 
 ```lean
 theorem pure_belief_allows_contradiction :
@@ -37,9 +37,9 @@ theorem pure_belief_allows_contradiction :
 
 > **Requiring belief to be true still fails to separate genuine understanding from a blind guess that happened to land on the right side.**
 
-After ruling out bare belief, the next natural candidate is true belief: you believe a claim, and it turns out to be true.
+After bare belief falls short, the next natural candidate is true belief: you believe a claim, and it turns out to be true.
 
-Yet imagine guessing "heads" before a fair coin is uncovered, and getting lucky. Under the exact same epistemic conditions, the coin could just as easily have landed tails, leaving your belief false. Mere true belief cannot separate knowledge from luck, forcing the next step: requiring justification or reasons—Plato's classical Justified True Belief (JTB).
+Yet imagine guessing "heads" before a fair coin is uncovered, and getting lucky. Under the exact same conditions, the coin could just as easily have landed tails, leaving your belief false. Mere true belief cannot separate knowledge from luck, leading to Plato's classical definition: Justified True Belief (JTB).
 
 <details>
 <summary>Inspect formal statement & Lean 4 proof (Counterexample)</summary>
@@ -48,7 +48,7 @@ Yet imagine guessing "heads" before a fair coin is uncovered, and getting lucky.
 - **Lean Identifier**：`Ethica.Epistemology.true_belief_vulnerable_to_luck`
 - **Logical Dependencies**：`0.1`, `1.1`
 - **Axiom Dependencies**：Purely constructive (no classical axioms)
-- **Source**：[`Ethica/Epistemology/Dialectics.lean#L67`](../../Ethica/Epistemology/Dialectics.lean#L67)
+- **Source**：[`Ethica/Epistemology/Dialectics.lean#L68`](../../Ethica/Epistemology/Dialectics.lean#L68)
 
 ```lean
 theorem true_belief_vulnerable_to_luck :
@@ -63,9 +63,9 @@ theorem true_belief_vulnerable_to_luck :
 
 > **Plato's "Justified True Belief" stood for two millennia until a stopped clock broke it—and trying to separate coincidence from reliability is precisely why epistemology had to bring in alternative possibilities, i.e., modal logic.**
 
-Justified True Belief stood for two millennia until Russell and Gettier's stopped-clock counterexample: you read a normally reliable clock showing 12:00 at actual noon, unaware it stopped twelve hours earlier.
+From Plato's *Theaetetus* onward, Justified True Belief stood for two millennia until Russell and Gettier's stopped clock broke it: you look at a normally accurate wall clock reading 12:00 at actual noon, unaware it stopped twelve hours earlier.
 
-All three conditions—belief, truth, and ordinary justification—are met, yet your belief is right only by coincidence. In an indistinguishable state where it is 3:00, the same evidence leads to error. JTB is thus eliminated, pushing epistemology toward modal stability across nearby states.
+All three static conditions—belief, truth, and ordinary justification—hold in that instant, yet you merely got lucky. Looking only at the single actual snapshot cannot distinguish a working clock from a stopped one; the difference lies in *what would have happened* had you glanced a minute earlier or later. That is why epistemology had to turn to possible states and modal logic.
 
 <details>
 <summary>Inspect formal statement & Lean 4 proof (Counterexample)</summary>
@@ -74,7 +74,7 @@ All three conditions—belief, truth, and ordinary justification—are met, yet 
 - **Lean Identifier**：`Ethica.Epistemology.jtb_eliminated_by_gettier`
 - **Logical Dependencies**：`0.1`, `1.2`
 - **Axiom Dependencies**：Purely constructive (no classical axioms)
-- **Source**：[`Ethica/Epistemology/Dialectics.lean#L100`](../../Ethica/Epistemology/Dialectics.lean#L100)
+- **Source**：[`Ethica/Epistemology/Dialectics.lean#L99`](../../Ethica/Epistemology/Dialectics.lean#L99)
 
 ```lean
 theorem jtb_eliminated_by_gettier :
@@ -87,22 +87,18 @@ theorem jtb_eliminated_by_gettier :
 
 > **Once modal logic enters the picture, pushing knowledge to an idealized extreme—claiming every truth is knowable and every piece of knowledge is transparent to itself—runs into two sharp difficulties.**
 
-Trying to fix JTB with overly strong idealizations hits two sharp walls:
+Pushing modal knowledge to its strongest idealizations hits two walls: Fitch's Paradox (where "every truth is knowable" classically collapses into "every truth is already known") and Williamson's margin-of-error chain (where tiny perceptual errors break transitivity and defeat unconditional self-knowledge).
 
-First, **Fitch's Paradox**: under classical logic, the seemingly modest principle "every truth is knowable" deductively collapses into "every truth is already known," because the sentence "P is true and unknown" can never be known.
-
-Second, **Williamson's margin-of-error chain**: as soon as perception has even a small margin of error, indistinguishability loses transitivity (Section 0.3), breaking the principle that knowing automatically yields knowing that you know.
-
-With the single omniscient-transparent ideal eliminated, epistemology naturally branches into distinct consistent systems.
+Rather than treating these as dead ends, we can build a progressive story: start with the cleanest idealized model, then relax one ideal assumption at a time—watching each layer strictly contain the previous one as a special case.
 
 <details>
 <summary>Inspect formal statement & Lean 4 proof (Inconsistency)</summary>
 
-- **Formal Statement**：Jointly certifies (1) Fitch's collapse of knowability into omniscience on any `FitchSystem`, and (2) failure of unconditional KK on the reflexive, symmetric, non-transitive margin-of-error frame `marginRel`.
+- **Formal Statement**：Jointly certifies (1) Fitch's collapse of knowability into omniscience on any `FitchSystem`, and (2) failure of unconditional KK on `marginRel`.
 - **Lean Identifier**：`Ethica.Epistemology.ideal_omniscience_and_luminosity_excluded`
 - **Logical Dependencies**：`0.3`, `0.4`, `1.3`
 - **Axiom Dependencies**：Purely constructive (no classical axioms)
-- **Source**：[`Ethica/Epistemology/Dialectics.lean#L137`](../../Ethica/Epistemology/Dialectics.lean#L137)
+- **Source**：[`Ethica/Epistemology/Dialectics.lean#L134`](../../Ethica/Epistemology/Dialectics.lean#L134)
 
 ```lean
 theorem ideal_omniscience_and_luminosity_excluded :
@@ -113,102 +109,207 @@ theorem ideal_omniscience_and_luminosity_excluded :
 ```
 </details>
 
-## 1.5 · Path E-I: Ideal Error-Free Reasoning (S5)
+## 1.5 · Layer 1 (Ideal S5) & Theorem: "Everyone Knows" Does Not Equal Common Knowledge
 
-> **When explicitly scoped to error-free domains such as pure deduction or discrete partitions, an equivalence-relation knowledge system (S5) is provably consistent.**
+> **Even inside the cleanest error-free epistemic model (S5), the fact that every individual knows a truth does not make it Common Knowledge—explaining why shared secrets still fail to trigger collective action.**
 
-Eliminating S5 as a universal theory of messy human perception does not make S5 inconsistent—it simply clarifies its true domain.
+We begin at the most idealized layer: error-free S5 partitions. Even here, multi-agent reasoning reveals a striking social law: **Everyone Knows** is strictly weaker than **Common Knowledge**.
 
-In Branch E-I, states are partitioned cleanly without fuzzy boundaries, so veridicality, positive introspection, and negative introspection all hold together. Its domain is abstract deduction and discrete information games; its trade-off is that it cannot model gradual sensory margins of error.
+In the *Emperor's New Clothes*, Alice knows the emperor is naked and Bob knows the emperor is naked—so everyone knows. Yet Alice cannot rule out a state where Bob still thinks the emperor is clothed. Until a public announcement bridges the gap to Common Knowledge ("everyone knows that everyone knows..."), collective action stays frozen. We prove this gap inside a concrete 3-state S5 model.
 
 <details>
 <summary>Inspect formal statement & Lean 4 proof (Theorem / Consistent System)</summary>
 
-- **Formal Statement**：Exhibits a concrete 2-state equivalence model witnessing `ConsistentSystem` for `S5Epistemic`, satisfying veridicality and both introspection axioms.
-- **Lean Identifier**：`Ethica.Epistemology.branch_s5_consistent`
+- **Formal Statement**：Inside the verified S5 model `emperorS5`, proves `EveryoneKnows emperorNaked .w0` holds while `¬ CommonKnowledge emperorNaked .w0`.
+- **Lean Identifier**：`Ethica.Epistemology.everyone_knows_not_common_knowledge`
 - **Logical Dependencies**：`0.2`, `0.3`, `0.4`, `1.4`
-- **Axiom Dependencies**：Purely constructive (no classical axioms)
-- **Source**：[`Ethica/Epistemology/Dialectics.lean#L176`](../../Ethica/Epistemology/Dialectics.lean#L176)
-
-```lean
-theorem branch_s5_consistent :
-    ConsistentSystem (fun (M : S5Epistemic Bool Unit) =>
-      (∀ p w, Knows M.toEpistemicFrame () p w → p w) ∧
-      (∀ p w, Knows M.toEpistemicFrame () p w →
-        Knows M.toEpistemicFrame () (Knows M.toEpistemicFrame () p) w)) := by
-  let M : S5Epistemic Bool Unit := {
-    KRel := fun _ w v => w = v
-    BRel := fun _ w v => w = v
-    k_refl := fun _ _ => rfl
-    k_trans := fun _ _ _ _ h1 h2 => h1.trans h2
-    k_symm := fun _ _ _ h => h.symm
-  }
-  exact ⟨M, fun p w => knowledge_implies_truth M () p w,
-            fun p w => positive_introspection M () p w⟩
-```
-</details>
-
-## 1.6 · Path E-II: Reliable Knowledge Under Margins of Error (Fallibilism)
-
-> **Dropping transitivity while keeping reflexivity and symmetry yields a consistent fallibilist system: knowledge is stable truth across nearby states, naturally accommodating perceptual limits.**
-
-To model real observers with imperfect perception, we drop transitivity and define knowledge via modal safety: a belief that stays true across all nearby states.
-
-A concrete 3-state margin-of-error model proves this branch consistent. It preserves factivity and excludes Gettier luck, while explicitly giving up Cartesian self-transparency.
-
-<details>
-<summary>Inspect formal statement & Lean 4 proof (Theorem / Consistent System)</summary>
-
-- **Formal Statement**：Defines `SafetyFrame` and `SafeKnowledge`, proving consistency on the 3-state margin-of-error model: factivity holds universally while second-order KK fails.
-- **Lean Identifier**：`Ethica.Epistemology.branch_fallibilist_consistent`
-- **Logical Dependencies**：`0.2`, `0.3`, `1.4`
 - **Axiom Dependencies**：Depends on Lean axioms: `propext`, `Classical.choice`
-- **Source**：[`Ethica/Epistemology/Dialectics.lean#L216`](../../Ethica/Epistemology/Dialectics.lean#L216)
+- **Source**：[`Ethica/Epistemology/Dialectics.lean#L199`](../../Ethica/Epistemology/Dialectics.lean#L199)
 
 ```lean
-theorem branch_fallibilist_consistent :
-    ConsistentSystem (fun (F : SafetyFrame HeightWorld) =>
-      (∀ Bel p w, SafeKnowledge F Bel p w → p w) ∧
-      ¬ IsTransitive F.Close) := by
-  let F : SafetyFrame HeightWorld := {
-    Close := marginRel
-    close_refl := marginRel_refl
-  }
-  refine ⟨F, fun Bel p w h => safe_knowledge_is_factive F Bel p w h, ?_⟩
-  intro hTrans
-  exact hTrans .h100 .h101 .h102 trivial trivial
+theorem everyone_knows_not_common_knowledge :
+    EveryoneKnows emperorS5.toEpistemicFrame emperorNaked .w0 ∧
+    ¬ CommonKnowledge emperorS5.toEpistemicFrame emperorNaked .w0 := by
+  constructor
+  · intro a v hR
+    cases a <;> cases v <;> simp_all [emperorS5, emperorKRel, emperorNaked]
+  · intro hCK
+    have hReach : GroupReach emperorS5.toEpistemicFrame .w0 .w2 :=
+      GroupReach.trans (v := .w1)
+        (GroupReach.step (a := .alice) (by simp [emperorS5, emperorKRel]))
+        (GroupReach.step (a := .bob)   (by simp [emperorS5, emperorKRel]))
+    exact hCK .w2 hReach
 ```
 </details>
 
-## 1.7 · Path E-III: Beyond Binary Knowledge — Graded Credence & Bayesian Updating
+## 1.6 · Relaxing Transitivity: How S5 Embeds Into Fallibilist Safety
 
-> **A third consistent branch abandons all-or-nothing binary knowledge altogether, assigning numerical weights to states and updating degrees of belief proportionally as evidence arrives.**
+> **Dropping transitivity generalizes S5 into fallibilist modal safety: every S5 knowledge frame embeds directly as a special case when margins of error shrink to zero, while the broader model accommodates real perceptual limits.**
 
-Both S5 and fallibilist safety still treat knowledge as binary. In science, medicine, and everyday risk, reasoning is graded: "80% confident," or "new evidence raises the odds."
+S5 assumes razor-sharp partitions with zero sensory blur. Relaxing a single postulate—dropping transitivity while keeping reflexivity—generalizes S5 into modal safety.
 
-Branch E-III introduces a finite mathematical credence space using exact integer weights over states. The credence of a proposition is the total weight of states where it holds divided by total weight; conditioning on evidence zeros out contradicting states and renormalizes the rest (Bayesian updating). This branch is provably consistent—satisfying complementation and certainty of observed evidence—at the trade-off of requiring an initial prior distribution from outside the calculus.
+This is a strict generalization rather than a rival camp: every S5 model embeds directly into a `SafetyFrame` (with S5 knowledge entailing safe knowledge), while the enlarged framework also admits non-transitive margin-of-error frames that capture epistemic humility.
 
 <details>
 <summary>Inspect formal statement & Lean 4 proof (Theorem / Consistent System)</summary>
 
-- **Formal Statement**：Defines finite weighted `CredenceSpace`, `eventWeight`, and Bayesian conditioning `conditionOn`; proves consistency alongside complementation (`eventWeight E + eventWeight ¬E = totalWeight`) and post-update certainty (`eventWeight (conditionOn E) E = totalWeight (conditionOn E)`).
-- **Lean Identifier**：`Ethica.Epistemology.branch_credence_consistent`
-- **Logical Dependencies**：`0.1`, `1.4`
-- **Axiom Dependencies**：Depends on Lean axioms: `propext`, `Classical.choice`, `Quot.sound`
-- **Source**：[`Ethica/Epistemology/Dialectics.lean#L270`](../../Ethica/Epistemology/Dialectics.lean#L270)
+- **Formal Statement**：Proves (1) every S5 frame embeds into `SafetyFrame` preserving knowledge as `SafeKnowledge`, and (2) strictly non-transitive `SafetyFrame`s exist where factivity still holds.
+- **Lean Identifier**：`Ethica.Epistemology.s5_embeds_into_fallibilist_safety`
+- **Logical Dependencies**：`0.2`, `0.3`, `1.5`
+- **Axiom Dependencies**：Depends on Lean axioms: `propext`, `Classical.choice`
+- **Source**：[`Ethica/Epistemology/Dialectics.lean#L263`](../../Ethica/Epistemology/Dialectics.lean#L263)
 
 ```lean
-theorem branch_credence_consistent :
-    ConsistentSystem (fun (C : CredenceSpace Bool) =>
-      totalWeight C > 0 ∧
-      (∀ E, eventWeight C E + eventWeight C (fun w => !E w) = totalWeight C) ∧
-      (∀ H, eventWeight (conditionOn C H) H = totalWeight (conditionOn C H))) := by
-  let C : CredenceSpace Bool := {
-    states := [true, false]
-    weight := fun b => if b then 3 else 7
-  }
-  refine ⟨C, ?_, fun E => credence_complement C E, fun H => bayesian_evidence_certainty C H⟩
-  decide
+theorem s5_embeds_into_fallibilist_safety :
+    (∀ {W Agent : Type} (M : S5Epistemic W Agent) (a : Agent) (p : WorldProp W) (w : W),
+      Knows M.toEpistemicFrame a p w →
+      SafeKnowledge (SafetyFrame.ofS5 M a) (Knows M.toEpistemicFrame a) p w) ∧
+    (∃ F : SafetyFrame HeightWorld,
+      (∀ Bel p w, SafeKnowledge F Bel p w → p w) ∧ ¬ IsTransitive F.Close) := by
+  constructor
+  · intro W Agent M a p w hK
+    refine ⟨hK, ?_⟩
+    intro v hClose _
+    exact hK v hClose
+  · refine ⟨⟨marginRel, marginRel_refl⟩,
+            fun Bel p w h => safe_knowledge_is_factive ⟨marginRel, marginRel_refl⟩ Bel p w h, ?_⟩
+    intro hTrans
+    exact hTrans .h100 .h101 .h102 trivial trivial
+```
+</details>
+
+## 1.7 · Relaxing Binary Cutoffs: Binary Certainty as Credence Equal to 1
+
+> **Relaxing the all-or-nothing binary cutoff into numerical weights yields a graded credence system—where traditional binary certainty reappears precisely as the boundary case of credence equal to 1.**
+
+Relaxing the binary all-or-nothing assumption introduces weights over states, turning knowledge into graded credence. Again, this strictly generalizes earlier layers: whenever a proposition holds across every positively weighted state (corresponding to binary `Box` certainty), its event weight equals the full total weight—credence 1. Binary certainty is simply the endpoint of a continuous scale.
+
+<details>
+<summary>Inspect formal statement & Lean 4 proof (Theorem / Consistent System)</summary>
+
+- **Formal Statement**：Proves that universal truth across all positively weighted states implies `eventWeight C E = totalWeight C` (credence 1), alongside general complementation.
+- **Lean Identifier**：`Ethica.Epistemology.binary_certainty_is_credence_one`
+- **Logical Dependencies**：`0.4`, `1.6`
+- **Axiom Dependencies**：Depends on Lean axioms: `propext`, `Classical.choice`, `Quot.sound`
+- **Source**：[`Ethica/Epistemology/Dialectics.lean#L367`](../../Ethica/Epistemology/Dialectics.lean#L367)
+
+```lean
+theorem binary_certainty_is_credence_one {W : Type u} (C : CredenceSpace W) (E : W → Bool)
+    (hAllPos : ∀ w ∈ C.states, C.weight w > 0 → E w = true) :
+    eventWeight C E = totalWeight C := by
+  unfold eventWeight totalWeight
+  apply foldl_sum_eq_of_pointwise
+  intro w hw
+  by_cases hpos : C.weight w > 0
+  · rw [hAllPos w hw hpos]
+    simp
+  · have hzero : C.weight w = 0 := by omega
+    rw [hzero]
+    cases E w <;> simp
+```
+</details>
+
+## 1.8 · Theorem 1 (Cromwell's Rule): Why Zero-Prior Dogmatism Can Never Learn
+
+> **Once you assign strictly zero prior weight to a possibility, no amount of subsequent evidence can ever move its posterior weight above zero under Bayesian updating.**
+
+Oliver Cromwell famously pleaded: "I beseech you, think it possible you may be mistaken." In Bayesian epistemology, Cromwell's Rule captures why dogmatism is mathematically fatal to learning.
+
+If a state receives prior weight 0, conditioning on any evidence—no matter how strong or how often repeated—leaves its weight permanently stuck at 0. Keeping a tiny non-zero prior for every logically consistent hypothesis is the minimum condition for remaining corrigible by evidence.
+
+<details>
+<summary>Inspect formal statement & Lean 4 proof (Theorem / Consistent System)</summary>
+
+- **Formal Statement**：Proves `C.weight w = 0 → (conditionOn C H).weight w = 0` for every evidence `H`, and more generally `eventWeight C E = 0 → eventWeight (conditionOn C H) E = 0`.
+- **Lean Identifier**：`Ethica.Epistemology.cromwell_zero_prior_dogmatism`
+- **Logical Dependencies**：`1.7`
+- **Axiom Dependencies**：Depends on Lean axioms: `propext`, `Classical.choice`, `Quot.sound`
+- **Source**：[`Ethica/Epistemology/Dialectics.lean#L405`](../../Ethica/Epistemology/Dialectics.lean#L405)
+
+```lean
+theorem cromwell_zero_prior_dogmatism {W : Type u} (C : CredenceSpace W) (H : W → Bool) :
+    (∀ w, C.weight w = 0 → (conditionOn C H).weight w = 0) ∧
+    (∀ E, eventWeight C E = 0 → eventWeight (conditionOn C H) E = 0) := by
+  constructor
+  · intro w h0
+    simp [conditionOn, h0]
+  · intro E hE0
+    have hle : eventWeight (conditionOn C H) E ≤ eventWeight C E := by
+      unfold eventWeight conditionOn
+      apply foldl_sum_le_of_pointwise _ _ _ _ _ (Nat.le_refl 0)
+      intro w _
+      dsimp only
+      cases E w <;> cases H w <;> simp
+    omega
+```
+</details>
+
+## 1.9 · Theorem 2 (Order Invariance): Rational Updating Does Not Depend on Arrival Order
+
+> **Conditioning on evidence A and then B produces the exact same credence distribution as conditioning on B and then A—any sensitivity to arrival order signals cognitive bias rather than rational inference.**
+
+Human judgment is notoriously vulnerable to primacy and anchoring effects: hearing bad news before good news often leaves a different impression than hearing the same two facts in reverse order.
+
+In rational Bayesian updating, arrival order strictly commutes: conditioning on `H1` then `H2` yields the exact same weight at every state as conditioning on `H2` then `H1`. Whenever order changes your conclusion, bias—not evidence—made the difference.
+
+<details>
+<summary>Inspect formal statement & Lean 4 proof (Theorem / Consistent System)</summary>
+
+- **Formal Statement**：Proves `conditionOn (conditionOn C H1) H2 = conditionOn (conditionOn C H2) H1` for all `C`, `H1`, `H2`.
+- **Lean Identifier**：`Ethica.Epistemology.bayesian_order_invariance`
+- **Logical Dependencies**：`1.7`
+- **Axiom Dependencies**：Depends on Lean axioms: `propext`, `Quot.sound`
+- **Source**：[`Ethica/Epistemology/Dialectics.lean#L445`](../../Ethica/Epistemology/Dialectics.lean#L445)
+
+```lean
+theorem bayesian_order_invariance {W : Type u} (C : CredenceSpace W) (H1 H2 : W → Bool) :
+    conditionOn (conditionOn C H1) H2 = conditionOn (conditionOn C H2) H1 := by
+  unfold conditionOn
+  congr 1
+  funext w
+  dsimp only
+  cases H1 w <;> cases H2 w <;> simp
+```
+</details>
+
+## 1.10 · Theorem 3 (Confirmation Boost): Why Verified Risky Predictions Raise Credence
+
+> **When a hypothesis entails an observable prediction that is not guaranteed otherwise, observing that prediction strictly increases the hypothesis's credence.**
+
+When Einstein's general relativity predicted a precise deflection of starlight during a solar eclipse, observing that rare effect dramatically raised confidence in the theory.
+
+The mechanism is crystal clear in our credence model: because hypothesis `E` entails prediction `H`, observing `H` preserves all weight belonging to `E` (numerator unchanged), while ruling out rival states where `H` fails (denominator strictly shrinks). Hence posterior credence strictly exceeds prior credence—and the riskier (rarer) the prediction, the bigger the boost when verified.
+
+<details>
+<summary>Inspect formal statement & Lean 4 proof (Theorem / Consistent System)</summary>
+
+- **Formal Statement**：Given `E` entailing `H`, positive prior `eventWeight C E > 0`, and non-trivial `eventWeight C H < totalWeight C`, proves exact cross-multiplied strict confirmation: `eventWeight (conditionOn C H) E * totalWeight C > eventWeight C E * totalWeight (conditionOn C H)`.
+- **Lean Identifier**：`Ethica.Epistemology.bayesian_confirmation_boost`
+- **Logical Dependencies**：`1.7`, `1.8`
+- **Axiom Dependencies**：Depends on Lean axioms: `propext`
+- **Source**：[`Ethica/Epistemology/Dialectics.lean#L478`](../../Ethica/Epistemology/Dialectics.lean#L478)
+
+```lean
+theorem bayesian_confirmation_boost {W : Type u} (C : CredenceSpace W) (E H : W → Bool)
+    (hPredicts : ∀ w ∈ C.states, E w = true → H w = true)
+    (hPriorPos : eventWeight C E > 0)
+    (hNonTrivial : eventWeight C H < totalWeight C) :
+    eventWeight (conditionOn C H) E * totalWeight C >
+    eventWeight C E * totalWeight (conditionOn C H) := by
+  have hNum : eventWeight (conditionOn C H) E = eventWeight C E := by
+    unfold eventWeight conditionOn
+    apply foldl_sum_eq_of_pointwise
+    intro w hw
+    dsimp only
+    cases hEw : E w
+    · simp
+    · rw [hPredicts w hw hEw]
+      simp
+  have hDen : totalWeight (conditionOn C H) = eventWeight C H := by
+    unfold totalWeight eventWeight conditionOn
+    rfl
+  rw [hNum, hDen]
+  exact Nat.mul_lt_mul_of_pos_left hNonTrivial hPriorPos
 ```
 </details>
 

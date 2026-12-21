@@ -117,7 +117,7 @@ def Box (R : W → W → Prop) (p : WorldProp W) : WorldProp W :=
 
 # 第一卷：我们如何认识世界？
 
-从“相信”这个最朴素的起点出发，沿着哲学史的追问一路往前走：为什么单纯相信不够？为什么延续两千年的“有理由的真信念”会在一块停摆的钟面前失效，又如何由此引出可能世界与模态逻辑？最终，认识论自然分化为三条各自自洽的路径：理想无误差推理、有限误差可错知识与概率置信度。
+从“相信”这个最朴素的起点出发，沿着哲学史的追问一路往前走：为什么延续两千年的 JTB 会在停摆的钟面前失效，又如何由此引出模态逻辑？接着，我们从理想化假设最多的模型出发，逐级放松不切实际的假设（无误差 S5 ⊂ 有限误差安全知识 ⊂ 概率置信度），并在这条递进链上推出四条核心认知定律：人人皆知不等于公共知识、克伦威尔法则、证据顺序无关律与科学预言证实律。
 
 ## 1.1 · 相信一件事，等于知道它吗？
 
@@ -136,7 +136,7 @@ def Box (R : W → W → Prop) (p : WorldProp W) : WorldProp W :=
 - **Lean 标识符**：`Ethica.Epistemology.pure_belief_allows_contradiction`
 - **逻辑前置依赖**：`0.1`
 - **公理依赖**：纯构造性证明（不依赖经典公理）
-- **源码位置**：[`Ethica/Epistemology/Dialectics.lean#L33`](../../Ethica/Epistemology/Dialectics.lean#L33)
+- **源码位置**：[`Ethica/Epistemology/Dialectics.lean#L36`](../../Ethica/Epistemology/Dialectics.lean#L36)
 
 ```lean
 theorem pure_belief_allows_contradiction :
@@ -165,7 +165,7 @@ theorem pure_belief_allows_contradiction :
 - **Lean 标识符**：`Ethica.Epistemology.true_belief_vulnerable_to_luck`
 - **逻辑前置依赖**：`0.1`, `1.1`
 - **公理依赖**：纯构造性证明（不依赖经典公理）
-- **源码位置**：[`Ethica/Epistemology/Dialectics.lean#L67`](../../Ethica/Epistemology/Dialectics.lean#L67)
+- **源码位置**：[`Ethica/Epistemology/Dialectics.lean#L68`](../../Ethica/Epistemology/Dialectics.lean#L68)
 
 ```lean
 theorem true_belief_vulnerable_to_luck :
@@ -199,7 +199,7 @@ theorem true_belief_vulnerable_to_luck :
 - **Lean 标识符**：`Ethica.Epistemology.jtb_eliminated_by_gettier`
 - **逻辑前置依赖**：`0.1`, `1.2`
 - **公理依赖**：纯构造性证明（不依赖经典公理）
-- **源码位置**：[`Ethica/Epistemology/Dialectics.lean#L100`](../../Ethica/Epistemology/Dialectics.lean#L100)
+- **源码位置**：[`Ethica/Epistemology/Dialectics.lean#L99`](../../Ethica/Epistemology/Dialectics.lean#L99)
 
 ```lean
 theorem jtb_eliminated_by_gettier :
@@ -218,16 +218,16 @@ theorem jtb_eliminated_by_gettier :
 
 第二个问题来自**感官误差**（威廉姆森的估树高例子）：只要人的分辨能力存在哪怕一英寸的微小误差，三个相邻状态就会打破传递性（见 0.3 节）。当树高 100 英寸时，你可以确实知道“它不到 102 英寸”，却无法确定地知道“自己知道它不到 102 英寸”。
 
-这两个困境说明，并不存在一套放之四海而皆准的“单一完美知识模型”。取决于我们面对的是抽象推理、现实感官还是统计风险，认识论自然分化为三条各自自洽的路径。
+这两个困境给了我们一条清晰的路线图：接下来，我们可以从**理想化假设最多**的模型开始，一步一步放松不切实际的假设，看看每放宽一层，我们的认知工具会如何贴近真实世界，又能推出哪些真正有用的规律。
 
 <details>
 <summary>查看形式化陈述与 Lean 4 证明（内在张力）</summary>
 
-- **形式化陈述**：联合证出两项排除结论：（1）任意 `FitchSystem` 中可知性原则必导出全知；（2）在自反、对称但非传递的 ±1 误差链 `marginRel` 上，KK 原理 `K p → K K p` 失效。
+- **形式化陈述**：联合证出两项结论：（1）任意 `FitchSystem` 中可知性原则必导出全知；（2）在自反、对称但非传递的 ±1 误差链 `marginRel` 上，KK 原理 `K p → K K p` 失效。
 - **Lean 标识符**：`Ethica.Epistemology.ideal_omniscience_and_luminosity_excluded`
 - **逻辑前置依赖**：`0.3`, `0.4`, `1.3`
 - **公理依赖**：纯构造性证明（不依赖经典公理）
-- **源码位置**：[`Ethica/Epistemology/Dialectics.lean#L137`](../../Ethica/Epistemology/Dialectics.lean#L137)
+- **源码位置**：[`Ethica/Epistemology/Dialectics.lean#L134`](../../Ethica/Epistemology/Dialectics.lean#L134)
 
 ```lean
 theorem ideal_omniscience_and_luminosity_excluded :
@@ -238,112 +238,227 @@ theorem ideal_omniscience_and_luminosity_excluded :
 ```
 </details>
 
-## 1.5 · 第一条路：没有误差的理想推理系统（S5）
+## 1.5 · 第一层（最理想模型 S5）与推论：“人人都知道”不等于“公共知识”
 
-> **如果明确限定在没有感官模糊的抽象推理或离散信息环境中，要求分辨关系同时满足自反、对称与传递（S5 系统）是完全逻辑相容的。**
+> **即使在没有感官误差的最理想世界（S5）里，现场的每一个人都分别知道了真相，也绝不等于这件事已经成为“公共知识”——这正是“皇帝的新衣”中集体沉默的逻辑根源。**
 
-S5 系统并不是错误的，它只是不能被拿去硬套存在模糊误差的肉眼感知。只要把适用边界划清楚，它依然是一套极其干净、内部完全自洽的系统。
+我们先从理想化程度最高的一层出发：假设没有感官模糊，每个主体把可能状态切成一个个清晰的格子（等价关系，即 S5 系统）。这在纯数学推理、离散信息博弈与通信协议里完全成立。
 
-在 S5 分支中，世界状态被严格划分成一个个互不重叠的清晰格子（等价类），没有模糊过渡带。因此它同时满足真理性、正自省和负自省。
-- **适用范围**：纯数学推理、密码学协议、离散信息博弈（如纸牌与公共宣告谜题）。
-- **必须承担的代价**：无法直接描述存在连续测量误差的现实感官经验。
+即使在这一最干净的模型里，多主体互动就已经冒出了一条极具现实分量的推论：**“每个人都知道”与“公共知识”之间隔着一道鸿沟。**
+
+想象安徒生《皇帝的新衣》里的广场：甲亲眼看见皇帝没穿衣服，乙也亲眼看见皇帝没穿衣服——现场的**每个人都知道真相**。可只要没有人当众喊出来，甲就无法排除“也许乙眼里看到的皇帝是穿着衣服的”这种可能；于是甲不知道“乙知道真相”，公共知识并未形成，大家各自保持沉默。直到小孩当众喊出一句，把“人人皆知”变成“大家都知道彼此都知道”，整个局势才会瞬间反转。
+
+我们在严格满足 S5 全部公理的三状态双人模型里，证明了“人人皆知”确实推不出“公共知识”。
 
 <details>
 <summary>查看形式化陈述与 Lean 4 证明（推论 / 相容体系）</summary>
 
-- **形式化陈述**：构造显式两状态等价关系模型，证明存在满足 `S5Epistemic`（自反、传递、对称）且真理性与正负自省全部成立的相容认知系统。
-- **Lean 标识符**：`Ethica.Epistemology.branch_s5_consistent`
+- **形式化陈述**：在满足全部 S5 公理的双主体三状态模型 `emperorS5` 中，证明在状态 `w0` 下 `EveryoneKnows emperorNaked` 成立，而 `CommonKnowledge emperorNaked` 不成立（甚至 `¬ Knows alice (Knows bob emperorNaked) w0`）。
+- **Lean 标识符**：`Ethica.Epistemology.everyone_knows_not_common_knowledge`
 - **逻辑前置依赖**：`0.2`, `0.3`, `0.4`, `1.4`
-- **公理依赖**：纯构造性证明（不依赖经典公理）
-- **源码位置**：[`Ethica/Epistemology/Dialectics.lean#L176`](../../Ethica/Epistemology/Dialectics.lean#L176)
-
-```lean
-theorem branch_s5_consistent :
-    ConsistentSystem (fun (M : S5Epistemic Bool Unit) =>
-      (∀ p w, Knows M.toEpistemicFrame () p w → p w) ∧
-      (∀ p w, Knows M.toEpistemicFrame () p w →
-        Knows M.toEpistemicFrame () (Knows M.toEpistemicFrame () p) w)) := by
-  let M : S5Epistemic Bool Unit := {
-    KRel := fun _ w v => w = v
-    BRel := fun _ w v => w = v
-    k_refl := fun _ _ => rfl
-    k_trans := fun _ _ _ _ h1 h2 => h1.trans h2
-    k_symm := fun _ _ _ h => h.symm
-  }
-  exact ⟨M, fun p w => knowledge_implies_truth M () p w,
-            fun p w => positive_introspection M () p w⟩
-```
-</details>
-
-## 1.6 · 第二条路：带着感官误差的可靠知识（可错论安全系统）
-
-> **放弃传递性、只保留“相近关系”的自反与对称，并以“在相近状态中稳定不出错”刻画知识，便得到一套能够容纳感官误差与认知谦逊的相容系统。**
-
-如果对象不是抽象符号，而是有感官误差的真实观察者，就必须放弃 S5 的传递性。在这一分支里，我们只要求“相近关系”满足自反与对称，并把知识刻画为**模态安全**：不仅此刻为真，而且在所有相近状态里凡做出同一判断都不会错。
-
-这一系统在逻辑上同样完全自洽，我们用三状态误差模型直接证明了它的相容性：
-- **它保住了什么**：知识必然为真，且排除了停摆之钟式的认知运气；
-- **它放弃了什么**：放弃了“知道就一定知道自己知道”（二阶透明性），接受有限理性主体的认知谦逊。
-
-<details>
-<summary>查看形式化陈述与 Lean 4 证明（推论 / 相容体系）</summary>
-
-- **形式化陈述**：定义非传递安全框架 `SafetyFrame` 与安全知识 `SafeKnowledge`，在三状态误差模型上证出该系统逻辑相容：安全知识恒满足真理性，同时不强制二阶自省。
-- **Lean 标识符**：`Ethica.Epistemology.branch_fallibilist_consistent`
-- **逻辑前置依赖**：`0.2`, `0.3`, `1.4`
 - **公理依赖**：依赖 Lean 标准公理：`propext`, `Classical.choice`
-- **源码位置**：[`Ethica/Epistemology/Dialectics.lean#L216`](../../Ethica/Epistemology/Dialectics.lean#L216)
+- **源码位置**：[`Ethica/Epistemology/Dialectics.lean#L199`](../../Ethica/Epistemology/Dialectics.lean#L199)
 
 ```lean
-theorem branch_fallibilist_consistent :
-    ConsistentSystem (fun (F : SafetyFrame HeightWorld) =>
-      (∀ Bel p w, SafeKnowledge F Bel p w → p w) ∧
-      ¬ IsTransitive F.Close) := by
-  let F : SafetyFrame HeightWorld := {
-    Close := marginRel
-    close_refl := marginRel_refl
-  }
-  refine ⟨F, fun Bel p w h => safe_knowledge_is_factive F Bel p w h, ?_⟩
-  intro hTrans
-  exact hTrans .h100 .h101 .h102 trivial trivial
+theorem everyone_knows_not_common_knowledge :
+    EveryoneKnows emperorS5.toEpistemicFrame emperorNaked .w0 ∧
+    ¬ CommonKnowledge emperorS5.toEpistemicFrame emperorNaked .w0 := by
+  constructor
+  · intro a v hR
+    cases a <;> cases v <;> simp_all [emperorS5, emperorKRel, emperorNaked]
+  · intro hCK
+    have hReach : GroupReach emperorS5.toEpistemicFrame .w0 .w2 :=
+      GroupReach.trans (v := .w1)
+        (GroupReach.step (a := .alice) (by simp [emperorS5, emperorKRel]))
+        (GroupReach.step (a := .bob)   (by simp [emperorS5, emperorKRel]))
+    exact hCK .w2 hReach
 ```
 </details>
 
-## 1.7 · 第三条路：放弃非黑即白，用概率刻画置信度
+## 1.6 · 放松第一条理想假设：从 S5 走向带着感官误差的可错知识
 
-> **第三条出路是干脆放弃非黑即白的“知或不知”二元划分，引入数学权重为每种可能状态赋予连续的置信程度，并随新证据按比例重新分配权重。**
+> **只要放松“分辨关系必须传递”这一条理想假设，S5 就自然扩展为能够容纳感官误差的安全知识体系——S5 正是它在误差归零时的严格特例。**
 
-前两条分支（S5 与可错安全知识）仍然把认知看作“知道 / 不知道”的二元开关。但在科学实验、医学诊断和日常决策里，人们更多时候是在说“我有八成把握”“新数据把可能性从一半提到了九成”。
+S5 很干净，但它把世界切得过于锋利，容不下现实感官的微小误差。现在，我们**只放松一条假设**——不再强制要求“相近关系”具备传递性，只保留自反性，并用“在所有相近状态里凡相信皆为真”（安全条件）来刻画知识。
 
-为此，我们引入基础概率数学（用有限状态上的正整数权重来表示精确比例，避免实数近似）：
-- 每个可能状态分得一个非负权重，一个命题的**置信度**就是所有使它成立的状态权重之和占总权重的比例；
-- 当获得一条新证据时，把与证据矛盾的状态权重清零，在剩下的状态里按原有比例重新归一化（这就是**贝叶斯条件更新**）。
-
-这一分支完全逻辑相容，满足互补律（一件事和它的反面置信度加起来恒等于 1）和证据确信律（一旦观察到某证据，该证据的条件置信度必然升为 100%）。
-- **它获得的优势**：能精细度量不确定性，不再受困于“差一英寸算不算知道”的二元截断；
-- **它必须付出的代价**：开始推演之前，主体必须先给出初始先验权重——而先验本身从哪里来，无法仅由概率公理决定。
+这一步不是另起炉灶推翻 S5，而是**向上兼容的扩展**：
+- 当误差消失、相近关系恢复传递时，任何 S5 知识模型都直接还原为一个安全知识模型（凡 S5 意义下的知识，自动满足安全知识，且保持真理性）；
+- 当感官存在误差时（如三状态估树高链），系统依然保住真理性、依然排除停摆之钟式的运气，只是不再强求“知道就一定知道自己知道”，从而自然容纳了有限主体的认知谦逊。
 
 <details>
 <summary>查看形式化陈述与 Lean 4 证明（推论 / 相容体系）</summary>
 
-- **形式化陈述**：定义有限状态权重空间 `CredenceSpace`、事件权重 `eventWeight` 与贝叶斯条件更新 `conditionOn`；构造非退化相容模型，证出总权重守恒（互补律）以及条件更新后证据权重与总权重相等（条件置信度达 1）。
-- **Lean 标识符**：`Ethica.Epistemology.branch_credence_consistent`
-- **逻辑前置依赖**：`0.1`, `1.4`
-- **公理依赖**：依赖 Lean 标准公理：`propext`, `Classical.choice`, `Quot.sound`
-- **源码位置**：[`Ethica/Epistemology/Dialectics.lean#L270`](../../Ethica/Epistemology/Dialectics.lean#L270)
+- **形式化陈述**：证明嵌套还原定理：（1）对任意 S5 框架 `M`，其嵌入的 `SafetyFrame.ofS5 M a` 满足 `Knows M a p w → SafeKnowledge (SafetyFrame.ofS5 M a) (Knows M a) p w`；（2）同时存在非传递的安全框架满足真理性但拒绝传递性。
+- **Lean 标识符**：`Ethica.Epistemology.s5_embeds_into_fallibilist_safety`
+- **逻辑前置依赖**：`0.2`, `0.3`, `1.5`
+- **公理依赖**：依赖 Lean 标准公理：`propext`, `Classical.choice`
+- **源码位置**：[`Ethica/Epistemology/Dialectics.lean#L263`](../../Ethica/Epistemology/Dialectics.lean#L263)
 
 ```lean
-theorem branch_credence_consistent :
-    ConsistentSystem (fun (C : CredenceSpace Bool) =>
-      totalWeight C > 0 ∧
-      (∀ E, eventWeight C E + eventWeight C (fun w => !E w) = totalWeight C) ∧
-      (∀ H, eventWeight (conditionOn C H) H = totalWeight (conditionOn C H))) := by
-  let C : CredenceSpace Bool := {
-    states := [true, false]
-    weight := fun b => if b then 3 else 7
-  }
-  refine ⟨C, ?_, fun E => credence_complement C E, fun H => bayesian_evidence_certainty C H⟩
-  decide
+theorem s5_embeds_into_fallibilist_safety :
+    (∀ {W Agent : Type} (M : S5Epistemic W Agent) (a : Agent) (p : WorldProp W) (w : W),
+      Knows M.toEpistemicFrame a p w →
+      SafeKnowledge (SafetyFrame.ofS5 M a) (Knows M.toEpistemicFrame a) p w) ∧
+    (∃ F : SafetyFrame HeightWorld,
+      (∀ Bel p w, SafeKnowledge F Bel p w → p w) ∧ ¬ IsTransitive F.Close) := by
+  constructor
+  · intro W Agent M a p w hK
+    refine ⟨hK, ?_⟩
+    intro v hClose _
+    exact hK v hClose
+  · refine ⟨⟨marginRel, marginRel_refl⟩,
+            fun Bel p w h => safe_knowledge_is_factive ⟨marginRel, marginRel_refl⟩ Bel p w h, ?_⟩
+    intro hTrans
+    exact hTrans .h100 .h101 .h102 trivial trivial
+```
+</details>
+
+## 1.7 · 放松第二条理想假设：从非黑即白的“知或不知”走向概率置信度
+
+> **再放松一条假设——不再把认知硬切成“知道 / 不知道”两档，而是为每个可能状态分配权重（置信度）；原本的二元确知正是置信度占满 100% 时的极端特例。**
+
+走到第二层，我们已经能处理感官误差了，但仍然有一个过于理想化的假设：认为一个命题要么“知道”，要么“不知道”，非黑即白。
+
+现在再放松这最后一道二元限制：给每一个可能状态分一个非负权重，把一个命题的**置信度**定义为“使它成立的所有状态权重之和，占总权重的比例”。
+
+同样地，这并不是抛弃前面的二元逻辑，而是**再一次向上兼容的扩展**：如果一个命题在所有带正权重的可能状态里都为真（也就是前面 `Box` 意义下的确知），它的事件权重就精确等于总权重——置信度恰好是 100%。二元知识，只是连续置信光谱最右端的那一个点。
+
+一旦走上这一层，三条极其深刻的现实认识论规律便顺理成章地浮现出来（见 1.8 至 1.10）。
+
+<details>
+<summary>查看形式化陈述与 Lean 4 证明（推论 / 相容体系）</summary>
+
+- **形式化陈述**：证明嵌套还原定理：对任意有限权重空间 `C` 与事件 `E`，若对所有 `w ∈ C.states`，只要 `C.weight w > 0` 必有 `E w = true`（二元确知），则 `eventWeight C E = totalWeight C`（置信度为 1），且一般情形下恒满足互补律 `eventWeight C E + eventWeight C (¬E) = totalWeight C`。
+- **Lean 标识符**：`Ethica.Epistemology.binary_certainty_is_credence_one`
+- **逻辑前置依赖**：`0.4`, `1.6`
+- **公理依赖**：依赖 Lean 标准公理：`propext`, `Classical.choice`, `Quot.sound`
+- **源码位置**：[`Ethica/Epistemology/Dialectics.lean#L367`](../../Ethica/Epistemology/Dialectics.lean#L367)
+
+```lean
+theorem binary_certainty_is_credence_one {W : Type u} (C : CredenceSpace W) (E : W → Bool)
+    (hAllPos : ∀ w ∈ C.states, C.weight w > 0 → E w = true) :
+    eventWeight C E = totalWeight C := by
+  unfold eventWeight totalWeight
+  apply foldl_sum_eq_of_pointwise
+  intro w hw
+  by_cases hpos : C.weight w > 0
+  · rw [hAllPos w hw hpos]
+    simp
+  · have hzero : C.weight w = 0 := by omega
+    rw [hzero]
+    cases E w <;> simp
+```
+</details>
+
+## 1.8 · 推论一（克伦威尔法则）：为什么绝对教条在认知上不可救药？
+
+> **只要你一开始给某种可能性赋予了绝对的 0 权重（武断地宣称它“绝无可能”），那么无论日后出现多少强有力的证据，经过理性更新后它的置信度永远死死停在 0，一丁点也不会增长。**
+
+十七世纪英国的克伦威尔曾给苏格兰长老会写过一句名言：“我恳求你们想一想，你们或许有可能弄错了。”统计学家把这句话提炼成了著名的**克伦威尔法则**。
+
+在我们的概率置信模型里，这条法则可以严格证明：如果一个人把某个非逻辑矛盾的状态权重设为 0（彻底关闭大门），那么无论后面来什么证据、更新多少轮，条件更新对它的操作都是“乘以 0 或保留 0”——它的权重永远锁死在 0。哪怕这个状态本身恰好符合所有新证据，它也再也无法被唤醒。
+
+这给出了一条极其清晰的理性戒律：**凡是逻辑上尚未自相矛盾的假设，都不应赋予绝对的 0 置信度。** 给哪怕极其微小的可能留下一丝非零权重，是认知系统保持自我纠错能力的最低门槛。
+
+<details>
+<summary>查看形式化陈述与 Lean 4 证明（推论 / 相容体系）</summary>
+
+- **形式化陈述**：证明对任意权重空间 `C`、任意状态 `w` 与任意证据 `H`，若先验权重 `C.weight w = 0`，则条件更新后的后验权重 `(conditionOn C H).weight w = 0`；同理，若整个事件 `E` 的先验权重为 0，则对任意证据 `H` 其后验权重恒为 0。
+- **Lean 标识符**：`Ethica.Epistemology.cromwell_zero_prior_dogmatism`
+- **逻辑前置依赖**：`1.7`
+- **公理依赖**：依赖 Lean 标准公理：`propext`, `Classical.choice`, `Quot.sound`
+- **源码位置**：[`Ethica/Epistemology/Dialectics.lean#L405`](../../Ethica/Epistemology/Dialectics.lean#L405)
+
+```lean
+theorem cromwell_zero_prior_dogmatism {W : Type u} (C : CredenceSpace W) (H : W → Bool) :
+    (∀ w, C.weight w = 0 → (conditionOn C H).weight w = 0) ∧
+    (∀ E, eventWeight C E = 0 → eventWeight (conditionOn C H) E = 0) := by
+  constructor
+  · intro w h0
+    simp [conditionOn, h0]
+  · intro E hE0
+    have hle : eventWeight (conditionOn C H) E ≤ eventWeight C E := by
+      unfold eventWeight conditionOn
+      apply foldl_sum_le_of_pointwise _ _ _ _ _ (Nat.le_refl 0)
+      intro w _
+      dsimp only
+      cases E w <;> cases H w <;> simp
+    omega
+```
+</details>
+
+## 1.9 · 推论二（顺序无关律）：为什么理性判断不应受“先入为主”左右？
+
+> **先看到证据甲、再看到证据乙，与先看到证据乙、再看到证据甲，经过理性更新后得到的最终置信分布完全一致——只要信息的先后顺序改变了你的结论，就说明判断中混入了非理性偏差。**
+
+现实中的人极易被“第一印象”和“锚定效应”牵着走：同样的两条线索，先听见坏消息再听见好消息，往往比先听见好消息再听见坏消息更容易得出悲观结论。
+
+但在严格的概率更新体系里，我们可以证明一条干净的对称律：**证据更新满足交换律**。无论证据甲和证据乙以什么顺序到达，最终留存的状态与每个状态的权重都逐点完全相同。
+
+这条定理不仅是一个数学性质，也是一面用来检视自己思考的镜子：当你发现“如果我当初先看到另一份材料，我现在就不会这么想”时，你就立刻抓住了自己思维里的先入为主偏差。
+
+<details>
+<summary>查看形式化陈述与 Lean 4 证明（推论 / 相容体系）</summary>
+
+- **形式化陈述**：证明对任意权重空间 `C` 与任意两条证据 `H1, H2`，连续条件更新满足交换律：`conditionOn (conditionOn C H1) H2 = conditionOn (conditionOn C H2) H1`。
+- **Lean 标识符**：`Ethica.Epistemology.bayesian_order_invariance`
+- **逻辑前置依赖**：`1.7`
+- **公理依赖**：依赖 Lean 标准公理：`propext`, `Quot.sound`
+- **源码位置**：[`Ethica/Epistemology/Dialectics.lean#L445`](../../Ethica/Epistemology/Dialectics.lean#L445)
+
+```lean
+theorem bayesian_order_invariance {W : Type u} (C : CredenceSpace W) (H1 H2 : W → Bool) :
+    conditionOn (conditionOn C H1) H2 = conditionOn (conditionOn C H2) H1 := by
+  unfold conditionOn
+  congr 1
+  funext w
+  dsimp only
+  cases H1 w <;> cases H2 w <;> simp
+```
+</details>
+
+## 1.10 · 推论三（预言证实律）：为什么“敢冒风险的预言”一旦应验，最能抬升假说的可信度？
+
+> **如果一个科学假说做出了明确预言（假说成立时某现象必然出现），而该现象本身并非理所当然，那么一旦实验真的观测到这个现象，假说的置信度在数学上必然严格上升。**
+
+爱因斯坦的广义相对论预言“星光经过太阳附近会发生特定角度的偏折”。1919 年日全食观测一经证实，全世界对相对论的信心立刻大幅跃升。为什么一个预言应验，就能在逻辑上提高假说的可信度？
+
+原因在权重比例里一目了然：
+1. 因为假说 `E` 必然推出预言 `H`，所以观测到 `H` 时，所有支持假说 `E` 的状态全都完好无损地保留了下来（分子一点没少）；
+2. 但因为 `H` 本身并不是一句废话（在假说不成立的某些世界里，这个罕见现象原本不会出现），观测到 `H` 划掉了那些没有出现该现象的竞争状态（分母严格变小了）。
+
+分子不变、分母严格变小，置信度必然严格上升。更进一步看，预言原本越罕见（划掉的竞争世界越多、分母缩得越狠），一旦应验，对假说可信度的抬升幅度就越大。这正是现代科学方法“大胆假设、精确预言、实验检验”的数学内核。
+
+<details>
+<summary>查看形式化陈述与 Lean 4 证明（推论 / 相容体系）</summary>
+
+- **形式化陈述**：设假说 `E` 蕴含预言 `H`（凡 `E w = true` 必有 `H w = true`），假说具备非零先验（`eventWeight C E > 0`），且预言非平凡（`eventWeight C H < totalWeight C`）。以精确整数交叉相乘形式证出后验置信度严格高于先验：`eventWeight (conditionOn C H) E * totalWeight C > eventWeight C E * totalWeight (conditionOn C H)`。
+- **Lean 标识符**：`Ethica.Epistemology.bayesian_confirmation_boost`
+- **逻辑前置依赖**：`1.7`, `1.8`
+- **公理依赖**：依赖 Lean 标准公理：`propext`
+- **源码位置**：[`Ethica/Epistemology/Dialectics.lean#L478`](../../Ethica/Epistemology/Dialectics.lean#L478)
+
+```lean
+theorem bayesian_confirmation_boost {W : Type u} (C : CredenceSpace W) (E H : W → Bool)
+    (hPredicts : ∀ w ∈ C.states, E w = true → H w = true)
+    (hPriorPos : eventWeight C E > 0)
+    (hNonTrivial : eventWeight C H < totalWeight C) :
+    eventWeight (conditionOn C H) E * totalWeight C >
+    eventWeight C E * totalWeight (conditionOn C H) := by
+  have hNum : eventWeight (conditionOn C H) E = eventWeight C E := by
+    unfold eventWeight conditionOn
+    apply foldl_sum_eq_of_pointwise
+    intro w hw
+    dsimp only
+    cases hEw : E w
+    · simp
+    · rw [hPredicts w hw hEw]
+      simp
+  have hDen : totalWeight (conditionOn C H) = eventWeight C H := by
+    unfold totalWeight eventWeight conditionOn
+    rfl
+  rw [hNum, hDen]
+  exact Nat.mul_lt_mul_of_pos_left hNonTrivial hPriorPos
 ```
 </details>
 

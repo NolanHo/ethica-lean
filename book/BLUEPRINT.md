@@ -7,13 +7,13 @@
 
 ## 1. Consistent System Classification Matrices
 
-### Meta-Epistemology Branches (Volume I)
+### Volume I: Stepwise Relaxation of Epistemic Assumptions (`S5 ⊂ Safety ⊂ Credence`)
 
-| Branch | Core Axioms Retained | Explicitly Dropped / Trade-off | Natural Domain |
+| Layer | Ideal Assumption Relaxed | Strictly Contains | Substantive Theorems Derived |
 | :--- | :--- | :--- | :--- |
-| **E-I: Ideal S5 (`1.5`)** | Veridicality, Positive & Negative Introspection (Equivalence Relation) | Cannot model perceptual margins of error | Pure deduction, discrete information games |
-| **E-II: Fallibilist Safety (`1.6`)** | Veridicality, Exclusion of Epistemic Luck (Reflexive, Non-Transitive) | Drops unconditional KK (second-order transparency) | Empirical observation with bounded error |
-| **E-III: Graded Credence (`1.7`)** | Exact Complementation, Bayesian Conditioning | Drops binary knowledge; requires external prior weights | Science, risk estimation, statistical learning |
+| **Layer 1: Ideal S5 (`1.5`)** | Baseline (error-free partitions, binary knowledge) | — | **Everyone Knows ≠ Common Knowledge** (`1.5`) |
+| **Layer 2: Fallibilist Safety (`1.6`)** | Relaxes **transitivity** (allows perceptual margins of error) | Embeds every S5 frame (`1.6`) | Veridicality without unconditional KK; cognitive humility |
+| **Layer 3: Graded Credence (`1.7–1.10`)** | Relaxes **binary cutoffs** (introduces weighted credence) | Recovers binary certainty at credence = 1 (`1.7`) | **Cromwell's Rule** (`1.8`), **Order Invariance** (`1.9`), **Confirmation Boost** (`1.10`) |
 
 ### Meta-Ethical Families (Volume II)
 
@@ -38,9 +38,12 @@ flowchart TD
     N_1_2["1.2: 相信，而且碰巧说对了呢？"]
     N_1_3["1.3: 延续两千年的定义，与一块停摆的钟（为什么需要模态逻辑？）"]
     N_1_4["1.4: 把模态要求推向极致：全知与透明心灵的困境"]
-    N_1_5["1.5: 第一条路：没有误差的理想推理系统（S5）"]
-    N_1_6["1.6: 第二条路：带着感官误差的可靠知识（可错论安全系统）"]
-    N_1_7["1.7: 第三条路：放弃非黑即白，用概率刻画置信度"]
+    N_1_5["1.5: 第一层（最理想模型 S5）与推论：“人人都知道”不等于“公共知识”"]
+    N_1_6["1.6: 放松第一条理想假设：从 S5 走向带着感官误差的可错知识"]
+    N_1_7["1.7: 放松第二条理想假设：从非黑即白的“知或不知”走向概率置信度"]
+    N_1_8["1.8: 推论一（克伦威尔法则）：为什么绝对教条在认知上不可救药？"]
+    N_1_9["1.9: 推论二（顺序无关律）：为什么理性判断不应受“先入为主”左右？"]
+    N_1_10["1.10: 推论三（预言证实律）：为什么“敢冒风险的预言”一旦应验，最能抬升假说的可信度？"]
   end
   subgraph VOL2["Vol. II: The Structure of Ethical Systems"]
     N_2_1["2.1: 事实本身，能推出“应当”吗？"]
@@ -76,9 +79,13 @@ flowchart TD
   N_1_4 --> N_1_5
   N_0_2 --> N_1_6
   N_0_3 --> N_1_6
-  N_1_4 --> N_1_6
-  N_0_1 --> N_1_7
-  N_1_4 --> N_1_7
+  N_1_5 --> N_1_6
+  N_0_4 --> N_1_7
+  N_1_6 --> N_1_7
+  N_1_7 --> N_1_8
+  N_1_7 --> N_1_9
+  N_1_7 --> N_1_10
+  N_1_8 --> N_1_10
   N_0_1 --> N_2_1
   N_0_4 --> N_2_1
   N_0_1 --> N_2_2
@@ -114,13 +121,16 @@ flowchart TD
 | **0.2** | 0 | Definition | 什么是“相近关系”与“自反性”？<br>_What Are "Closeness Relations" and "Reflexivity"?_ | Type-checked definition | [`Modal.lean#L102`](../Ethica/Core/Modal.lean#L102) |
 | **0.3** | 0 | Definition | 什么是“传递性”？为什么现实中的感官常常不满足它？<br>_What Is "Transitivity"—and Why Do Human Senses Break It?_ | Type-checked definition | [`Modal.lean#L133`](../Ethica/Core/Modal.lean#L133) |
 | **0.4** | 0 | Definition | 什么是“在一切相关处境下都成立”与“存在某种可能”？<br>_"Holding Across All Relevant Scenarios" vs. "Existing as a Possibility"_ | Type-checked definition | [`Modal.lean#L58`](../Ethica/Core/Modal.lean#L58) |
-| **1.1** | I | Counterexample | 相信一件事，等于知道它吗？<br>_Does Believing Something Mean Knowing It?_ | **Constructive (0 axioms)** | [`Dialectics.lean#L33`](../Ethica/Epistemology/Dialectics.lean#L33) |
-| **1.2** | I | Counterexample | 相信，而且碰巧说对了呢？<br>_What If You Believe It—and Happen to Be Right?_ | **Constructive (0 axioms)** | [`Dialectics.lean#L67`](../Ethica/Epistemology/Dialectics.lean#L67) |
-| **1.3** | I | Counterexample | 延续两千年的定义，与一块停摆的钟（为什么需要模态逻辑？）<br>_A Two-Thousand-Year Definition, a Stopped Clock, and the Turn to Modal Logic_ | **Constructive (0 axioms)** | [`Dialectics.lean#L100`](../Ethica/Epistemology/Dialectics.lean#L100) |
-| **1.4** | I | Inconsistency | 把模态要求推向极致：全知与透明心灵的困境<br>_Pushing Modal Knowledge to the Extreme: Omniscience and Luminosity_ | **Constructive (0 axioms)** | [`Dialectics.lean#L137`](../Ethica/Epistemology/Dialectics.lean#L137) |
-| **1.5** | I | Theorem / Consistent System | 第一条路：没有误差的理想推理系统（S5）<br>_Path E-I: Ideal Error-Free Reasoning (S5)_ | **Constructive (0 axioms)** | [`Dialectics.lean#L176`](../Ethica/Epistemology/Dialectics.lean#L176) |
-| **1.6** | I | Theorem / Consistent System | 第二条路：带着感官误差的可靠知识（可错论安全系统）<br>_Path E-II: Reliable Knowledge Under Margins of Error (Fallibilism)_ | `propext`, `Classical.choice` | [`Dialectics.lean#L216`](../Ethica/Epistemology/Dialectics.lean#L216) |
-| **1.7** | I | Theorem / Consistent System | 第三条路：放弃非黑即白，用概率刻画置信度<br>_Path E-III: Beyond Binary Knowledge — Graded Credence & Bayesian Updating_ | `propext`, `Classical.choice`, `Quot.sound` | [`Dialectics.lean#L270`](../Ethica/Epistemology/Dialectics.lean#L270) |
+| **1.1** | I | Counterexample | 相信一件事，等于知道它吗？<br>_Does Believing Something Mean Knowing It?_ | **Constructive (0 axioms)** | [`Dialectics.lean#L36`](../Ethica/Epistemology/Dialectics.lean#L36) |
+| **1.2** | I | Counterexample | 相信，而且碰巧说对了呢？<br>_What If You Believe It—and Happen to Be Right?_ | **Constructive (0 axioms)** | [`Dialectics.lean#L68`](../Ethica/Epistemology/Dialectics.lean#L68) |
+| **1.3** | I | Counterexample | 延续两千年的定义，与一块停摆的钟（为什么需要模态逻辑？）<br>_A Two-Thousand-Year Definition, a Stopped Clock, and the Turn to Modal Logic_ | **Constructive (0 axioms)** | [`Dialectics.lean#L99`](../Ethica/Epistemology/Dialectics.lean#L99) |
+| **1.4** | I | Inconsistency | 把模态要求推向极致：全知与透明心灵的困境<br>_Pushing Modal Knowledge to the Extreme: Omniscience and Luminosity_ | **Constructive (0 axioms)** | [`Dialectics.lean#L134`](../Ethica/Epistemology/Dialectics.lean#L134) |
+| **1.5** | I | Theorem / Consistent System | 第一层（最理想模型 S5）与推论：“人人都知道”不等于“公共知识”<br>_Layer 1 (Ideal S5) & Theorem: "Everyone Knows" Does Not Equal Common Knowledge_ | `propext`, `Classical.choice` | [`Dialectics.lean#L199`](../Ethica/Epistemology/Dialectics.lean#L199) |
+| **1.6** | I | Theorem / Consistent System | 放松第一条理想假设：从 S5 走向带着感官误差的可错知识<br>_Relaxing Transitivity: How S5 Embeds Into Fallibilist Safety_ | `propext`, `Classical.choice` | [`Dialectics.lean#L263`](../Ethica/Epistemology/Dialectics.lean#L263) |
+| **1.7** | I | Theorem / Consistent System | 放松第二条理想假设：从非黑即白的“知或不知”走向概率置信度<br>_Relaxing Binary Cutoffs: Binary Certainty as Credence Equal to 1_ | `propext`, `Classical.choice`, `Quot.sound` | [`Dialectics.lean#L367`](../Ethica/Epistemology/Dialectics.lean#L367) |
+| **1.8** | I | Theorem / Consistent System | 推论一（克伦威尔法则）：为什么绝对教条在认知上不可救药？<br>_Theorem 1 (Cromwell's Rule): Why Zero-Prior Dogmatism Can Never Learn_ | `propext`, `Classical.choice`, `Quot.sound` | [`Dialectics.lean#L405`](../Ethica/Epistemology/Dialectics.lean#L405) |
+| **1.9** | I | Theorem / Consistent System | 推论二（顺序无关律）：为什么理性判断不应受“先入为主”左右？<br>_Theorem 2 (Order Invariance): Rational Updating Does Not Depend on Arrival Order_ | `propext`, `Quot.sound` | [`Dialectics.lean#L445`](../Ethica/Epistemology/Dialectics.lean#L445) |
+| **1.10** | I | Theorem / Consistent System | 推论三（预言证实律）：为什么“敢冒风险的预言”一旦应验，最能抬升假说的可信度？<br>_Theorem 3 (Confirmation Boost): Why Verified Risky Predictions Raise Credence_ | `propext` | [`Dialectics.lean#L478`](../Ethica/Epistemology/Dialectics.lean#L478) |
 | **2.1** | II | Counterexample | 事实本身，能推出“应当”吗？<br>_Can Facts Alone Ever Entail an "Ought"?_ | **Constructive (0 axioms)** | [`Structure.lean#L25`](../Ethica/MetaEthics/Structure.lean#L25) |
 | **2.2** | II | Definition | 道德排序背后的四条基本分歧<br>_Four Structural Axes Behind Ethical Disagreement_ | Type-checked definition | [`Structure.lean#L56`](../Ethica/MetaEthics/Structure.lean#L56) |
 | **2.3** | II | Counterexample | 爽约的邻居：当人犯错之后，规则该怎么办？<br>_The Broken Promise: How Should Norms Work After a Mistake?_ | `propext` | [`Exclusions.lean#L25`](../Ethica/MetaEthics/Exclusions.lean#L25) |

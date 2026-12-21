@@ -17,17 +17,20 @@ Before entering the main discussion, four short sections introduce the basic too
 - **0.3** · [What Is "Transitivity"—and Why Do Human Senses Break It?](vol0-foundations.md)
 - **0.4** · ["Holding Across All Relevant Scenarios" vs. "Existing as a Possibility"](vol0-foundations.md)
 
-### [Volume I: How Do We Come to Know?](vol1-epistemology.md) (7 sections)
+### [Volume I: How Do We Come to Know?](vol1-epistemology.md) (10 sections)
 
-Starting from bare belief and following the history of epistemology step by step: why isn't belief or lucky true belief enough? Why did a two-thousand-year-old definition break on a stopped clock, forcing the turn to modal logic? Three distinct, consistent epistemic paths emerge: ideal S5, fallibilist safety, and graded credence.
+Starting from bare belief and tracing why Plato's two-thousand-year JTB broke on a stopped clock—forcing the turn to modal logic—we then relax ideal assumptions one layer at a time (Ideal S5 ⊂ Fallibilist Safety ⊂ Graded Credence) and derive four substantive laws: Everyone Knows ≠ Common Knowledge, Cromwell's Rule, Order Invariance, and Confirmation of Risky Predictions.
 
 - **1.1** · [Does Believing Something Mean Knowing It?](vol1-epistemology.md)
 - **1.2** · [What If You Believe It—and Happen to Be Right?](vol1-epistemology.md)
 - **1.3** · [A Two-Thousand-Year Definition, a Stopped Clock, and the Turn to Modal Logic](vol1-epistemology.md)
 - **1.4** · [Pushing Modal Knowledge to the Extreme: Omniscience and Luminosity](vol1-epistemology.md)
-- **1.5** · [Path E-I: Ideal Error-Free Reasoning (S5)](vol1-epistemology.md)
-- **1.6** · [Path E-II: Reliable Knowledge Under Margins of Error (Fallibilism)](vol1-epistemology.md)
-- **1.7** · [Path E-III: Beyond Binary Knowledge — Graded Credence & Bayesian Updating](vol1-epistemology.md)
+- **1.5** · [Layer 1 (Ideal S5) & Theorem: "Everyone Knows" Does Not Equal Common Knowledge](vol1-epistemology.md)
+- **1.6** · [Relaxing Transitivity: How S5 Embeds Into Fallibilist Safety](vol1-epistemology.md)
+- **1.7** · [Relaxing Binary Cutoffs: Binary Certainty as Credence Equal to 1](vol1-epistemology.md)
+- **1.8** · [Theorem 1 (Cromwell's Rule): Why Zero-Prior Dogmatism Can Never Learn](vol1-epistemology.md)
+- **1.9** · [Theorem 2 (Order Invariance): Rational Updating Does Not Depend on Arrival Order](vol1-epistemology.md)
+- **1.10** · [Theorem 3 (Confirmation Boost): Why Verified Risky Predictions Raise Credence](vol1-epistemology.md)
 
 ### [Volume II: The Structure of Ethical Systems](vol2-ethics.md) (9 sections)
 

@@ -231,7 +231,7 @@ theorem everyone_knows_not_common_knowledge :
     cases a <;> cases v <;> simp_all [emperorS5, emperorKRel, emperorNaked]
   · intro hCK
     have hReach : GroupReach emperorS5.toEpistemicFrame .w0 .w2 :=
-      GroupReach.trans
+      GroupReach.trans (v := .w1)
         (GroupReach.step (a := .alice) (by simp [emperorS5, emperorKRel]))
         (GroupReach.step (a := .bob)   (by simp [emperorS5, emperorKRel]))
     exact hCK .w2 hReach
@@ -438,6 +438,7 @@ theorem cromwell_zero_prior_dogmatism {W : Type u} (C : CredenceSpace W) (H : W 
       unfold eventWeight conditionOn
       apply foldl_sum_le_of_pointwise _ _ _ _ _ (Nat.le_refl 0)
       intro w _
+      dsimp only
       cases E w <;> cases H w <;> simp
     omega
 
@@ -471,7 +472,8 @@ theorem bayesian_order_invariance {W : Type u} (C : CredenceSpace W) (H1 H2 : W 
   unfold conditionOn
   congr 1
   funext w
-  cases H1 w <;> cases H2 w <;> rfl
+  dsimp only
+  cases H1 w <;> cases H2 w <;> simp
 
 /-
 @entry
@@ -510,6 +512,7 @@ theorem bayesian_confirmation_boost {W : Type u} (C : CredenceSpace W) (E H : W 
     unfold eventWeight conditionOn
     apply foldl_sum_eq_of_pointwise
     intro w hw
+    dsimp only
     cases hEw : E w
     · simp
     · rw [hPredicts w hw hEw]
