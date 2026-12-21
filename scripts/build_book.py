@@ -302,13 +302,42 @@ def format_axioms_badge(e: Entry, lang: str) -> str:
     return f"依赖 Lean 标准公理：{ax_str}" if lang == "zh" else f"Depends on Lean axioms: {ax_str}"
 
 
+def normalize_github_math(text: str) -> str:
+    """
+    Convert standard LaTeX delimiters to GitHub Flavored Markdown's conflict-free
+    math syntax:
+      - Display blocks `$$\\n...\\n$$` -> fenced ```` ```math\\n...\\n``` ````
+      - Inline `$expr$` -> ``$`expr`$`` (immune to CJK punctuation, `*`, and `_`)
+    """
+    # 1. Convert multiline display blocks to ```math fences
+    text = re.sub(
+        r"(?m)^\$\$\s*\n(.*?)\n\$\$\s*$",
+        lambda m: f"```math\n{m.group(1)}\n```",
+        text,
+        flags=re.DOTALL,
+    )
+    # 2. Convert inline $...$ outside fenced code blocks to $`...`$
+    parts = re.split(r"(```.*?```)", text, flags=re.DOTALL)
+    for idx in range(0, len(parts), 2):
+        # Skip already-escaped $`...`$ and backtick code spans
+        subparts = re.split(r"(`[^`]*`)", parts[idx])
+        for j in range(0, len(subparts), 2):
+            subparts[j] = re.sub(
+                r"\$([^\n$`]+?)\$",
+                lambda m: f"$`{m.group(1).strip()}`$",
+                subparts[j],
+            )
+        parts[idx] = "".join(subparts)
+    return "".join(parts)
+
+
 def render_entry_block(e: Entry, lang: str, heading_prefix: str = "##", rel_prefix: str = "../..") -> List[str]:
     k_zh, k_en = KIND_META.get(e.kind, (e.kind, e.kind))
     k_label = k_zh if lang == "zh" else k_en
     etitle = e.title_zh if lang == "zh" else e.title_en
-    ethesis = e.thesis_zh if lang == "zh" else e.thesis_en
-    eprose = e.prose_zh if lang == "zh" else e.prose_en
-    eformal = e.formal_zh if lang == "zh" else e.formal_en
+    ethesis = normalize_github_math(e.thesis_zh if lang == "zh" else e.thesis_en)
+    eprose = normalize_github_math(e.prose_zh if lang == "zh" else e.prose_en)
+    eformal = normalize_github_math(e.formal_zh if lang == "zh" else e.formal_en)
     deps_str = ", ".join(f"`{d}`" for d in e.depends) if e.depends else ("无（起点）" if lang == "zh" else "None (foundational)")
     ax_badge = format_axioms_badge(e, lang)
 

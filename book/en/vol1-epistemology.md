@@ -186,13 +186,12 @@ theorem s5_embeds_into_fallibilist_safety :
 
 > **Relaxing the all-or-nothing binary cutoff into numerical weights yields a graded credence system—where traditional binary certainty reappears precisely as the boundary case of credence equal to 1.**
 
-Relaxing the binary all-or-nothing assumption introduces weights $W(w)$ over states, defining the credence of an event $E$ as $P(E) = W(E) / W(\Omega)$. When new evidence $H$ arrives, states contradicting $H$ are zeroed out and the rest are renormalized—giving Bayes' rule:
+Relaxing the binary all-or-nothing assumption introduces weights $`W(w)`$ over states, defining the credence of an event $`E`$ as $`P(E) = W(E) / W(\Omega)`$. When new evidence $`H`$ arrives, states contradicting $`H`$ are zeroed out and the rest are renormalized—giving Bayes' rule:
 
-$$
+```math
 P(E \mid H) = \frac{P(E \cap H)}{P(H)} = \frac{P(H \mid E)\, P(E)}{P(H)}
-$$
-
-Again, this strictly generalizes earlier layers: whenever a proposition holds across every positively weighted state (binary `Box` certainty), its event weight equals the full total weight, recovering $P(E) = 1$ as the boundary case.
+```
+Again, this strictly generalizes earlier layers: whenever a proposition holds across every positively weighted state (binary `Box` certainty), its event weight equals the full total weight, recovering $`P(E) = 1`$ as the boundary case.
 
 <details>
 <summary>Inspect formal statement & Lean 4 proof (Theorem / Consistent System)</summary>
@@ -221,19 +220,18 @@ theorem binary_certainty_is_credence_one {W : Type u} (C : CredenceSpace W) (E :
 
 ### 1.8 · Theorem 1 (Cromwell's Rule): Why 0 and 1 Are Absorbing States in Bayesian Updating
 
-> Because the prior $P(E)$ enters Bayes' rule multiplicatively, both $P(E) = 0$ (dogmatic denial) and $P(E) = 1$ (dogmatic certainty) act as absorbing states that no subsequent evidence can ever revise.
+> Because the prior $`P(E)`$ enters Bayes' rule multiplicatively, both $`P(E) = 0`$ (dogmatic denial) and $`P(E) = 1`$ (dogmatic certainty) act as absorbing states that no subsequent evidence can ever revise.
 
 Look directly at Bayes' rule:
 
-$$
+```math
 P(E \mid H) = \frac{P(H \mid E)}{P(H)} \cdot P(E)
-$$
+```
+All evidential force sits inside the likelihood ratio $`P(H \mid E) / P(H)`$, which multiplies the prior $`P(E)`$. Consequently, both endpoints of $`[0, 1]`$ become absorbing states:
+- If $`P(E) = 0`$, even a million-fold likelihood ratio leaves $`P(E \mid H) = 0`$.
+- Symmetrically, if $`P(E) = 1`$, then $`P(\neg E) = 0`$, so every compatible observation leaves $`P(E \mid H) = 1`$.
 
-All evidential force sits inside the likelihood ratio $P(H \mid E) / P(H)$, which multiplies the prior $P(E)$. Consequently, both endpoints of $[0, 1]$ become absorbing states:
-- If $P(E) = 0$, even a million-fold likelihood ratio leaves $P(E \mid H) = 0$.
-- Symmetrically, if $P(E) = 1$, then $P(\neg E) = 0$, so every compatible observation leaves $P(E \mid H) = 1$.
-
-Cromwell's Rule therefore draws a sharp epistemic discipline: reserve $0$ and $1$ strictly for logical contradictions and tautologies, and keep every empirical hypothesis inside the open interval $(0, 1)$ so evidence can still correct you.
+Cromwell's Rule therefore draws a sharp epistemic discipline: reserve $`0`$ and $`1`$ strictly for logical contradictions and tautologies, and keep every empirical hypothesis inside the open interval $`(0, 1)`$ so evidence can still correct you.
 
 <details>
 <summary>Inspect formal statement & Lean 4 proof (Theorem / Consistent System)</summary>
@@ -273,17 +271,16 @@ theorem cromwell_zero_prior_dogmatism {W : Type u} (C : CredenceSpace W) (H : W 
 
 ### 1.9 · Theorem 2 (Order Invariance): Sequential Updating Equals Joint Updating
 
-> Under Bayesian conditioning, updating on $H_1$ then $H_2$, on $H_2$ then $H_1$, or jointly on $H_1 \cap H_2$ all produce the exact same posterior distribution—rational belief is path-independent.
+> Under Bayesian conditioning, updating on $`H_1`$ then $`H_2`$, on $`H_2`$ then $`H_1`$, or jointly on $`H_1 \cap H_2`$ all produce the exact same posterior distribution—rational belief is path-independent.
 
 Writing out two consecutive Bayesian updates reveals **path independence**:
 
-$$
+```math
 P_1(E \mid H_2) = \frac{P(E \cap H_1 \cap H_2) / P(H_1)}{P(H_1 \cap H_2) / P(H_1)} = P(E \mid H_1 \cap H_2)
-$$
-
-The intermediate normalizer $P(H_1)$ cancels out completely. Two deep consequences follow together:
+```
+The intermediate normalizer $`P(H_1)`$ cancels out completely. Two deep consequences follow together:
 1. **Sequential = Joint updating**: the current posterior is a sufficient statistic compressing all prior evidence without loss.
-2. **Commutativity**: since $H_1 \cap H_2 = H_2 \cap H_1$, arrival order cannot alter rational belief. Any sensitivity to presentation order (anchoring or primacy) diagnoses a departure from Bayesian coherence.
+2. **Commutativity**: since $`H_1 \cap H_2 = H_2 \cap H_1`$, arrival order cannot alter rational belief. Any sensitivity to presentation order (anchoring or primacy) diagnoses a departure from Bayesian coherence.
 
 <details>
 <summary>Inspect formal statement & Lean 4 proof (Theorem / Consistent System)</summary>
@@ -314,21 +311,19 @@ theorem bayesian_order_invariance {W : Type u} (C : CredenceSpace W) (H1 H2 : W 
 
 ### 1.10 · Theorem 3 (Confirmation Boost & Information Theory): Rarer Predictions Carry More Information
 
-> When a hypothesis $E$ entails prediction $H$, observing $H$ multiplies credence by $1 / P(H)$—which on a logarithmic scale equals Shannon's self-information (surprisal) $I(H) = -\log_2 P(H)$.
+> When a hypothesis $`E`$ entails prediction $`H`$, observing $`H`$ multiplies credence by $`1 / P(H)`$—which on a logarithmic scale equals Shannon's self-information (surprisal) $`I(H) = -\log_2 P(H)`$.
 
-If hypothesis $E$ entails prediction $H$, then $P(H \mid E) = 1$, and Bayes' rule simplifies directly:
+If hypothesis $`E`$ entails prediction $`H`$, then $`P(H \mid E) = 1`$, and Bayes' rule simplifies directly:
 
-$$
+```math
 P(E \mid H) = \frac{1}{P(H)} \cdot P(E)
-$$
-
+```
 Taking base-2 logarithms connects confirmation theory directly to Shannon information theory:
 
-$$
+```math
 \log_2 P(E \mid H) - \log_2 P(E) = -\log_2 P(H) = I(H)
-$$
-
-The log-credence gain equals Shannon's self-information (surprisal) $I(H)$ of the observation. Safe, trivial predictions ( $P(H) \approx 1$, $I(H) \approx 0$ bits) barely budge confidence, while bold, risky predictions ( $P(H) \ll 1$, high $I(H)$ ) deliver massive confirmation when observed. Lean proves both strict confirmation ( $P(E \mid H) > P(E)$ ) and comparative information monotonicity: if $H_1$ is strictly rarer than $H_2$, then $P(E \mid H_1) > P(E \mid H_2)$.
+```
+The log-credence gain equals Shannon's self-information (surprisal) $`I(H)`$ of the observation. Safe, trivial predictions ( $`P(H) \approx 1`$, $`I(H) \approx 0`$ bits) barely budge confidence, while bold, risky predictions ( $`P(H) \ll 1`$, high $`I(H)`$ ) deliver massive confirmation when observed. Lean proves both strict confirmation ( $`P(E \mid H) > P(E)`$ ) and comparative information monotonicity: if $`H_1`$ is strictly rarer than $`H_2`$, then $`P(E \mid H_1) > P(E \mid H_2)`$.
 
 <details>
 <summary>Inspect formal statement & Lean 4 proof (Theorem / Consistent System)</summary>
@@ -386,9 +381,9 @@ Extends epistemology into real-world betting, noisy inference, and costly inquir
 
 Why must subjective credences obey the axioms of probability instead of arbitrary numbers? Frank Ramsey and Bruno de Finetti anchored credence directly in real-world betting behavior.
 
-Suppose you treat $q_E$ as the fair price of a 1-unit ticket paying if $E$ occurs, and $q_{\neg E}$ for a ticket paying if $\neg E$ occurs:
-- If $q_E + q_{\neg E} > 1$, an adversary sells you one of each ticket; no matter what happens, you collect 1 unit and strictly lose $(q_E + q_{\neg E}) - 1$.
-- If $q_E + q_{\neg E} < 1$, the adversary buys one of each from you; no matter what happens, you pay out 1 unit and strictly lose $1 - (q_E + q_{\neg E})$.
+Suppose you treat $`q_E`$ as the fair price of a 1-unit ticket paying if $`E`$ occurs, and $`q_{\neg E}`$ for a ticket paying if $`\neg E`$ occurs:
+- If $`q_E + q_{\neg E} > 1`$, an adversary sells you one of each ticket; no matter what happens, you collect 1 unit and strictly lose $`(q_E + q_{\neg E}) - 1`$.
+- If $`q_E + q_{\neg E} < 1`$, the adversary buys one of each from you; no matter what happens, you pay out 1 unit and strictly lose $`1 - (q_E + q_{\neg E})`$.
 
 Violating probability additivity exposes an agent to a guaranteed loss across every possible world state—a **Dutch Book**.
 
@@ -422,10 +417,9 @@ Real-world signals carry noise: medical tests produce false positives, sensors m
 
 Suppose a rare disease affects 1 in 1,000 people, and a test has 99% sensitivity and a 1% false-positive rate. Even after testing positive:
 
-$$
+```math
 P(\text{sick} \mid +) = \frac{1 \times 99}{1 \times 99 + 999 \times 1} = \frac{99}{1098} \approx 9.02\% < 10\%
-$$
-
+```
 Because healthy people vastly outnumber sick ones, even a 1% false-positive rate produces ten times more false alarms than true positives. Judging noisy evidence without its base rate systematically misleads intuition.
 
 <details>
@@ -451,7 +445,7 @@ theorem base_rate_fallacy_diagnosis :
 
 In real life, beliefs guide actions, and gathering evidence costs time and money. I. J. Good (1967) linked Bayesian epistemology directly to decision theory.
 
-Compare choosing one fixed action $a^*$ blindly against observing a binary signal $H$ first and picking optimal actions $a_1$ (if $H$) and $a_2$ (if $\neg H$). By total expectation, every fixed action decomposes across $H$ and $\neg H$, so tailoring your action after seeing the signal always achieves expected utility at least as large as any blind choice. The gap defines the **Value of Information (VOI)**: always non-negative, strictly positive only when the signal can change your action, and worth paying for whenever $\text{VOI} > c$.
+Compare choosing one fixed action $`a^*`$ blindly against observing a binary signal $`H`$ first and picking optimal actions $`a_1`$ (if $`H`$) and $`a_2`$ (if $`\neg H`$). By total expectation, every fixed action decomposes across $`H`$ and $`\neg H`$, so tailoring your action after seeing the signal always achieves expected utility at least as large as any blind choice. The gap defines the **Value of Information (VOI)**: always non-negative, strictly positive only when the signal can change your action, and worth paying for whenever $`\text{VOI} > c`$.
 
 <details>
 <summary>Inspect formal statement & Lean 4 proof (Theorem / Consistent System)</summary>
@@ -485,14 +479,13 @@ Moves into multi-agent strategic interaction: Robert Aumann's Agreement Theorem 
 
 > **If two rational agents start from a common prior over states and their posteriors for an event E become Common Knowledge, then their posteriors must be strictly equal—even if they never share their raw private observations.**
 
-In his landmark 1976 paper *Agreeing to Disagree*, Nobel laureate Robert Aumann proved a striking theorem of game theory and social epistemology: if two Bayesian agents share a common prior and their posteriors $q_A$ and $q_B$ for an event $E$ become Common Knowledge, then necessarily $q_A = q_B$.
+In his landmark 1976 paper *Agreeing to Disagree*, Nobel laureate Robert Aumann proved a striking theorem of game theory and social epistemology: if two Bayesian agents share a common prior and their posteriors $`q_A`$ and $`q_B`$ for an event $`E`$ become Common Knowledge, then necessarily $`q_A = q_B`$.
 
-The proof is a gem of partition arithmetic: the common-knowledge reachable component $M$ is simultaneously a disjoint union of Alice's information cells (each with posterior $q_A$) and a disjoint union of Bob's information cells (each with posterior $q_B$). Summing over each partition yields:
+The proof is a gem of partition arithmetic: the common-knowledge reachable component $`M`$ is simultaneously a disjoint union of Alice's information cells (each with posterior $`q_A`$) and a disjoint union of Bob's information cells (each with posterior $`q_B`$). Summing over each partition yields:
 
-$$
+```math
 q_A = P(E \mid M) = q_B
-$$
-
+```
 Hence persistent disagreement between rational people must trace back to differing priors, non-Bayesian updating, or lack of common knowledge.
 
 <details>
@@ -544,10 +537,9 @@ In real societies we rarely see others' raw evidence—we only observe their cho
 
 Bikhchandani, Hirshleifer, and Welch (1992) modeled rational agents with 2/3-accurate private signals choosing sequentially. If the first two agents happen to receive noisy High signals and adopt, Agent 3 faces two inferred High signals plus their own signal. Even when Agent 3 privately receives a Low signal:
 
-$$
+```math
 \frac{P(\text{good} \mid H, H, L)}{P(\text{bad} \mid H, H, L)} = \frac{(2/3)^2 (1/3)}{(1/3)^2 (2/3)} = \frac{2}{1} > 1
-$$
-
+```
 Thus Agent 3 rationally chooses Adopt *regardless* of their private signal—cutting off all new information flow to the public and locking arbitrarily many subsequent rational agents into a mistaken herd.
 
 <details>

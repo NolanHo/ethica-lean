@@ -341,7 +341,7 @@ Extends meta-ethics into collective decision-making and institutional economics 
 
 Moving from a single evaluative standard to a multi-person society raises the central question of Social Choice Theory: how do we aggregate consistent individual rankings into one collective ranking?
 
-Marquis de Condorcet (1785) showed that even when three voters each hold strictly transitive rankings ($A > B > C$, $B > C > A$, and $C > A > B$), pairwise majority voting produces a cycle: $A$ beats $B$ (2–1), $B$ beats $C$ (2–1), and $C$ beats $A$ (2–1). Individual rationality does not guarantee collective transitivity—opening the path to Arrow's Impossibility Theorem and explaining why agenda-setting power matters so deeply in real institutions.
+Marquis de Condorcet (1785) showed that even when three voters each hold strictly transitive rankings ($`A > B > C`$, $`B > C > A`$, and $`C > A > B`$), pairwise majority voting produces a cycle: $`A`$ beats $`B`$ (2–1), $`B`$ beats $`C`$ (2–1), and $`C`$ beats $`A`$ (2–1). Individual rationality does not guarantee collective transitivity—opening the path to Arrow's Impossibility Theorem and explaining why agenda-setting power matters so deeply in real institutions.
 
 <details>
 <summary>Inspect formal statement & Lean 4 proof (Inconsistency)</summary>
@@ -374,7 +374,7 @@ theorem condorcet_voting_paradox :
 
 Amartya Sen (1970, Nobel laureate in Economics) proved one of the sharpest impossibility results in political philosophy and welfare economics.
 
-Take two seemingly irresistible principles: **Weak Pareto** (if everyone strictly prefers $x$ to $y$, society ranks $x$ over $y$) and **Minimal Liberty** (each individual controls at least one purely private choice). Consider two people—Prude (A) and Lewd (B)—and one controversial book, with three states: `none`, `aReads`, `bReads`.
+Take two seemingly irresistible principles: **Weak Pareto** (if everyone strictly prefers $`x`$ to $`y`$, society ranks $`x`$ over $`y`$) and **Minimal Liberty** (each individual controls at least one purely private choice). Consider two people—Prude (A) and Lewd (B)—and one controversial book, with three states: `none`, `aReads`, `bReads`.
 - Prude prefers: `none > aReads > bReads`.
 - Lewd prefers: `aReads > bReads > none`.
 
