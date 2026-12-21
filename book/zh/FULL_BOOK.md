@@ -319,11 +319,17 @@ theorem s5_embeds_into_fallibilist_safety :
 
 走到第二层，我们已经能处理感官误差了，但仍然有一个过于理想化的假设：认为一个命题要么“知道”，要么“不知道”，非黑即白。
 
-现在再放松这最后一道二元限制：给每一个可能状态分一个非负权重，把一个命题的**置信度**定义为“使它成立的所有状态权重之和，占总权重的比例”。
+现在再放松这最后一道二元限制，正式引入概率数学：给每个可能状态 $w$ 赋予一个非负权重 $W(w)$，一个命题 $E$ 的**置信度（概率）**定义为所有使 $E$ 成立的状态权重之和占总权重的比例：
 
-同样地，这并不是抛弃前面的二元逻辑，而是**再一次向上兼容的扩展**：如果一个命题在所有带正权重的可能状态里都为真（也就是前面 `Box` 意义下的确知），它的事件权重就精确等于总权重——置信度恰好是 100%。二元知识，只是连续置信光谱最右端的那一个点。
+$$P(E) = \frac{W(E)}{W(\Omega)}$$
 
-一旦走上这一层，三条极其深刻的现实认识论规律便顺理成章地浮现出来（见 1.8 至 1.10）。
+当获得新证据 $H$ 时，把所有与 $H$ 矛盾的状态权重清零，在剩下的状态中按原比例重新归一化，这就是**贝叶斯条件更新**：
+
+$$P(E \mid H) = \frac{P(E \cap H)}{P(H)} = \frac{P(H \mid E)\, P(E)}{P(H)}$$
+
+同样地，这不是抛弃前面的二元逻辑，而是向上兼容的扩展：如果一个命题在所有正权重状态里都为真（即前面 `Box` 意义下的确知），它的事件权重就精确等于总权重，对应 $P(E) = 1$。二元知识，只是连续置信区间 $[0, 1]$ 右端点上的一个特例。
+
+进入贝叶斯框架后，我们可以直接借助数学，看清三条极其深刻的认知规律（1.8 至 1.10）。
 
 <details>
 <summary>查看形式化陈述与 Lean 4 证明（推论 / 相容体系）</summary>
@@ -350,33 +356,37 @@ theorem binary_certainty_is_credence_one {W : Type u} (C : CredenceSpace W) (E :
 ```
 </details>
 
-## 1.8 · 推论一（克伦威尔法则）：为什么绝对教条在认知上不可救药？
+## 1.8 · 推论一（克伦威尔法则）：贝叶斯更新里的两个吸收态——$0$ 与 $1$
 
-> **只要你一开始给某种可能性赋予了绝对的 0 权重（武断地宣称它“绝无可能”），那么无论日后出现多少强有力的证据，经过理性更新后它的置信度永远死死停在 0，一丁点也不会增长。**
+> **在贝叶斯公式里，先验概率 $P(E)$ 以乘子形式直接出现在分子中；因此 $0$（绝对否定）与 $1$（绝对确信）构成了两个无法逃脱的吸收态——一旦落入其中，任何后续证据都再也无法修正你的判断。**
 
-十七世纪英国的克伦威尔曾给苏格兰长老会写过一句名言：“我恳求你们想一想，你们或许有可能弄错了。”统计学家把这句话提炼成了著名的**克伦威尔法则**。
+十七世纪英国的克伦威尔曾给苏格兰长老会写过一句名言：“我恳求你们想一想，你们或许有可能弄错了。”把这句话放进贝叶斯公式，它的数学结构一眼就能看穿：
 
-在我们的概率置信模型里，这条法则可以严格证明：如果一个人把某个非逻辑矛盾的状态权重设为 0（彻底关闭大门），那么无论后面来什么证据、更新多少轮，条件更新对它的操作都是“乘以 0 或保留 0”——它的权重永远锁死在 0。哪怕这个状态本身恰好符合所有新证据，它也再也无法被唤醒。
+$$P(E \mid H) = \frac{P(H \mid E)}{P(H)} \cdot P(E)$$
 
-这给出了一条极其清晰的理性戒律：**凡是逻辑上尚未自相矛盾的假设，都不应赋予绝对的 0 置信度。** 给哪怕极其微小的可能留下一丝非零权重，是认知系统保持自我纠错能力的最低门槛。
+注意右边的乘子结构——证据 $H$ 对假说 $E$ 的全部支持力度，都体现在似然比 $\dfrac{P(H \mid E)}{P(H)}$ 上，但它最终必须**乘以先验 $P(E)$**。由此立刻产生两个对称的“吸收态（Absorbing States）”：
+- **绝对否定（$P(E) = 0$）**：哪怕新证据把似然比放大了一百万倍，$10^6 \times 0$ 依然等于 $0$。只要一开始把某个可能状态武断地设为 $0$，此后无论证据多强、更新多少轮，它的后验概率永远停在 $0$。
+- **绝对盲信（$P(E) = 1$）**：说一件事概率为 $1$，等价于说它的反面 $\neg E$ 概率为 $0$。因此，只要不出现把总权重彻底归零的逻辑崩溃，任意相容证据更新后，$P(E \mid H)$ 依然恒等于 $1$——任何反常迹象都无法松动它。
+
+这就是克伦威尔法则的真正分量：在认知动力学上，$0$ 和 $1$ 是**永久关闭学习通道的死点**。除了逻辑上已经自相矛盾的命题（必须给 $0$）和逻辑永真式（必须给 $1$），对一切经验世界里的可能性，理性主体都应当把先验严格保留在开区间 $(0, 1)$ 之内，为未来的纠错留出余地。
 
 <details>
 <summary>查看形式化陈述与 Lean 4 证明（推论 / 相容体系）</summary>
 
-- **形式化陈述**：证明对任意权重空间 `C`、任意状态 `w` 与任意证据 `H`，若先验权重 `C.weight w = 0`，则条件更新后的后验权重 `(conditionOn C H).weight w = 0`；同理，若整个事件 `E` 的先验权重为 0，则对任意证据 `H` 其后验权重恒为 0。
+- **形式化陈述**：对任意权重空间 `C` 与证据 `H`，同时证出两个吸收态定理：（1）零先验吸收：若 `eventWeight C E = 0`，则 `eventWeight (conditionOn C H) E = 0`；（2）满先验吸收：若 `eventWeight C E = totalWeight C`（即 $P(E) = 1$），则 `eventWeight (conditionOn C H) E = totalWeight (conditionOn C H)`（后验仍保持为 $1$）。
 - **Lean 标识符**：`Ethica.Epistemology.cromwell_zero_prior_dogmatism`
 - **逻辑前置依赖**：`1.7`
 - **公理依赖**：依赖 Lean 标准公理：`propext`, `Classical.choice`, `Quot.sound`
-- **源码位置**：[`Ethica/Epistemology/Dialectics.lean#L405`](../../Ethica/Epistemology/Dialectics.lean#L405)
+- **源码位置**：[`Ethica/Epistemology/Dialectics.lean#L415`](../../Ethica/Epistemology/Dialectics.lean#L415)
 
 ```lean
 theorem cromwell_zero_prior_dogmatism {W : Type u} (C : CredenceSpace W) (H : W → Bool) :
     (∀ w, C.weight w = 0 → (conditionOn C H).weight w = 0) ∧
-    (∀ E, eventWeight C E = 0 → eventWeight (conditionOn C H) E = 0) := by
-  constructor
-  · intro w h0
-    simp [conditionOn, h0]
-  · intro E hE0
+    (∀ E, eventWeight C E = 0 → eventWeight (conditionOn C H) E = 0) ∧
+    (∀ E, eventWeight C E = totalWeight C →
+      eventWeight (conditionOn C H) E = totalWeight (conditionOn C H)) := by
+  have hZero : ∀ E, eventWeight C E = 0 → eventWeight (conditionOn C H) E = 0 := by
+    intro E hE0
     have hle : eventWeight (conditionOn C H) E ≤ eventWeight C E := by
       unfold eventWeight conditionOn
       apply foldl_sum_le_of_pointwise _ _ _ _ _ (Nat.le_refl 0)
@@ -384,81 +394,126 @@ theorem cromwell_zero_prior_dogmatism {W : Type u} (C : CredenceSpace W) (H : W 
       dsimp only
       cases E w <;> cases H w <;> simp
     omega
+  refine ⟨fun w h0 => by simp [conditionOn, h0], hZero, ?_⟩
+  intro E hE1
+  have hNotZero : eventWeight C (fun w => !E w) = 0 := by
+    have hComp := credence_complement C E
+    omega
+  have hNotPostZero : eventWeight (conditionOn C H) (fun w => !E w) = 0 :=
+    hZero (fun w => !E w) hNotZero
+  have hCompPost := credence_complement (conditionOn C H) E
+  omega
 ```
 </details>
 
-## 1.9 · 推论二（顺序无关律）：为什么理性判断不应受“先入为主”左右？
+## 1.9 · 推论二（贝叶斯顺序无关律）：分步更新等价于联合更新，与到达顺序无关
 
-> **先看到证据甲、再看到证据乙，与先看到证据乙、再看到证据甲，经过理性更新后得到的最终置信分布完全一致——只要信息的先后顺序改变了你的结论，就说明判断中混入了非理性偏差。**
+> **在贝叶斯更新中，先看到证据 $H_1$ 再看到 $H_2$、先看到 $H_2$ 再看到 $H_1$、以及一次性同时看到 $H_1 \cap H_2$，三者得到的后验概率分布严格相等——理性信念只取决于掌握了哪些证据，与叙事顺序无关。**
 
-现实中的人极易被“第一印象”和“锚定效应”牵着走：同样的两条线索，先听见坏消息再听见好消息，往往比先听见好消息再听见坏消息更容易得出悲观结论。
+用贝叶斯公式把连续两次更新写出来，就能看到一条非常深刻的结构性质——**路径无关性（Path Independence）**。
 
-但在严格的概率更新体系里，我们可以证明一条干净的对称律：**证据更新满足交换律**。无论证据甲和证据乙以什么顺序到达，最终留存的状态与每个状态的权重都逐点完全相同。
+设先观测到 $H_1$，得到中间后验 $P_1(\cdot) = P(\cdot \mid H_1)$；接着以 $P_1$ 为新的先验，再观测到 $H_2$，得到：
 
-这条定理不仅是一个数学性质，也是一面用来检视自己思考的镜子：当你发现“如果我当初先看到另一份材料，我现在就不会这么想”时，你就立刻抓住了自己思维里的先入为主偏差。
+$$P_2(E) = P_1(E \mid H_2) = \frac{P(E \cap H_1 \cap H_2) / P(H_1)}{P(H_1 \cap H_2) / P(H_1)} = \frac{P(E \cap H_1 \cap H_2)}{P(H_1 \cap H_2)} = P(E \mid H_1 \cap H_2)$$
+
+中间的 $P(H_1)$ 恰好上下约掉了！由此直接得到两条合二为一的结论：
+1. **结合律（分步更新 = 联合更新）**：昨天得到一条线索、今天再得到一条线索，和你今天一口气同时拿到两条线索，最终得出的置信度一模一样。这说明贝叶斯后验分布本身就是一个**充分统计量**——它已经无损压缩了全部历史证据，更新时不需要翻回最初的原始记录。
+2. **交换律（到达顺序无关）**：因为集合交集满足 $H_1 \cap H_2 = H_2 \cap H_1$，所以先听坏消息再听好消息，与先听好消息再听坏消息，在理性更新下必须得出完全相同的判断。
+
+反过来看现实中的心理学现象（第一印象、锚定效应、公关里的“先发制人”）：只要调整同一批证据的呈现顺序就能左右你的结论，就精确证明了你的判断过程偏离了贝叶斯一致性。
 
 <details>
 <summary>查看形式化陈述与 Lean 4 证明（推论 / 相容体系）</summary>
 
-- **形式化陈述**：证明对任意权重空间 `C` 与任意两条证据 `H1, H2`，连续条件更新满足交换律：`conditionOn (conditionOn C H1) H2 = conditionOn (conditionOn C H2) H1`。
+- **形式化陈述**：同时证出贝叶斯条件更新的交换律与联合等价律：`conditionOn (conditionOn C H1) H2 = conditionOn (conditionOn C H2) H1` 且 `conditionOn (conditionOn C H1) H2 = conditionOn C (fun w => H1 w && H2 w)`。
 - **Lean 标识符**：`Ethica.Epistemology.bayesian_order_invariance`
 - **逻辑前置依赖**：`1.7`
 - **公理依赖**：依赖 Lean 标准公理：`propext`, `Quot.sound`
-- **源码位置**：[`Ethica/Epistemology/Dialectics.lean#L445`](../../Ethica/Epistemology/Dialectics.lean#L445)
+- **源码位置**：[`Ethica/Epistemology/Dialectics.lean#L474`](../../Ethica/Epistemology/Dialectics.lean#L474)
 
 ```lean
 theorem bayesian_order_invariance {W : Type u} (C : CredenceSpace W) (H1 H2 : W → Bool) :
-    conditionOn (conditionOn C H1) H2 = conditionOn (conditionOn C H2) H1 := by
-  unfold conditionOn
-  congr 1
-  funext w
-  dsimp only
-  cases H1 w <;> cases H2 w <;> simp
+    conditionOn (conditionOn C H1) H2 = conditionOn (conditionOn C H2) H1 ∧
+    conditionOn (conditionOn C H1) H2 = conditionOn C (fun w => H1 w && H2 w) := by
+  constructor
+  · unfold conditionOn
+    congr 1
+    funext w
+    dsimp only
+    by_cases h1 : H1 w = true <;> by_cases h2 : H2 w = true <;> simp [h1, h2]
+  · unfold conditionOn
+    congr 1
+    funext w
+    dsimp only
+    by_cases h1 : H1 w = true <;> by_cases h2 : H2 w = true <;> simp [h1, h2]
 ```
 </details>
 
-## 1.10 · 推论三（预言证实律）：为什么“敢冒风险的预言”一旦应验，最能抬升假说的可信度？
+## 1.10 · 推论三（预言证实律与信息论的呼应）：越罕见的预言，携带的信息量越大
 
-> **如果一个科学假说做出了明确预言（假说成立时某现象必然出现），而该现象本身并非理所当然，那么一旦实验真的观测到这个现象，假说的置信度在数学上必然严格上升。**
+> **当假说 $E$ 必然推出预言 $H$ 时，观测到 $H$ 会把假说的置信度放大 $1 / P(H)$ 倍——取对数后，放大增量恰好等于香农信息论中事件 $H$ 的自信息量 $I(H) = -\log_2 P(H)$。**
 
-爱因斯坦的广义相对论预言“星光经过太阳附近会发生特定角度的偏折”。1919 年日全食观测一经证实，全世界对相对论的信心立刻大幅跃升。为什么一个预言应验，就能在逻辑上提高假说的可信度？
+爱因斯坦的广义相对论预言“星光经过太阳附近会发生特定角度的偏折”。1919 年日全食观测一经证实，科学界对相对论的信心大幅跃升。把贝叶斯公式写出来，这件事立刻就和**香农信息论**遥相呼应。
 
-原因在权重比例里一目了然：
-1. 因为假说 `E` 必然推出预言 `H`，所以观测到 `H` 时，所有支持假说 `E` 的状态全都完好无损地保留了下来（分子一点没少）；
-2. 但因为 `H` 本身并不是一句废话（在假说不成立的某些世界里，这个罕见现象原本不会出现），观测到 `H` 划掉了那些没有出现该现象的竞争状态（分母严格变小了）。
+假说 $E$ 必然推出预言 $H$，意味着在假说成立的前提下，现象 $H$ 必然发生，即 $P(H \mid E) = 1$。代入贝叶斯公式：
 
-分子不变、分母严格变小，置信度必然严格上升。更进一步看，预言原本越罕见（划掉的竞争世界越多、分母缩得越狠），一旦应验，对假说可信度的抬升幅度就越大。这正是现代科学方法“大胆假设、精确预言、实验检验”的数学内核。
+$$P(E \mid H) = \frac{P(H \mid E)\, P(E)}{P(H)} = \frac{1}{P(H)} \cdot P(E)$$
+
+只要 $H$ 不是必然发生的废话（$0 < P(H) < 1$），放大倍数 $\dfrac{1}{P(H)} > 1$，因此 $P(E \mid H) > P(E)$ 严格成立。更迷人的是对等式两边取以 2 为底的对数：
+
+$$\log_2 P(E \mid H) - \log_2 P(E) = -\log_2 P(H) = I(H)$$
+
+等式右边的 **$I(H) = -\log_2 P(H)$**，正是香农信息论中事件 $H$ 的**自信息量（Surprisal，单位：比特）**！
+
+这一等式把科学哲学（波普尔的“大胆猜想与可证伪性”）和信息论接成了同一枚硬币的两面：
+- 如果一个理论只预言平淡无奇的必然事件（$P(H) \approx 1$），它的信息量 $I(H) \approx 0\text{ bit}$，哪怕应验一万次，对假说的置信度也几乎没有抬升（算命里的“万金油预言”之所以廉价，数学根源就在这里）；
+- 如果一个理论敢于预言一个事前极罕见的现象（例如 $P(H) = \frac{1}{1024}$，自信息量 $I(H) = 10\text{ bit}$），一旦实验测到它，假说的置信度会直接放大 $1024$ 倍。
+
+在下面的 Lean 证明里，我们不仅证出了单个预言的严格抬升（$P(E \mid H) > P(E)$），还同时证出了**信息量单调比较定理**：如果同一假说预言了两个现象 $H_1$ 和 $H_2$，且 $H_1$ 更罕见（$P(H_1) < P(H_2)$，即 $I(H_1) > I(H_2)$），那么观测到 $H_1$ 带来的后验置信度严格高于观测到 $H_2$（$P(E \mid H_1) > P(E \mid H_2)$）。
 
 <details>
 <summary>查看形式化陈述与 Lean 4 证明（推论 / 相容体系）</summary>
 
-- **形式化陈述**：设假说 `E` 蕴含预言 `H`（凡 `E w = true` 必有 `H w = true`），假说具备非零先验（`eventWeight C E > 0`），且预言非平凡（`eventWeight C H < totalWeight C`）。以精确整数交叉相乘形式证出后验置信度严格高于先验：`eventWeight (conditionOn C H) E * totalWeight C > eventWeight C E * totalWeight (conditionOn C H)`。
+- **形式化陈述**：联合证出两项精确整数交叉相乘定理：（1）严格证实抬升：若 `E` 蕴含 `H`、`eventWeight C E > 0` 且 `eventWeight C H < totalWeight C`，则 `P(E | H) > P(E)`；（2）信息量单调比较：若 `E` 同时蕴含 `H1` 与 `H2` 且 `eventWeight C H1 < eventWeight C H2`（即 $P(H_1) < P(H_2)$、自信息量 $I(H_1) > I(H_2)$），则 `P(E | H1) > P(E | H2)`。
 - **Lean 标识符**：`Ethica.Epistemology.bayesian_confirmation_boost`
 - **逻辑前置依赖**：`1.7`, `1.8`
 - **公理依赖**：依赖 Lean 标准公理：`propext`
-- **源码位置**：[`Ethica/Epistemology/Dialectics.lean#L478`](../../Ethica/Epistemology/Dialectics.lean#L478)
+- **源码位置**：[`Ethica/Epistemology/Dialectics.lean#L524`](../../Ethica/Epistemology/Dialectics.lean#L524)
 
 ```lean
-theorem bayesian_confirmation_boost {W : Type u} (C : CredenceSpace W) (E H : W → Bool)
-    (hPredicts : ∀ w ∈ C.states, E w = true → H w = true)
+theorem bayesian_confirmation_boost {W : Type u} (C : CredenceSpace W) (E H1 H2 : W → Bool)
+    (hPred1 : ∀ w ∈ C.states, E w = true → H1 w = true)
+    (hPred2 : ∀ w ∈ C.states, E w = true → H2 w = true)
     (hPriorPos : eventWeight C E > 0)
-    (hNonTrivial : eventWeight C H < totalWeight C) :
-    eventWeight (conditionOn C H) E * totalWeight C >
-    eventWeight C E * totalWeight (conditionOn C H) := by
-  have hNum : eventWeight (conditionOn C H) E = eventWeight C E := by
+    (hNonTrivial1 : eventWeight C H1 < totalWeight C)
+    (hRarer : eventWeight C H1 < eventWeight C H2) :
+    (eventWeight (conditionOn C H1) E * totalWeight C >
+     eventWeight C E * totalWeight (conditionOn C H1)) ∧
+    (eventWeight (conditionOn C H1) E * totalWeight (conditionOn C H2) >
+     eventWeight (conditionOn C H2) E * totalWeight (conditionOn C H1)) := by
+  have hNum1 : eventWeight (conditionOn C H1) E = eventWeight C E := by
     unfold eventWeight conditionOn
     apply foldl_sum_eq_of_pointwise
     intro w hw
     dsimp only
     cases hEw : E w
     · simp
-    · rw [hPredicts w hw hEw]
+    · rw [hPred1 w hw hEw]
       simp
-  have hDen : totalWeight (conditionOn C H) = eventWeight C H := by
-    unfold totalWeight eventWeight conditionOn
-    rfl
-  rw [hNum, hDen]
-  exact Nat.mul_lt_mul_of_pos_left hNonTrivial hPriorPos
+  have hNum2 : eventWeight (conditionOn C H2) E = eventWeight C E := by
+    unfold eventWeight conditionOn
+    apply foldl_sum_eq_of_pointwise
+    intro w hw
+    dsimp only
+    cases hEw : E w
+    · simp
+    · rw [hPred2 w hw hEw]
+      simp
+  have hDen1 : totalWeight (conditionOn C H1) = eventWeight C H1 := rfl
+  have hDen2 : totalWeight (conditionOn C H2) = eventWeight C H2 := rfl
+  rw [hNum1, hNum2, hDen1, hDen2]
+  exact ⟨Nat.mul_lt_mul_of_pos_left hNonTrivial1 hPriorPos,
+         Nat.mul_lt_mul_of_pos_left hRarer hPriorPos⟩
 ```
 </details>
 

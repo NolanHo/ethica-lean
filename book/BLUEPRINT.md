@@ -41,9 +41,9 @@ flowchart TD
     N_1_5["1.5: 第一层（最理想模型 S5）与推论：“人人都知道”不等于“公共知识”"]
     N_1_6["1.6: 放松第一条理想假设：从 S5 走向带着感官误差的可错知识"]
     N_1_7["1.7: 放松第二条理想假设：从非黑即白的“知或不知”走向概率置信度"]
-    N_1_8["1.8: 推论一（克伦威尔法则）：为什么绝对教条在认知上不可救药？"]
-    N_1_9["1.9: 推论二（顺序无关律）：为什么理性判断不应受“先入为主”左右？"]
-    N_1_10["1.10: 推论三（预言证实律）：为什么“敢冒风险的预言”一旦应验，最能抬升假说的可信度？"]
+    N_1_8["1.8: 推论一（克伦威尔法则）：贝叶斯更新里的两个吸收态——$0$ 与 $1$"]
+    N_1_9["1.9: 推论二（贝叶斯顺序无关律）：分步更新等价于联合更新，与到达顺序无关"]
+    N_1_10["1.10: 推论三（预言证实律与信息论的呼应）：越罕见的预言，携带的信息量越大"]
   end
   subgraph VOL2["Vol. II: The Structure of Ethical Systems"]
     N_2_1["2.1: 事实本身，能推出“应当”吗？"]
@@ -128,9 +128,9 @@ flowchart TD
 | **1.5** | I | Theorem / Consistent System | 第一层（最理想模型 S5）与推论：“人人都知道”不等于“公共知识”<br>_Layer 1 (Ideal S5) & Theorem: "Everyone Knows" Does Not Equal Common Knowledge_ | `propext`, `Classical.choice` | [`Dialectics.lean#L199`](../Ethica/Epistemology/Dialectics.lean#L199) |
 | **1.6** | I | Theorem / Consistent System | 放松第一条理想假设：从 S5 走向带着感官误差的可错知识<br>_Relaxing Transitivity: How S5 Embeds Into Fallibilist Safety_ | `propext`, `Classical.choice` | [`Dialectics.lean#L263`](../Ethica/Epistemology/Dialectics.lean#L263) |
 | **1.7** | I | Theorem / Consistent System | 放松第二条理想假设：从非黑即白的“知或不知”走向概率置信度<br>_Relaxing Binary Cutoffs: Binary Certainty as Credence Equal to 1_ | `propext`, `Classical.choice`, `Quot.sound` | [`Dialectics.lean#L367`](../Ethica/Epistemology/Dialectics.lean#L367) |
-| **1.8** | I | Theorem / Consistent System | 推论一（克伦威尔法则）：为什么绝对教条在认知上不可救药？<br>_Theorem 1 (Cromwell's Rule): Why Zero-Prior Dogmatism Can Never Learn_ | `propext`, `Classical.choice`, `Quot.sound` | [`Dialectics.lean#L405`](../Ethica/Epistemology/Dialectics.lean#L405) |
-| **1.9** | I | Theorem / Consistent System | 推论二（顺序无关律）：为什么理性判断不应受“先入为主”左右？<br>_Theorem 2 (Order Invariance): Rational Updating Does Not Depend on Arrival Order_ | `propext`, `Quot.sound` | [`Dialectics.lean#L445`](../Ethica/Epistemology/Dialectics.lean#L445) |
-| **1.10** | I | Theorem / Consistent System | 推论三（预言证实律）：为什么“敢冒风险的预言”一旦应验，最能抬升假说的可信度？<br>_Theorem 3 (Confirmation Boost): Why Verified Risky Predictions Raise Credence_ | `propext` | [`Dialectics.lean#L478`](../Ethica/Epistemology/Dialectics.lean#L478) |
+| **1.8** | I | Theorem / Consistent System | 推论一（克伦威尔法则）：贝叶斯更新里的两个吸收态——$0$ 与 $1$<br>_Theorem 1 (Cromwell's Rule): Why $0$ and $1$ Are Absorbing States in Bayesian Updating_ | `propext`, `Classical.choice`, `Quot.sound` | [`Dialectics.lean#L415`](../Ethica/Epistemology/Dialectics.lean#L415) |
+| **1.9** | I | Theorem / Consistent System | 推论二（贝叶斯顺序无关律）：分步更新等价于联合更新，与到达顺序无关<br>_Theorem 2 (Order Invariance): Sequential Updating Equals Joint Updating_ | `propext`, `Quot.sound` | [`Dialectics.lean#L474`](../Ethica/Epistemology/Dialectics.lean#L474) |
+| **1.10** | I | Theorem / Consistent System | 推论三（预言证实律与信息论的呼应）：越罕见的预言，携带的信息量越大<br>_Theorem 3 (Confirmation Boost & Information Theory): Rarer Predictions Carry More Information_ | `propext` | [`Dialectics.lean#L524`](../Ethica/Epistemology/Dialectics.lean#L524) |
 | **2.1** | II | Counterexample | 事实本身，能推出“应当”吗？<br>_Can Facts Alone Ever Entail an "Ought"?_ | **Constructive (0 axioms)** | [`Structure.lean#L25`](../Ethica/MetaEthics/Structure.lean#L25) |
 | **2.2** | II | Definition | 道德排序背后的四条基本分歧<br>_Four Structural Axes Behind Ethical Disagreement_ | Type-checked definition | [`Structure.lean#L56`](../Ethica/MetaEthics/Structure.lean#L56) |
 | **2.3** | II | Counterexample | 爽约的邻居：当人犯错之后，规则该怎么办？<br>_The Broken Promise: How Should Norms Work After a Mistake?_ | `propext` | [`Exclusions.lean#L25`](../Ethica/MetaEthics/Exclusions.lean#L25) |

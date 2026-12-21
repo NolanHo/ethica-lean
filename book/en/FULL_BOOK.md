@@ -287,7 +287,11 @@ theorem s5_embeds_into_fallibilist_safety :
 
 > **Relaxing the all-or-nothing binary cutoff into numerical weights yields a graded credence system—where traditional binary certainty reappears precisely as the boundary case of credence equal to 1.**
 
-Relaxing the binary all-or-nothing assumption introduces weights over states, turning knowledge into graded credence. Again, this strictly generalizes earlier layers: whenever a proposition holds across every positively weighted state (corresponding to binary `Box` certainty), its event weight equals the full total weight—credence 1. Binary certainty is simply the endpoint of a continuous scale.
+Relaxing the binary all-or-nothing assumption introduces weights $W(w)$ over states, defining the credence of an event $E$ as $P(E) = W(E) / W(\Omega)$. When new evidence $H$ arrives, states contradicting $H$ are zeroed out and the rest are renormalized—giving Bayes' rule:
+
+$$P(E \mid H) = \frac{P(E \cap H)}{P(H)} = \frac{P(H \mid E)\, P(E)}{P(H)}$$
+
+Again, this strictly generalizes earlier layers: whenever a proposition holds across every positively weighted state (binary `Box` certainty), its event weight equals the full total weight, recovering $P(E) = 1$ as the boundary case.
 
 <details>
 <summary>Inspect formal statement & Lean 4 proof (Theorem / Consistent System)</summary>
@@ -314,31 +318,37 @@ theorem binary_certainty_is_credence_one {W : Type u} (C : CredenceSpace W) (E :
 ```
 </details>
 
-## 1.8 · Theorem 1 (Cromwell's Rule): Why Zero-Prior Dogmatism Can Never Learn
+## 1.8 · Theorem 1 (Cromwell's Rule): Why $0$ and $1$ Are Absorbing States in Bayesian Updating
 
-> **Once you assign strictly zero prior weight to a possibility, no amount of subsequent evidence can ever move its posterior weight above zero under Bayesian updating.**
+> **Because the prior $P(E)$ enters Bayes' rule multiplicatively, both $P(E) = 0$ (dogmatic denial) and $P(E) = 1$ (dogmatic certainty) act as absorbing states that no subsequent evidence can ever revise.**
 
-Oliver Cromwell famously pleaded: "I beseech you, think it possible you may be mistaken." In Bayesian epistemology, Cromwell's Rule captures why dogmatism is mathematically fatal to learning.
+Look directly at Bayes' rule:
 
-If a state receives prior weight 0, conditioning on any evidence—no matter how strong or how often repeated—leaves its weight permanently stuck at 0. Keeping a tiny non-zero prior for every logically consistent hypothesis is the minimum condition for remaining corrigible by evidence.
+$$P(E \mid H) = \frac{P(H \mid E)}{P(H)} \cdot P(E)$$
+
+All evidential force sits inside the likelihood ratio $P(H \mid E) / P(H)$, which multiplies the prior $P(E)$. Consequently, both endpoints of $[0, 1]$ become **absorbing states**:
+- If $P(E) = 0$, even a million-fold likelihood ratio leaves $P(E \mid H) = 0$.
+- Symmetrically, if $P(E) = 1$, then $P(\neg E) = 0$, so every compatible observation leaves $P(E \mid H) = 1$.
+
+Cromwell's Rule therefore draws a sharp epistemic discipline: reserve $0$ and $1$ strictly for logical contradictions and tautologies, and keep every empirical hypothesis inside the open interval $(0, 1)$ so evidence can still correct you.
 
 <details>
 <summary>Inspect formal statement & Lean 4 proof (Theorem / Consistent System)</summary>
 
-- **Formal Statement**：Proves `C.weight w = 0 → (conditionOn C H).weight w = 0` for every evidence `H`, and more generally `eventWeight C E = 0 → eventWeight (conditionOn C H) E = 0`.
+- **Formal Statement**：Proves both absorbing-state laws: (1) `eventWeight C E = 0 → eventWeight (conditionOn C H) E = 0`, and (2) `eventWeight C E = totalWeight C → eventWeight (conditionOn C H) E = totalWeight (conditionOn C H)`.
 - **Lean Identifier**：`Ethica.Epistemology.cromwell_zero_prior_dogmatism`
 - **Logical Dependencies**：`1.7`
 - **Axiom Dependencies**：Depends on Lean axioms: `propext`, `Classical.choice`, `Quot.sound`
-- **Source**：[`Ethica/Epistemology/Dialectics.lean#L405`](../../Ethica/Epistemology/Dialectics.lean#L405)
+- **Source**：[`Ethica/Epistemology/Dialectics.lean#L415`](../../Ethica/Epistemology/Dialectics.lean#L415)
 
 ```lean
 theorem cromwell_zero_prior_dogmatism {W : Type u} (C : CredenceSpace W) (H : W → Bool) :
     (∀ w, C.weight w = 0 → (conditionOn C H).weight w = 0) ∧
-    (∀ E, eventWeight C E = 0 → eventWeight (conditionOn C H) E = 0) := by
-  constructor
-  · intro w h0
-    simp [conditionOn, h0]
-  · intro E hE0
+    (∀ E, eventWeight C E = 0 → eventWeight (conditionOn C H) E = 0) ∧
+    (∀ E, eventWeight C E = totalWeight C →
+      eventWeight (conditionOn C H) E = totalWeight (conditionOn C H)) := by
+  have hZero : ∀ E, eventWeight C E = 0 → eventWeight (conditionOn C H) E = 0 := by
+    intro E hE0
     have hle : eventWeight (conditionOn C H) E ≤ eventWeight C E := by
       unfold eventWeight conditionOn
       apply foldl_sum_le_of_pointwise _ _ _ _ _ (Nat.le_refl 0)
@@ -346,75 +356,114 @@ theorem cromwell_zero_prior_dogmatism {W : Type u} (C : CredenceSpace W) (H : W 
       dsimp only
       cases E w <;> cases H w <;> simp
     omega
+  refine ⟨fun w h0 => by simp [conditionOn, h0], hZero, ?_⟩
+  intro E hE1
+  have hNotZero : eventWeight C (fun w => !E w) = 0 := by
+    have hComp := credence_complement C E
+    omega
+  have hNotPostZero : eventWeight (conditionOn C H) (fun w => !E w) = 0 :=
+    hZero (fun w => !E w) hNotZero
+  have hCompPost := credence_complement (conditionOn C H) E
+  omega
 ```
 </details>
 
-## 1.9 · Theorem 2 (Order Invariance): Rational Updating Does Not Depend on Arrival Order
+## 1.9 · Theorem 2 (Order Invariance): Sequential Updating Equals Joint Updating
 
-> **Conditioning on evidence A and then B produces the exact same credence distribution as conditioning on B and then A—any sensitivity to arrival order signals cognitive bias rather than rational inference.**
+> **Under Bayesian conditioning, updating on $H_1$ then $H_2$, on $H_2$ then $H_1$, or jointly on $H_1 \cap H_2$ all produce the exact same posterior distribution—rational belief is path-independent.**
 
-Human judgment is notoriously vulnerable to primacy and anchoring effects: hearing bad news before good news often leaves a different impression than hearing the same two facts in reverse order.
+Writing out two consecutive Bayesian updates reveals **path independence**:
 
-In rational Bayesian updating, arrival order strictly commutes: conditioning on `H1` then `H2` yields the exact same weight at every state as conditioning on `H2` then `H1`. Whenever order changes your conclusion, bias—not evidence—made the difference.
+$$P_1(E \mid H_2) = \frac{P(E \cap H_1 \cap H_2) / P(H_1)}{P(H_1 \cap H_2) / P(H_1)} = P(E \mid H_1 \cap H_2)$$
+
+The intermediate normalizer $P(H_1)$ cancels out completely. Two deep consequences follow together:
+1. **Sequential = Joint updating**: the current posterior is a sufficient statistic compressing all prior evidence without loss.
+2. **Commutativity**: since $H_1 \cap H_2 = H_2 \cap H_1$, arrival order cannot alter rational belief. Any sensitivity to presentation order (anchoring or primacy) diagnoses a departure from Bayesian coherence.
 
 <details>
 <summary>Inspect formal statement & Lean 4 proof (Theorem / Consistent System)</summary>
 
-- **Formal Statement**：Proves `conditionOn (conditionOn C H1) H2 = conditionOn (conditionOn C H2) H1` for all `C`, `H1`, `H2`.
+- **Formal Statement**：Proves both commutativity (`conditionOn (conditionOn C H1) H2 = conditionOn (conditionOn C H2) H1`) and sequential-joint equivalence (`conditionOn (conditionOn C H1) H2 = conditionOn C (fun w => H1 w && H2 w)`).
 - **Lean Identifier**：`Ethica.Epistemology.bayesian_order_invariance`
 - **Logical Dependencies**：`1.7`
 - **Axiom Dependencies**：Depends on Lean axioms: `propext`, `Quot.sound`
-- **Source**：[`Ethica/Epistemology/Dialectics.lean#L445`](../../Ethica/Epistemology/Dialectics.lean#L445)
+- **Source**：[`Ethica/Epistemology/Dialectics.lean#L474`](../../Ethica/Epistemology/Dialectics.lean#L474)
 
 ```lean
 theorem bayesian_order_invariance {W : Type u} (C : CredenceSpace W) (H1 H2 : W → Bool) :
-    conditionOn (conditionOn C H1) H2 = conditionOn (conditionOn C H2) H1 := by
-  unfold conditionOn
-  congr 1
-  funext w
-  dsimp only
-  cases H1 w <;> cases H2 w <;> simp
+    conditionOn (conditionOn C H1) H2 = conditionOn (conditionOn C H2) H1 ∧
+    conditionOn (conditionOn C H1) H2 = conditionOn C (fun w => H1 w && H2 w) := by
+  constructor
+  · unfold conditionOn
+    congr 1
+    funext w
+    dsimp only
+    by_cases h1 : H1 w = true <;> by_cases h2 : H2 w = true <;> simp [h1, h2]
+  · unfold conditionOn
+    congr 1
+    funext w
+    dsimp only
+    by_cases h1 : H1 w = true <;> by_cases h2 : H2 w = true <;> simp [h1, h2]
 ```
 </details>
 
-## 1.10 · Theorem 3 (Confirmation Boost): Why Verified Risky Predictions Raise Credence
+## 1.10 · Theorem 3 (Confirmation Boost & Information Theory): Rarer Predictions Carry More Information
 
-> **When a hypothesis entails an observable prediction that is not guaranteed otherwise, observing that prediction strictly increases the hypothesis's credence.**
+> **When a hypothesis $E$ entails prediction $H$, observing $H$ multiplies credence by $1 / P(H)$—which on a logarithmic scale equals Shannon's self-information (surprisal) $I(H) = -\log_2 P(H)$.**
 
-When Einstein's general relativity predicted a precise deflection of starlight during a solar eclipse, observing that rare effect dramatically raised confidence in the theory.
+If hypothesis $E$ entails prediction $H$, then $P(H \mid E) = 1$, and Bayes' rule simplifies dramatically:
 
-The mechanism is crystal clear in our credence model: because hypothesis `E` entails prediction `H`, observing `H` preserves all weight belonging to `E` (numerator unchanged), while ruling out rival states where `H` fails (denominator strictly shrinks). Hence posterior credence strictly exceeds prior credence—and the riskier (rarer) the prediction, the bigger the boost when verified.
+$$P(E \mid H) = \frac{1}{P(H)} \cdot P(E)$$
+
+Taking base-2 logarithms connects confirmation theory directly to **Shannon information theory**:
+
+$$\log_2 P(E \mid H) - \log_2 P(E) = -\log_2 P(H) = I(H)$$
+
+The log-credence gain equals Shannon's **self-information (surprisal)** $I(H)$ of the observation! Safe, trivial predictions ($P(H) \approx 1$, $I(H) \approx 0$ bits) barely budge confidence, while bold, risky predictions ($P(H) \ll 1$, high $I(H)$) deliver massive confirmation when observed. Lean proves both strict confirmation ($P(E \mid H) > P(E)$) and the comparative monotonicity law: if $H_1$ is strictly rarer than $H_2$, then $P(E \mid H_1) > P(E \mid H_2)$.
 
 <details>
 <summary>Inspect formal statement & Lean 4 proof (Theorem / Consistent System)</summary>
 
-- **Formal Statement**：Given `E` entailing `H`, positive prior `eventWeight C E > 0`, and non-trivial `eventWeight C H < totalWeight C`, proves exact cross-multiplied strict confirmation: `eventWeight (conditionOn C H) E * totalWeight C > eventWeight C E * totalWeight (conditionOn C H)`.
+- **Formal Statement**：Proves both exact cross-multiplied theorems: (1) strict boost `P(E | H) > P(E)` when `E` entails non-trivial `H`, and (2) comparative information monotonicity: if `E` entails both `H1` and `H2` with `eventWeight C H1 < eventWeight C H2`, then `P(E | H1) > P(E | H2)`.
 - **Lean Identifier**：`Ethica.Epistemology.bayesian_confirmation_boost`
 - **Logical Dependencies**：`1.7`, `1.8`
 - **Axiom Dependencies**：Depends on Lean axioms: `propext`
-- **Source**：[`Ethica/Epistemology/Dialectics.lean#L478`](../../Ethica/Epistemology/Dialectics.lean#L478)
+- **Source**：[`Ethica/Epistemology/Dialectics.lean#L524`](../../Ethica/Epistemology/Dialectics.lean#L524)
 
 ```lean
-theorem bayesian_confirmation_boost {W : Type u} (C : CredenceSpace W) (E H : W → Bool)
-    (hPredicts : ∀ w ∈ C.states, E w = true → H w = true)
+theorem bayesian_confirmation_boost {W : Type u} (C : CredenceSpace W) (E H1 H2 : W → Bool)
+    (hPred1 : ∀ w ∈ C.states, E w = true → H1 w = true)
+    (hPred2 : ∀ w ∈ C.states, E w = true → H2 w = true)
     (hPriorPos : eventWeight C E > 0)
-    (hNonTrivial : eventWeight C H < totalWeight C) :
-    eventWeight (conditionOn C H) E * totalWeight C >
-    eventWeight C E * totalWeight (conditionOn C H) := by
-  have hNum : eventWeight (conditionOn C H) E = eventWeight C E := by
+    (hNonTrivial1 : eventWeight C H1 < totalWeight C)
+    (hRarer : eventWeight C H1 < eventWeight C H2) :
+    (eventWeight (conditionOn C H1) E * totalWeight C >
+     eventWeight C E * totalWeight (conditionOn C H1)) ∧
+    (eventWeight (conditionOn C H1) E * totalWeight (conditionOn C H2) >
+     eventWeight (conditionOn C H2) E * totalWeight (conditionOn C H1)) := by
+  have hNum1 : eventWeight (conditionOn C H1) E = eventWeight C E := by
     unfold eventWeight conditionOn
     apply foldl_sum_eq_of_pointwise
     intro w hw
     dsimp only
     cases hEw : E w
     · simp
-    · rw [hPredicts w hw hEw]
+    · rw [hPred1 w hw hEw]
       simp
-  have hDen : totalWeight (conditionOn C H) = eventWeight C H := by
-    unfold totalWeight eventWeight conditionOn
-    rfl
-  rw [hNum, hDen]
-  exact Nat.mul_lt_mul_of_pos_left hNonTrivial hPriorPos
+  have hNum2 : eventWeight (conditionOn C H2) E = eventWeight C E := by
+    unfold eventWeight conditionOn
+    apply foldl_sum_eq_of_pointwise
+    intro w hw
+    dsimp only
+    cases hEw : E w
+    · simp
+    · rw [hPred2 w hw hEw]
+      simp
+  have hDen1 : totalWeight (conditionOn C H1) = eventWeight C H1 := rfl
+  have hDen2 : totalWeight (conditionOn C H2) = eventWeight C H2 := rfl
+  rw [hNum1, hNum2, hDen1, hDen2]
+  exact ⟨Nat.mul_lt_mul_of_pos_left hNonTrivial1 hPriorPos,
+         Nat.mul_lt_mul_of_pos_left hRarer hPriorPos⟩
 ```
 </details>
 
