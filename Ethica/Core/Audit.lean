@@ -1,13 +1,10 @@
 /-
   Ethica.Core.Audit
-  ============================
-  Verification primitives for the "Falsify-and-Verify" (去伪求真) philosophical framework.
-
-  Every philosophical thesis in this repository falls into one of three audited verdicts:
-  1. `Verified`   : Deductively proved from explicit axioms (zero hidden assumptions).
-  2. `Refuted`    : Disproved via an explicit semantic countermodel (`Countermodel`).
-  3. `Tension`    : A set of individually plausible axioms jointly derives `False`
-                    (or an unacceptable collapse), forcing explicit revision of at least one axiom.
+  ==================
+  Core meta-logical primitives for elimination and consistency classification:
+    - `Countermodel`        : proves a proposed entailment fails (elimination).
+    - `JointlyInconsistent` : proves an axiom bundle collapses to `False` (exclusion).
+    - `ConsistentWitness`   : proves an axiom bundle is satisfiable (non-empty consistent system).
 -/
 
 namespace Ethica.Core
@@ -21,7 +18,11 @@ structure Countermodel (Premises Conclusion : Prop) : Prop where
 theorem Countermodel.refutes {P C : Prop} (cm : Countermodel P C) : ¬ (P → C) :=
   fun h => cm.conclusion_fails (h cm.premises_hold)
 
-/-- An inconsistent axiom bundle: if all axioms hold simultaneously, contradiction follows. -/
+/-- An inconsistent axiom bundle: assuming all axioms jointly derives `False`. -/
 def JointlyInconsistent (Axioms : Prop) : Prop := ¬ Axioms
+
+/-- A consistency witness: there exists a model of type `α` satisfying `Axioms`. -/
+def ConsistentSystem {α : Type u} (Axioms : α → Prop) : Prop :=
+  ∃ m : α, Axioms m
 
 end Ethica.Core

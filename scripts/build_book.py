@@ -4,11 +4,9 @@ Literate Formal Philosophy Compiler (`scripts/build_book.py`)
 =============================================================
 Single Source of Truth: Lean 4 files under `Ethica/`.
 
-Two-layer readability design:
-  - Main prose (visible to everyone): zero logical symbols, zero code identifiers—
-    just a crisp thesis, an everyday example, and plain-language reasoning.
-  - Verification card (collapsible): formal statement, live `#print axioms` audit,
-    dependency chain, and Lean 4 source proof.
+Compiles structured `@entry` metadata from Lean 4 sources into:
+  - Human-readable English and Chinese volumes & single-page books (`book/en/`, `book/zh/`)
+  - System dependency blueprint & consistent-system comparison matrix (`book/BLUEPRINT.md`)
 """
 
 from __future__ import annotations
@@ -32,51 +30,43 @@ VOLUMES = [
     (
         "0",
         "vol0-foundations.md",
-        "第零卷：开始之前——全书的基本概念与记号",
-        "Volume 0: Before We Begin — Basic Concepts & Notation",
-        "就像《几何原本》开篇先界定什么是点、线、面一样，这一卷用四小节日常语言讲清全书底层反复用到的四个基本工具：什么是“可能世界”、什么是“相近关系”与“自反性”、为什么现实感官常不满足“传递性”，以及怎样表达“一切相关处境下都成立”。读完这四小节，后文所有折叠卡片里的形式化表述都会一目了然。",
-        "Just as Euclid begins by defining points and lines, four short sections explain the four building blocks used throughout this book: possible worlds and propositions, closeness and reflexivity, why human perception breaks transitivity, and universal vs. existential modalities.",
+        "第零卷：基础概念与逻辑记号",
+        "Volume 0: Basic Concepts & Notation",
+        "在进入排除推演之前，用四小节日常语言讲清全书反复使用的四个基本工具：世界状态与命题、相近关系与自反性、传递性为何常被现实感官打破，以及全称与存在视野。",
+        "Before entering the elimination chains, four short sections introduce the basic tools used throughout the book: world states and propositions, closeness and reflexivity, why real perception breaks transitivity, and universal vs. existential modalities.",
     ),
     (
         "I",
         "vol1-epistemology.md",
-        "第一卷：我们凭什么说自己“知道”？",
-        "Volume I: What Does It Mean to Truly Know?",
-        "从一块停摆的钟说起：为什么恰好猜对不算知识？如果人永远无法保证自己绝不出错，我们又该如何稳步接近真相？这一卷用四步清晰的推理，把可靠知识、认知谦逊和证据更新连接成一个站得住脚的起点。",
-        "Starting from a stopped clock: why doesn't a lucky guess count as knowledge? If finite minds can never guarantee infallibility, how do we steadily approach truth? Four clear steps build a grounded account of reliable knowledge, humility, and evidence.",
+        "第一卷：元认识论——通过排除法推演相容的认知系统",
+        "Volume I: Meta-Epistemology — From Elimination to Consistent Systems",
+        "不预先宣称哪一种知识定义唯一正确，而是从最朴素的“纯主观信念”出发，逐一检验并排除内在撞墙的假设（纯信念、盲猜真信念、JTB、全知透明理想），最后自然分叉出三套各自逻辑相容的认知系统：理想无误差系统（S5）、有限误差可错系统，以及概率置信度系统。",
+        "Rather than asserting one definition of knowledge upfront, we start from bare subjective belief and proceed by internal elimination—ruling out pure belief, lucky true belief, JTB, and omniscient luminosity—until three distinct, provably consistent epistemic systems emerge: S5, fallibilist safety, and graded credence.",
     ),
     (
         "II",
         "vol2-ethics.md",
-        "第二卷：怎样的世界才算“更好”？",
-        "Volume II: What Makes One World Better Than Another?",
-        "事实不能自动决定对错，所以我们坦诚地把两条基本价值摆在桌面：每个人的基本尊严不可牺牲，生命的充实质量不能被廉价的数量稀释。在这一卷里，你会看到这两条朴素原则如何堵住功利主义最危险的漏洞，并在人类犯错后依然给出可行的补救方向。",
-        "Facts alone cannot settle right from wrong, so we place two foundational values in the open: no individual's dignity may be traded away, and genuine flourishing cannot be diluted by sheer headcount. See how these rules block utilitarian traps and keep moral repair coherent after mistakes.",
+        "第二卷：元伦理学——公理开关、排除法与相容伦理系统地图",
+        "Volume II: Meta-Ethics — Axiom Switches, Exclusions & Consistent Families",
+        "不预先替任何伦理学派站队。从休谟的事实与规范界限出发，将评价体系的结构拆成独立的公理开关，通过排除自相矛盾的组合（单层道义逻辑崩溃、无限可替代与质量门槛冲突、均值悖论），最终严密推导出三大各自相容的伦理系统家族（后果主义、词典序约束、价值多元偏序）及其各自的必然代价。",
+        "Without endorsing any single ethical camp, we start from the fact-value boundary, factor evaluative systems into independent structural switches, eliminate inconsistent combinations, and classify three provably consistent ethical families—Consequentialism, Constraint/Lexicographic systems, and Value Pluralism—alongside each family's exact logical trade-off.",
     ),
     (
         "III",
         "vol3-epistemic-ethics.md",
-        "第三卷：看不清未来时，人该怎么负责任地行动？",
-        "Volume III: How Should We Act When We Cannot Be Certain?",
-        "现实世界里，我们几乎总是在信息不全的时候做决定。当第一卷的“有限认知”遇上第二卷的“尊严底线”，三条极富现实力量的结论自然浮现：面对严重风险时的谨慎、对“故意装不知道”的追责，以及为什么诚实对话比单打独斗更接近真相。",
-        "In real life we almost always act under incomplete information. When Volume I's bounded knowledge meets Volume II's dignity boundary, three practical laws follow: precaution under severe risk, accountability for willful ignorance, and why honest dialogue brings us closer to truth.",
-    ),
-    (
-        "A",
-        "appendix-audits.md",
-        "附录：历史上七个著名的思想陷阱",
-        "Appendix: Seven Classic Traps in the History of Philosophy",
-        "为什么要建立前面三卷的体系？因为过去两千多年里，许多听起来天经地义的哲学直觉，一经严格检验就会崩塌。这里收录了七个最经典的历史思想实验——从停摆的钟到休谟的“是与应当”，再到康德的虚假承诺——它们正是前面三卷的出发点。",
-        "Why build the system in Volumes I–III? Because across two millennia, several seemingly obvious intuitions break down under rigorous inspection. These seven classic thought experiments—from Gettier's clock to Hume's gap and Kant's false promise—motivate every design choice above.",
+        "第三卷：认知与规范的交叉——跨体系成立的责任结构",
+        "Volume III: Epistemic Responsibility — System-Neutral Structural Laws",
+        "保持对具体伦理学派的中立：无论你采纳第二卷中的哪一套相容伦理标准，只要将它放进有限认知主体的真实决策情境中，都会无条件出现三条结构规律——不确定性下的风险不对称、认知局限与刻意回避证据的分离，以及诚实共享信息的保真增知律。",
+        "Remaining neutral across Volume II's ethical families, this volume parameterizes over any acceptability standard and derives three universal structural laws whenever bounded agents act under uncertainty: risk asymmetry, separating bounded ignorance from willful avoidance of inquiry, and truth-preserving information pooling.",
     ),
 ]
 
 KIND_META = {
-    "axiom": ("出发点", "Starting Principle"),
-    "definition": ("核心概念", "Core Concept"),
-    "theorem": ("推论", "Conclusion"),
-    "refutation": ("反例检验", "Counterexample"),
-    "tension": ("悖论警示", "Paradox"),
+    "axiom": ("元公理", "Meta-Axiom"),
+    "definition": ("基础定义", "Definition"),
+    "theorem": ("相容系统 / 推论", "Consistent System / Theorem"),
+    "refutation": ("排除检验", "Elimination"),
+    "tension": ("不相容证明", "Inconsistency"),
 }
 
 
@@ -187,6 +177,10 @@ def extract_snippet(text: str, start_idx: int, lean_name: str) -> str:
     return "\n".join(out).strip()
 
 
+def id_sort_key(eid: str) -> Tuple[int, ...]:
+    return tuple(int(p) if p.isdigit() else 999 for p in eid.split("."))
+
+
 def load_entries() -> List[Entry]:
     entries: List[Entry] = []
     for path in sorted(SRC_DIR.rglob("*.lean")):
@@ -201,7 +195,7 @@ def load_entries() -> List[Entry]:
             entries.append(parse_entry_block(body, rel, line_no, snippet))
 
     vol_order = {v[0]: idx for idx, v in enumerate(VOLUMES)}
-    entries.sort(key=lambda e: (vol_order.get(e.volume, 99), e.id))
+    entries.sort(key=lambda e: (vol_order.get(e.volume, 99), id_sort_key(e.id), e.id))
     return entries
 
 
@@ -247,12 +241,12 @@ def verify_with_lean(entries: List[Entry]) -> None:
         if e.lean_name in axioms_map:
             e.axioms = axioms_map[e.lean_name]
             if "sorryAx" in e.axioms:
-                raise RuntimeError(f"Forbidden `sorryAx` detected in {e.id} ({e.lean_name})!")
+                raise RuntimeError(f"Unproved declaration (`sorryAx`) detected in {e.id} ({e.lean_name})!")
 
 
 def format_axioms_badge(e: Entry, lang: str) -> str:
     if e.kind in ("axiom", "definition"):
-        return "显式公理 / 概念定义（已通过 Lean 4 类型检查）" if lang == "zh" else "Explicit axiom/definition (Lean 4 type-checked)"
+        return "基础定义（已通过 Lean 4 类型检查）" if lang == "zh" else "Foundational definition (Lean 4 type-checked)"
     if not e.axioms:
         return "纯构造性证明（不依赖经典公理）" if lang == "zh" else "Purely constructive (no classical axioms)"
     ax_str = ", ".join(f"`{a}`" for a in e.axioms)
@@ -287,7 +281,7 @@ def render_entry_block(e: Entry, lang: str, rel_prefix: str = "../..") -> List[s
     out.append(f"- **{'形式化陈述' if lang == 'zh' else 'Formal Statement'}**：{eformal}")
     out.append(f"- **{'Lean 标识符' if lang == 'zh' else 'Lean Identifier'}**：`{e.lean_name}`")
     out.append(f"- **{'逻辑前置依赖' if lang == 'zh' else 'Logical Dependencies'}**：{deps_str}")
-    out.append(f"- **{'公理审计' if lang == 'zh' else 'Axiom Audit'}**：{ax_badge}")
+    out.append(f"- **{'公理依赖' if lang == 'zh' else 'Axiom Dependencies'}**：{ax_badge}")
     out.append(f"- **{'源码位置' if lang == 'zh' else 'Source'}**：[`{e.rel_path}#L{e.line_no}`]({rel_prefix}/{e.rel_path}#L{e.line_no})")
     if e.code_snippet:
         out.append("")
@@ -319,7 +313,7 @@ def render_volume(vol_meta: Tuple[str, str, str, str, str, str], entries: List[E
         out.extend(render_entry_block(e, lang, rel_prefix="../.."))
 
     nav_back = (
-        "[← 返回中文目录](README.md) · [一页通读全书](FULL_BOOK.md) · [查看全体系依赖蓝图](../BLUEPRINT.md)"
+        "[← 返回中文目录](README.md) · [一页通读全书](FULL_BOOK.md) · [查看全体系蓝图](../BLUEPRINT.md)"
         if lang == "zh"
         else "[← Back to Table of Contents](README.md) · [Read Complete Book](FULL_BOOK.md) · [View System Blueprint](../BLUEPRINT.md)"
     )
@@ -334,11 +328,11 @@ def render_full_book(by_vol: Dict[str, List[Entry]], lang: str) -> str:
         out = [
             "<!-- AUTO-GENERATED by scripts/build_book.py -->",
             "",
-            "# Ethica：一本写给普通人读、并由计算机验证的哲学小书",
+            "# Ethica：元认识论与元伦理学的排除法推演",
             "",
-            "阅读这本书不需要数学符号或编程基础。正文只用日常语言讲清每一步道理；如果想核对某条结论的推理结构，点开它下方的折叠栏即可看到对应的 Lean 4 证明。",
+            "本书不预设单一哲学立场，而是从最朴素的假设和最中立的元结构出发，逐步排除内在自相矛盾的组合，呈现出逻辑上各自相容的认知系统与伦理系统家族。阅读正文不需要数学符号或编程基础；如果想核查某条推演的严密性，点开每节下方的折叠栏即可查看对应的 Lean 4 证明。",
             "",
-            "[分卷目录](README.md) · [English Complete Book](../en/FULL_BOOK.md) · [全体系依赖蓝图](../BLUEPRINT.md)",
+            "[分卷目录](README.md) · [English Complete Book](../en/FULL_BOOK.md) · [全体系蓝图与相容系统对照](../BLUEPRINT.md)",
             "",
             "---",
             "",
@@ -347,9 +341,9 @@ def render_full_book(by_vol: Dict[str, List[Entry]], lang: str) -> str:
         out = [
             "<!-- AUTO-GENERATED by scripts/build_book.py -->",
             "",
-            "# Ethica: A Readable Philosophy Book Verified by Machine",
+            "# Ethica: Meta-Epistemology and Meta-Ethics by Elimination",
             "",
-            "No logic notation or programming background is required to read this book. Every section is written in plain prose; expand the collapsible block underneath any section to inspect its Lean 4 proof.",
+            "Rather than selling a preconceived philosophical camp, this book starts from minimal neutral structures, eliminates internally inconsistent assumptions step by step, and maps out the distinct consistent epistemic and ethical systems that remain. No logic notation is needed to read the main prose; expand any collapsible block to inspect its Lean 4 proof.",
             "",
             "[Chapter Index](README.md) · [中文通读版](../zh/FULL_BOOK.md) · [System Blueprint](../BLUEPRINT.md)",
             "",
@@ -380,11 +374,11 @@ def render_book_index(entries: List[Entry], lang: str) -> str:
         lines = [
             "<!-- AUTO-GENERATED by scripts/build_book.py -->",
             "",
-            "# Ethica（中文可读版）",
+            "# Ethica（中文版）",
             "",
-            "> **阅读提示**：全书正文采用零符号日常语言编写，像一本哲学小册子一样从头读起即可；每条结论下方都折叠着对应的 **Lean 4 机器证明与公理审计**，随时按需展开。",
+            "> 本书不预先站队，而是以排除法从基础结构推导出不同的相容认知系统与伦理系统。正文全部采用日常语言编写，每节下方可按需展开对应的 Lean 4 证明。",
             "",
-            "**[一页通读全书](FULL_BOOK.md)** · [English Edition](../en/README.md) · [全体系依赖蓝图](../BLUEPRINT.md) · [返回首页](../../README.zh-CN.md)",
+            "**[一页通读全书](FULL_BOOK.md)** · [English Edition](../en/README.md) · [全体系蓝图与相容系统对照](../BLUEPRINT.md) · [返回首页](../../README.zh-CN.md)",
             "",
             "## 目录",
             "",
@@ -402,9 +396,9 @@ def render_book_index(entries: List[Entry], lang: str) -> str:
         lines = [
             "<!-- AUTO-GENERATED by scripts/build_book.py -->",
             "",
-            "# Ethica — Readable Philosophy Edition (English)",
+            "# Ethica (English Edition)",
             "",
-            "> **How to read**: Every main section is written in plain prose with zero symbolic jargon. Expand any section's collapsible card to inspect the exact **Lean 4 proof and axiom audit**.",
+            "> Starting from neutral meta-structures, this book eliminates inconsistent assumptions and classifies the consistent epistemic and ethical systems that remain. Every section is readable in plain prose, with collapsible Lean 4 proofs underneath.",
             "",
             "**[Read the Complete Book on One Page](FULL_BOOK.md)** · [简体中文版](../zh/README.md) · [System Blueprint](../BLUEPRINT.md) · [Repository Home](../../README.md)",
             "",
@@ -427,12 +421,30 @@ def render_blueprint(entries: List[Entry]) -> str:
     lines = [
         "<!-- AUTO-GENERATED by scripts/build_book.py -->",
         "",
-        "# System Dependency Blueprint & Axiom Audit Ledger",
-        "# 全体系公理依赖蓝图与机检账本",
+        "# System Dependency Blueprint & Consistent-System Map",
+        "# 全体系演进蓝图与相容系统对照表",
         "",
         "> Every node below is verified against Lean 4 (`lake env lean`).",
         "",
-        "## 1. Philosophical Architecture DAG (Mermaid)",
+        "## 1. Consistent System Classification Matrices",
+        "",
+        "### Meta-Epistemology Branches (Volume I)",
+        "",
+        "| Branch | Core Axioms Retained | Explicitly Dropped / Trade-off | Natural Domain |",
+        "| :--- | :--- | :--- | :--- |",
+        "| **E-I: Ideal S5 (`1.5`)** | Veridicality, Positive & Negative Introspection (Equivalence Relation) | Cannot model perceptual margins of error | Pure deduction, discrete information games |",
+        "| **E-II: Fallibilist Safety (`1.6`)** | Veridicality, Exclusion of Epistemic Luck (Reflexive, Non-Transitive) | Drops unconditional KK (second-order transparency) | Empirical observation with bounded error |",
+        "| **E-III: Graded Credence (`1.7`)** | Exact Complementation, Bayesian Conditioning | Drops binary knowledge; requires external prior weights | Science, risk estimation, statistical learning |",
+        "",
+        "### Meta-Ethical Families (Volume II)",
+        "",
+        "| Family | Normative Consistency | Total Comparability | Unbounded Substitutability | Floor / Quality Protection | Exact Logical Cost |",
+        "| :--- | :---: | :---: | :---: | :---: | :--- |",
+        "| **M-I: Consequentialism (`2.7`)** | Yes | Yes | Yes | No | Must accept Repugnant Conclusion & minority trade-offs |",
+        "| **M-II: Lexicographic Constraints (`2.8`)** | Yes | Tiered | No | Yes | Must accept sharp threshold cliffs; external thresholds |",
+        "| **M-III: Value Pluralism (`2.9`)** | Yes | No (Partial Order) | No | Dimension-wise | Must accept genuinely incomparable tragic choices |",
+        "",
+        "## 2. Elimination & Branching DAG (Mermaid)",
         "",
         "```mermaid",
         "flowchart TD",
@@ -440,10 +452,9 @@ def render_blueprint(entries: List[Entry]) -> str:
 
     vol_names = {
         "0": 'subgraph VOL0["Vol. 0: Basic Concepts & Notation"]',
-        "A": 'subgraph AUD["Appendix: Historical Thought Experiments"]',
-        "I": 'subgraph VOL1["Vol. I: What Does It Mean to Know?"]',
-        "II": 'subgraph VOL2["Vol. II: What Makes a World Better?"]',
-        "III": 'subgraph VOL3["Vol. III: Responsible Action Under Uncertainty"]',
+        "I": 'subgraph VOL1["Vol. I: Meta-Epistemology (Elimination -> Branches)"]',
+        "II": 'subgraph VOL2["Vol. II: Meta-Ethics (Switches -> Exclusions -> Families)"]',
+        "III": 'subgraph VOL3["Vol. III: Neutral Synthesis"]',
     }
     by_vol: Dict[str, List[Entry]] = {}
     for e in entries:
@@ -452,7 +463,7 @@ def render_blueprint(entries: List[Entry]) -> str:
     def node_id(eid: str) -> str:
         return "N_" + eid.replace(".", "_")
 
-    for vid in ["0", "A", "I", "II", "III"]:
+    for vid in ["0", "I", "II", "III"]:
         if vid not in by_vol:
             continue
         lines.append(f"  {vol_names[vid]}")
@@ -465,23 +476,10 @@ def render_blueprint(entries: List[Entry]) -> str:
         for dep in e.depends:
             lines.append(f"  {node_id(dep)} --> {node_id(e.id)}")
 
-    motivational_links = [
-        ("A1", "D1.1"),
-        ("A2", "E1.3"),
-        ("A3", "E1.3"),
-        ("A4", "A2.1"),
-        ("A5", "M2.3"),
-        ("A6", "D2.1"),
-    ]
-    existing_ids = {e.id for e in entries}
-    for src, dst in motivational_links:
-        if src in existing_ids and dst in existing_ids:
-            lines.append(f"  {node_id(src)} -. motivates .-> {node_id(dst)}")
-
     lines.extend([
         "```",
         "",
-        "## 2. Machine-Checked Axiom Audit Ledger (公理依赖账本)",
+        "## 3. Verification & Axiom Ledger (验证与公理账本)",
         "",
         "| ID | Volume | Kind | Title (ZH / EN) | Lean Axiom Footprint | Source |",
         "| :--- | :---: | :---: | :--- | :--- | :--- |",
@@ -490,7 +488,7 @@ def render_blueprint(entries: List[Entry]) -> str:
     for e in entries:
         _, k_en = KIND_META.get(e.kind, (e.kind, e.kind))
         if e.kind in ("axiom", "definition"):
-            ax_cell = "Type-checked def/axiom"
+            ax_cell = "Type-checked definition"
         elif not e.axioms:
             ax_cell = "**Constructive (0 axioms)**"
         else:
