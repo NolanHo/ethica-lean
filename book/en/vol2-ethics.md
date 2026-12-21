@@ -2,11 +2,15 @@
 
 # Volume II: The Structure of Ethical Systems
 
-Without endorsing any single ethical camp, we begin with the fact-value boundary, examine the four structural axes behind ethical disagreement, follow classic thought experiments where naive intuitions collide, and map three consistent ethical families—Consequentialism, Constraint Ethics, and Value Pluralism—along with each family's logical trade-off.
+Meta-ethics as skeleton, extending into Social Choice Theory and Welfare Economics. Chapter 1 maps three consistent ethical families and their logical costs; Chapter 2 moves to collective decision-making with Condorcet's voting cycle and Amartya Sen's Impossibility of a Paretian Liberal.
 
 ---
 
-## 2.1 · Can Facts Alone Ever Entail an "Ought"?
+## Chapter 1 · Meta-Ethical Foundations: Fact–Value Boundary & Consistent Families
+
+Starts from Hume's boundary, examines four axes of ethical disagreement, and proves the consistency and logical costs of Consequentialism, Constraint Ethics, and Value Pluralism.
+
+### 2.1 · Can Facts Alone Ever Entail an "Ought"?
 
 > **Purely descriptive statements about what is the case never deductively entail a non-trivial moral obligation; every ethical system requires its own evaluative structure.**
 
@@ -32,7 +36,7 @@ theorem fact_value_separation {W : Type u}
 ```
 </details>
 
-## 2.2 · Four Structural Axes Behind Ethical Disagreement
+### 2.2 · Four Structural Axes Behind Ethical Disagreement
 
 > **Rather than endorsing any single school, we represent any candidate ethical system as a strict "better-than" relation and analyze it through four independent structural properties: consistency, comparability, substitutability, and threshold protection.**
 
@@ -61,7 +65,7 @@ def IsNormativelyConsistent {α : Type u} (Better : α → α → Prop) : Prop :
 ```
 </details>
 
-## 2.3 · The Broken Promise: How Should Norms Work After a Mistake?
+### 2.3 · The Broken Promise: How Should Norms Work After a Mistake?
 
 > **A flat deontic system that only marks acts as obligatory or forbidden collapses into contradiction once a primary duty is broken; coherent moral repair requires a ranked preference structure.**
 
@@ -95,7 +99,7 @@ theorem sdl_excluded_for_remedial_duty :
 ```
 </details>
 
-## 2.4 · The Dilemma of Totals: Can Sheer Numbers Always Outweigh Quality?
+### 2.4 · The Dilemma of Totals: Can Sheer Numbers Always Outweigh Quality?
 
 > **No ethical ordering can simultaneously allow unbounded quantity-for-quality substitution and protect a flourishing population from being outweighed by arbitrarily many barely-worth-living lives.**
 
@@ -132,7 +136,7 @@ theorem unbounded_substitution_excludes_flourishing_guard
 ```
 </details>
 
-## 2.5 · The Dilemma of Averages: Why Switching to Per-Capita Scores Still Fails
+### 2.5 · The Dilemma of Averages: Why Switching to Per-Capita Scores Still Fails
 
 > **Escaping Total Utilitarianism via Average Utilitarianism immediately conflicts with two basic principles: adding a very happy person can make a society rank worse, while adding a suffering person can make it rank better.**
 
@@ -157,7 +161,7 @@ theorem average_aggregation_excludes_positive_addition :
 ```
 </details>
 
-## 2.6 · The False Promise Test: What Happens When Everyone Follows the Rule?
+### 2.6 · The False Promise Test: What Happens When Everyone Follows the Rule?
 
 > **Any maxim that relies on others following an institution it would destroy if universalized—such as false promising—defeats itself logically upon universalization.**
 
@@ -180,7 +184,7 @@ theorem universalizability_excludes_self_defeating_maxim :
 ```
 </details>
 
-## 2.7 · System M-I: Consequentialist Aggregation (and Its Logical Cost)
+### 2.7 · System M-I: Consequentialist Aggregation (and Its Logical Cost)
 
 > **Choosing total comparability and unbounded substitutability yields a fully consistent ethical system—at the provably unavoidable cost of accepting the Repugnant Conclusion and allowing minority sacrifice for large aggregate gains.**
 
@@ -218,7 +222,7 @@ theorem system_consequentialist_consistent :
 ```
 </details>
 
-## 2.8 · System M-II: Constraint & Lexicographic Ethics (and Its Logical Cost)
+### 2.8 · System M-II: Constraint & Lexicographic Ethics (and Its Logical Cost)
 
 > **Turning off unbounded substitutability in favor of lexicographic thresholds for basic dignity and flourishing yields a second consistent ethical family—at the cost of giving up continuous trade-offs across thresholds.**
 
@@ -289,7 +293,7 @@ theorem system_constraint_lexicographic_consistent (S : ThresholdSpec) (hF : 1 <
 ```
 </details>
 
-## 2.9 · System M-III: Value Pluralism & Partial Orders (and Its Logical Cost)
+### 2.9 · System M-III: Value Pluralism & Partial Orders (and Its Logical Cost)
 
 > **If distinct values such as liberty and welfare cannot be reduced to one currency or one rigid priority list, dropping total comparability yields a third consistent family—at the cost of admitting genuinely incomparable tragic choices.**
 
@@ -324,6 +328,80 @@ theorem system_value_pluralism_consistent :
     · simp [a, b] at h2
     · simp [a, b] at h1
     · simp [a, b] at hEq
+```
+</details>
+
+## Chapter 2 · Social Choice & Welfare Economics: Majority Cycles & Sen's Paradox
+
+Extends meta-ethics into collective decision-making and institutional economics via Condorcet's Voting Paradox and Amartya Sen's Impossibility of a Paretian Liberal.
+
+### 2.10 · Condorcet's Voting Paradox: Why Rational Voters Produce Collective Majority Cycles
+
+> **Even when every individual voter holds a perfectly consistent, transitive preference ranking, simple majority voting can aggregate them into a collective cycle: A beats B, B beats C, and C beats A.**
+
+Moving from a single evaluative standard to a multi-person society raises the central question of Social Choice Theory: how do we aggregate consistent individual rankings into one collective ranking?
+
+Marquis de Condorcet (1785) showed that even when three voters each hold strictly transitive rankings ($A > B > C$, $B > C > A$, and $C > A > B$), pairwise majority voting produces a cycle: $A$ beats $B$ (2–1), $B$ beats $C$ (2–1), and $C$ beats $A$ (2–1). Individual rationality does not guarantee collective transitivity—opening the path to Arrow's Impossibility Theorem and explaining why agenda-setting power matters so deeply in real institutions.
+
+<details>
+<summary>Inspect formal statement & Lean 4 proof (Inconsistency)</summary>
+
+- **Formal Statement**：Proves that while each voter holds a transitive ranking, pairwise `majorityBeats` produces the cycle `A > B > C > A`, directly refuting `IsOrderTransitive majorityBeats`.
+- **Lean Identifier**：`Ethica.MetaEthics.condorcet_voting_paradox`
+- **Logical Dependencies**：`2.2`, `2.9`
+- **Axiom Dependencies**：Purely constructive (no classical axioms)
+- **Source**：[`Ethica/MetaEthics/SocialChoice.lean#L41`](../../Ethica/MetaEthics/SocialChoice.lean#L41)
+
+```lean
+theorem condorcet_voting_paradox :
+    majorityBeats .A .B ∧
+    majorityBeats .B .C ∧
+    majorityBeats .C .A ∧
+    ¬ IsOrderTransitive majorityBeats := by
+  have hAB : majorityBeats .A .B := by unfold majorityBeats; decide
+  have hBC : majorityBeats .B .C := by unfold majorityBeats; decide
+  have hCA : majorityBeats .C .A := by unfold majorityBeats; decide
+  have hNotAC : ¬ majorityBeats .A .C := by unfold majorityBeats; decide
+  refine ⟨hAB, hBC, hCA, ?_⟩
+  intro hTrans
+  exact hNotAC (hTrans .A .B .C hAB hBC)
+```
+</details>
+
+### 2.11 · Sen's Impossibility of a Paretian Liberal: Why Unanimity Collides With Minimal Liberty
+
+> **Amartya Sen (1970) proved that no social choice rule can simultaneously guarantee a best undefeated outcome, respect unanimous preferences (Weak Pareto), and grant each of two people decision power over even one purely personal choice (Minimal Liberty).**
+
+Amartya Sen (1970, Nobel laureate in Economics) proved one of the sharpest impossibility results in political philosophy and welfare economics.
+
+Take two seemingly irresistible principles: **Weak Pareto** (if everyone strictly prefers $x$ to $y$, society ranks $x$ over $y$) and **Minimal Liberty** (each individual controls at least one purely private choice). Consider two people—Prude (A) and Lewd (B)—and one controversial book, with three states: `none`, `aReads`, `bReads`.
+- Prude prefers: `none > aReads > bReads`.
+- Lewd prefers: `aReads > bReads > none`.
+
+Minimal Liberty for A forces `none > aReads`; Minimal Liberty for B forces `bReads > none`; and Weak Pareto—since *both* A and B prefer `aReads` over `bReads`—forces `aReads > bReads`. Together they form a strict cycle where no undefeated social choice exists. Even minimal individual rights and unanimous welfare efficiency cannot always coexist without institutional trade-offs.
+
+<details>
+<summary>Inspect formal statement & Lean 4 proof (Inconsistency)</summary>
+
+- **Formal Statement**：Proves `JointlyInconsistent (SatisfiesWeakPareto S ∧ SatisfiesMinimalLiberty S ∧ HasSociallyBestState S)` on `BookState` for any social preference relation `S`.
+- **Lean Identifier**：`Ethica.MetaEthics.sen_paretian_liberal_impossibility`
+- **Logical Dependencies**：`2.2`, `2.10`
+- **Axiom Dependencies**：Purely constructive (no classical axioms)
+- **Source**：[`Ethica/MetaEthics/SocialChoice.lean#L133`](../../Ethica/MetaEthics/SocialChoice.lean#L133)
+
+```lean
+theorem sen_paretian_liberal_impossibility (SocialBetter : BookState → BookState → Prop) :
+    JointlyInconsistent
+      (SatisfiesWeakPareto SocialBetter ∧
+       SatisfiesMinimalLiberty SocialBetter ∧
+       HasSociallyBestState SocialBetter) := by
+  rintro ⟨hPareto, ⟨hNoneOverA, hBOverNone⟩, ⟨best, hBest⟩⟩
+  have hAOverB : SocialBetter .aReads .bReads :=
+    hPareto .aReads .bReads (by decide) (by decide)
+  cases best with
+  | none   => exact hBest .bReads hBOverNone
+  | aReads => exact hBest .none hNoneOverA
+  | bReads => exact hBest .aReads hAOverB
 ```
 </details>
 

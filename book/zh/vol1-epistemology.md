@@ -2,11 +2,15 @@
 
 # 第一卷：我们如何认识世界？
 
-从“相信”这个最朴素的起点出发，沿着哲学史的追问一路往前走：为什么延续两千年的 JTB 会在停摆的钟面前失效，又如何由此引出模态逻辑？接着，我们从理想化假设最多的模型出发，逐级放松不切实际的假设（无误差 S5 ⊂ 有限误差安全知识 ⊂ 概率置信度），并在这条递进链上推出四条核心认知定律：人人皆知不等于公共知识、克伦威尔法则、证据顺序无关律与科学预言证实律。
+以认识论哲学为骨架，延伸至概率决策、统计学与博弈论。第一章从日常直觉与停摆的钟走到贝叶斯框架；第二章拆掉“免费与无噪声”的理想假设，引入荷兰赌、基础比率谬误与信息价值；第三章走进多人博弈，证出奥曼一致性定理与信息瀑布。
 
 ---
 
-## 1.1 · 相信一件事，等于知道它吗？
+## 第一章 · 基础理论：从日常直觉到贝叶斯框架
+
+从相信、真信念与延续两千年的 JTB 出发，经停摆之钟引出模态逻辑，再逐级放松理想假设（S5 ⊂ 可错安全 ⊂ 概率置信度），推导出公共知识鸿沟、克伦威尔法则、顺序无关律以及与香农信息论呼应的预言证实律。
+
+### 1.1 · 相信一件事，等于知道它吗？
 
 > **如果仅仅把知识等同于“某人相信一件事”，两个彼此矛盾的判断就会同时获得知识的资格，认知便失去了区分真假的能力。**
 
@@ -35,7 +39,7 @@ theorem pure_belief_allows_contradiction :
 ```
 </details>
 
-## 1.2 · 相信，而且碰巧说对了呢？
+### 1.2 · 相信，而且碰巧说对了呢？
 
 > **加上“必须为真”之后，依然无法把真正的认识和闭眼盲猜区分开来——只要换一个完全可能出现的相反结果，同一套猜法立刻出错。**
 
@@ -63,7 +67,7 @@ theorem true_belief_vulnerable_to_luck :
 ```
 </details>
 
-## 1.3 · 延续两千年的定义，与一块停摆的钟（为什么需要模态逻辑？）
+### 1.3 · 延续两千年的定义，与一块停摆的钟（为什么需要模态逻辑？）
 
 > **柏拉图提出“有理由的真信念（JTB）”沿用了两千年，却在一块停摆的挂钟面前失效；也正是为了把“恰好撞对”和“真正可靠”区分开，哲学才不得不引入“其它可能情况”——也就是模态逻辑。**
 
@@ -95,7 +99,7 @@ theorem jtb_eliminated_by_gettier :
 ```
 </details>
 
-## 1.4 · 把模态要求推向极致：全知与透明心灵的困境
+### 1.4 · 把模态要求推向极致：全知与透明心灵的困境
 
 > **引入模态逻辑之后，如果顺手把要求推到最理想的状态——既认为“一切真理原则上皆可知”，又要求“只要知道就一定知道自己知道”——就会遇到两个意想不到的困境。**
 
@@ -125,7 +129,7 @@ theorem ideal_omniscience_and_luminosity_excluded :
 ```
 </details>
 
-## 1.5 · 第一层（最理想模型 S5）与推论：“人人都知道”不等于“公共知识”
+### 1.5 · 第一层（最理想模型 S5）与推论：“人人都知道”不等于“公共知识”
 
 > **即使在没有感官误差的最理想世界（S5）里，现场的每一个人都分别知道了真相，也绝不等于这件事已经成为“公共知识”——这正是“皇帝的新衣”中集体沉默的逻辑根源。**
 
@@ -162,7 +166,7 @@ theorem everyone_knows_not_common_knowledge :
 ```
 </details>
 
-## 1.6 · 放松第一条理想假设：从 S5 走向带着感官误差的可错知识
+### 1.6 · 放松第一条理想假设：从 S5 走向带着感官误差的可错知识
 
 > **只要放松“分辨关系必须传递”这一条理想假设，S5 就自然扩展为能够容纳感官误差的安全知识体系——S5 正是它在误差归零时的严格特例。**
 
@@ -200,7 +204,7 @@ theorem s5_embeds_into_fallibilist_safety :
 ```
 </details>
 
-## 1.7 · 放松第二条理想假设：从非黑即白的“知或不知”走向概率置信度
+### 1.7 · 放松第二条理想假设：从非黑即白的“知或不知”走向概率置信度
 
 > **再放松一条假设——不再把认知硬切成“知道 / 不知道”两档，而是为每个可能状态分配权重（置信度）；原本的二元确知正是置信度占满 100% 时的极端特例。**
 
@@ -247,7 +251,7 @@ theorem binary_certainty_is_credence_one {W : Type u} (C : CredenceSpace W) (E :
 ```
 </details>
 
-## 1.8 · 推论一（克伦威尔法则）：贝叶斯更新里的两个吸收态——0 与 1
+### 1.8 · 推论一（克伦威尔法则）：贝叶斯更新里的两个吸收态——0 与 1
 
 > 在贝叶斯公式里，先验概率 $P(E)$ 以乘子形式直接出现在分子中；因此 0（绝对否定）与 1（绝对确信）构成了两个无法逃脱的吸收态——一旦落入其中，任何后续证据都再也无法修正你的判断。
 
@@ -299,7 +303,7 @@ theorem cromwell_zero_prior_dogmatism {W : Type u} (C : CredenceSpace W) (H : W 
 ```
 </details>
 
-## 1.9 · 推论二（贝叶斯顺序无关律）：分步更新等价于联合更新，与到达顺序无关
+### 1.9 · 推论二（贝叶斯顺序无关律）：分步更新等价于联合更新，与到达顺序无关
 
 > 在贝叶斯更新中，先看到证据 $H_1$ 再看到 $H_2$、先看到 $H_2$ 再看到 $H_1$、以及一次性同时看到 $H_1 \cap H_2$，三者得到的后验概率分布严格相等——理性信念只取决于掌握了哪些证据，与叙事顺序无关。
 
@@ -344,7 +348,7 @@ theorem bayesian_order_invariance {W : Type u} (C : CredenceSpace W) (H1 H2 : W 
 ```
 </details>
 
-## 1.10 · 推论三（预言证实律与信息论的呼应）：越罕见的预言，携带的信息量越大
+### 1.10 · 推论三（预言证实律与信息论的呼应）：越罕见的预言，携带的信息量越大
 
 > 当假说 $E$ 必然推出预言 $H$ 时，观测到 $H$ 会把假说的置信度放大 $1 / P(H)$ 倍——取对数后，放大增量恰好等于香农信息论中事件 $H$ 的自信息量 $I(H) = -\log_2 P(H)$。
 
@@ -413,6 +417,245 @@ theorem bayesian_confirmation_boost {W : Type u} (C : CredenceSpace W) (E H1 H2 
   rw [hNum1, hNum2, hDen1, hDen2]
   exact ⟨Nat.mul_lt_mul_of_pos_left hNonTrivial1 hPriorPos,
          Nat.mul_lt_mul_of_pos_left hRarer hPriorPos⟩
+```
+</details>
+
+## 第二章 · 走向决策科学：荷兰赌、噪声证据与信息价值
+
+拆掉实验室里“信息无成本、观测无噪声、公理凭空来”的假设，将第一卷的认识论延伸至概率决策论与统计推断：荷兰赌定理（Ramsey / de Finetti）、软贝叶斯与基础比率谬误、以及信息价值定理（I. J. Good）。
+
+### 1.11 · 荷兰赌定理：为什么置信度必须遵守概率公理？
+
+> **只要一个人的主观置信度违背概率相加等于 1 的公理，对手就可以构造出一组按他自己报价成交的赌局，使得无论未来现实发生哪一种结果，他都必然稳赔不赚。**
+
+在第一章里，我们直接把事件和它反面的置信度之和设为 1。一个自然的问题是：凭什么人的主观信念一定要遵守概率公理？如果我觉得“明天下雨”的置信度是 0.6，“明天不下雨”的置信度也是 0.6，不行吗？
+
+二十世纪哲学家拉姆齐（Frank Ramsey）与数学家德·菲内蒂（Bruno de Finetti）给出了一个极具现实力量的回答：**信念不是挂在墙上的口号，而是你愿意为之付出代价的行动倾向。**
+
+假设一张“如果事件 $E$ 发生就兑付 1 元，否则兑付 0 元”的彩票，你认为它的公平价格是 $q_E$；另一张“如果 $E$ 不发生就兑付 1 元”的彩票，你认为公平价格是 $q_{\neg E}$。如果你按自己的报价愿意双向成交：
+- **情况一（报价之和大于 1，$q_E + q_{\neg E} > 1$）**：对手把两张彩票各卖给你一份。你一共付出了 $q_E + q_{\neg E}$ 元；但明天无论 $E$ 发生还是不发生，两张彩票里恰好只有一张中奖，你必定只能收回 1 元。你的净收益恒为：
+
+$$
+1 - (q_E + q_{\neg E}) < 0
+$$
+
+- **情况二（报价之和小于 1，$q_E + q_{\neg E} < 1$）**：对手反过来从你手里各买走一份。你一共只收到 $q_E + q_{\neg E}$ 元，但明天无论哪种情况发生，你都必须兑付 1 元。你的净收益恒为：
+
+$$
+(q_E + q_{\neg E}) - 1 < 0
+$$
+
+这种“无论世界最终发生什么，都必然亏钱”的组合，就叫作**荷兰赌（Dutch Book）**。它把抽象的概率公理直接钉进了现实世界的博弈与利害之中：遵守概率一致性，是在现实世界里避免自我拆台的最低理性条件。
+
+<details>
+<summary>查看形式化陈述与 Lean 4 证明（推论 / 相容体系）</summary>
+
+- **形式化陈述**：对任意正缩放单位 `D > 0` 与主观报价 `qE, qNotE : Int`，只要违背概率可加性（`qE + qNotE ≠ D`），必存在下注组合 `(sE, sNotE)` 使得事件发生时净收益 `netPayoffIfE < 0` 且事件不发生时净收益 `netPayoffIfNotE < 0`。
+- **Lean 标识符**：`Ethica.Epistemology.dutch_book_theorem`
+- **逻辑前置依赖**：`1.7`
+- **公理依赖**：依赖 Lean 标准公理：`propext`, `Classical.choice`, `Quot.sound`
+- **源码位置**：[`Ethica/Epistemology/DecisionTheory.lean#L30`](../../Ethica/Epistemology/DecisionTheory.lean#L30)
+
+```lean
+theorem dutch_book_theorem (D qE qNotE : Int) (hViolation : qE + qNotE ≠ D) :
+    ∃ sE sNotE : Int,
+      netPayoffIfE D qE qNotE sE sNotE < 0 ∧
+      netPayoffIfNotE D qE qNotE sE sNotE < 0 := by
+  by_cases hgt : qE + qNotE > D
+  · -- Overpriced: adversary sells 1 ticket of E and 1 ticket of ¬E to the agent
+    refine ⟨1, 1, ?_, ?_⟩ <;> dsimp [netPayoffIfE, netPayoffIfNotE] <;> omega
+  · -- Underpriced: adversary buys 1 ticket of E and 1 ticket of ¬E from the agent
+    refine ⟨-1, -1, ?_, ?_⟩ <;> dsimp [netPayoffIfE, netPayoffIfNotE] <;> omega
+```
+</details>
+
+### 1.12 · 带噪声的证据与基础比率谬误：为什么 99% 准确的体检阳性，患病概率仍不到 10%？
+
+> **一旦放松“观测绝不出错”的假设，引入带假阳性的软贝叶斯更新，就会得出一条极反直觉的统计定律：在极罕见事件中，即使检测准确率高达 99%，单次阳性结果背后的真实患病概率仍然可能低于 10%。**
+
+第一章的证据更新有一个很强的理想假设：只要看到信号，就把所有不符合的状态干脆清零。但现实世界里的信号几乎全都带着噪声——体检有假阳性，雷达有误报，目击者会看花眼。
+
+放宽这一假设，把每个状态的先验权重乘以该状态下观测到信号的**似然概率** $P(\text{信号} \mid w)$，就得到一般形式的**软贝叶斯更新**。
+
+看看它立刻揭示的一个著名现实陷阱（医学诊断与司法统计里的**基础比率谬误**）：
+假设一种罕见病在人群中的真实患病率是千分之一（ $P(\text{患病}) = 1/1000$， $P(\text{健康}) = 999/1000$ ）。现在有一项准确率高达 99% 的检测：
+- 如果确实患病，测出阳性的概率是 $99\%$ ；
+- 如果其实健康，误报假阳性的概率只有 $1\%$ 。
+
+某人随机体检测出阳性，他真正患病的概率有多大？大多数人的直觉会脱口而出“99%”。但代入软贝叶斯公式一算：
+
+$$
+P(\text{患病} \mid \text{阳性}) = \frac{1 \times 99}{1 \times 99 + 999 \times 1} = \frac{99}{1098} \approx 9.02\% < 10\%
+$$
+
+为什么反差如此惊人？因为健康人群的基数比患病人群大将近一千倍——健康人里哪怕只有 1% 误报，产生的假阳性人数（999 份）依然是真阳性人数（99 份）的十倍以上！
+
+这一结果提醒我们：面对现实世界中带噪声的证据，**绝不能只盯着信号本身的准确率，而忽略背景先验（基础比率）**。
+
+<details>
+<summary>查看形式化陈述与 Lean 4 证明（推论 / 相容体系）</summary>
+
+- **形式化陈述**：定义软似然更新算子 `softUpdate`；在千分之一患病率与 99% 准确率（1% 假阳性）模型 `rareDiseasePrior` 上，以精确整数算术证出后验权重满足 `eventWeight post isSick * 10 < totalWeight post`（即真实患病后验概率严格低于 10%）。
+- **Lean 标识符**：`Ethica.Epistemology.base_rate_fallacy_diagnosis`
+- **逻辑前置依赖**：`1.7`, `1.11`
+- **公理依赖**：纯构造性证明（不依赖经典公理）
+- **源码位置**：[`Ethica/Epistemology/DecisionTheory.lean#L116`](../../Ethica/Epistemology/DecisionTheory.lean#L116)
+
+```lean
+theorem base_rate_fallacy_diagnosis :
+    let post := softUpdate rareDiseasePrior positiveTestLikelihood
+    eventWeight post isSick * 10 < totalWeight post := by
+  decide
+```
+</details>
+
+### 1.13 · 信息价值定理（I. J. Good）：为什么免费信息永远不会拉低理性决策的期望收益？
+
+> 在期望效用决策模型中，先查看一条免费信号再分别选择各自的最优行动，其总期望收益永远大于等于不看信号直接拍板的收益——而一旦查证存在成本 $c$，只有当信息的期望增量超过 $c$ 时，才值得继续查证。
+
+在现实世界里，认知的终点不只是“得出一个概率”，而是要**采取行动、承担结果**，而且收集信息往往需要花费时间与金钱。
+
+统计学家古德（I. J. Good, 1967）用期望效用框架接通了认识论与决策经济学。假设你面对一组可选行动，每种行动在不同状态下有不同的收益 $u(a, w)$。现在有一项免费检测可以告诉你信号 $H$ 是否发生：
+- **不看信号直接拍板**：你只能选定同一个行动 $a^*$ 应对所有情况，期望收益为 $\mathbb{E}[u(a^*)]$；
+- **先看信号再分别择优**：如果看到 $H$，你选在 $H$ 下最好的行动 $a_1$；如果看到 $\neg H$，你选在 $\neg H$ 下最好的行动 $a_2$。
+
+根据全期望公式，对任意固定行动 $a^*$，其总期望都可以拆成 $H$ 与 $\neg H$ 两部分之和：
+
+$$
+\mathbb{E}[u(a^*)] = \mathbb{E}[u(a^*) \cdot \mathbf{1}_H] + \mathbb{E}[u(a^*) \cdot \mathbf{1}_{\neg H}] \le \max_{a_1} \mathbb{E}[u(a_1) \cdot \mathbf{1}_H] + \max_{a_2} \mathbb{E}[u(a_2) \cdot \mathbf{1}_{\neg H}]
+$$
+
+两边之差，就是经济学与决策科学里极其核心的概念——**信息价值（Value of Information, VOI）**：
+1. 免费信息的价值永远大于等于 $0$；
+2. 信息之所以有正价值，**当且仅当它有可能改变你的行动**（如果无论检测结果如何你都打算做同一件事，那么这条信息在决策上价值为 $0$）；
+3. 一旦现实中获取信息需要付出成本 $c$，理性决策的精确边界就清晰了：只有当 $\text{VOI} > c$ 时才应该继续调查，否则就应当在不确定下直接决策。
+
+<details>
+<summary>查看形式化陈述与 Lean 4 证明（推论 / 相容体系）</summary>
+
+- **形式化陈述**：对任意权重空间 `C`、收益函数 `u`、二元信号 `H`，以及分别在 `H` 与 `¬H` 条件空间上取得最优收益的行动 `aH, aNotH`，证明对任意盲选行动 `aBlind` 恒有 `weightedUtility C u aBlind ≤ weightedUtility (conditionOn C H) u aH + weightedUtility (conditionOn C ¬H) u aNotH`。
+- **Lean 标识符**：`Ethica.Epistemology.value_of_free_information_nonneg`
+- **逻辑前置依赖**：`1.7`, `1.11`
+- **公理依赖**：依赖 Lean 标准公理：`propext`, `Classical.choice`, `Quot.sound`
+- **源码位置**：[`Ethica/Epistemology/DecisionTheory.lean#L200`](../../Ethica/Epistemology/DecisionTheory.lean#L200)
+
+```lean
+theorem value_of_free_information_nonneg {W Act : Type u}
+    (C : CredenceSpace W) (u : Act → W → Int) (H : W → Bool)
+    (aBlind aH aNotH : Act)
+    (hOptH    : weightedUtility (conditionOn C H) u aBlind ≤ weightedUtility (conditionOn C H) u aH)
+    (hOptNotH : weightedUtility (conditionOn C (fun w => !H w)) u aBlind ≤
+                weightedUtility (conditionOn C (fun w => !H w)) u aNotH) :
+    weightedUtility C u aBlind ≤
+    weightedUtility (conditionOn C H) u aH +
+    weightedUtility (conditionOn C (fun w => !H w)) u aNotH := by
+  rw [← weightedUtility_split C u H aBlind]
+  omega
+```
+</details>
+
+## 第三章 · 走向博弈论与社会认识论：共识边界与群体盲区
+
+放宽单主体孤立假设，走进真实社会互动：证出博弈论中的奥曼一致性定理（拥有共同先验的理性人无法同意彼此保留分歧），以及行为经济学中的信息瀑布（个体完全理性却集体锁死在错误从众里）。
+
+### 1.14 · 奥曼一致性定理（博弈论）：拥有共同先验的理性人，不能“同意彼此保留分歧”
+
+> **如果两个拥有相同先验概率的理性主体，各自掌握了不同的私有信息，但他们对同一事件的后验概率最终成为“公共知识”，那么这两个后验概率在数学上必然完全相等。**
+
+1976 年，博弈论大师罗伯特·奥曼（Robert Aumann，2005 年诺贝尔经济学奖得主）发表了一篇只有四页、却震动了经济学与认识论的论文《同意存在分歧》（*Agreeing to Disagree*）。
+
+场景非常生活化：甲和乙对世界持有相同的初始先验概率，但各自观察了不同的私有线索，因此各自算出了对事件 $E$ 的后验概率 $q_A$ 与 $q_B$。现在他们只报出自己的概率数字（不交代背后的原始线索），经过反复确认，两人的后验概率 $q_A$ 与 $q_B$ 成为了**公共知识**（1.5 节）。你可能会想：既然信息不同，甲觉得 70%、乙觉得 30%，彼此心知肚明并“求同存异”，不是很正常吗？
+
+奥曼严格证明：**这在数学上是不可能的——必然有 $q_A = q_B$！**
+
+证明的直觉极其优雅：因为 $q_A$ 和 $q_B$ 是公共知识，从现实状态出发由两人信息划分共同连通出来的公共知识区域 $M$，既可以严丝合缝地切分成若干个甲的信息格子 $M = \bigsqcup A_i$，也可以严丝合缝地切分成若干个乙的信息格子 $M = \bigsqcup B_j$。
+- 在每一个甲的格子 $A_i$ 上，事件 $E$ 的条件概率都是常数 $q_A$，把所有 $A_i$ 加总，整个区域 $M$ 上事件 $E$ 的概率就必然等于 $q_A$；
+- 同理，在每一个乙的格子 $B_j$ 上，事件 $E$ 的条件概率都是常数 $q_B$，把所有 $B_j$ 加总，整个区域 $M$ 上事件 $E$ 的概率也必然等于 $q_B$。
+
+既然 $M$ 是同一个集合，于是立刻得出：
+
+$$
+q_A = P(E \mid M) = q_B
+$$
+
+这条定理的哲学穿透力极强：它像一台精准的诊断仪，指出了现实世界中一切持久分歧的真正来源——当两个聪明人充分沟通后依然意见相反，原因只可能是以下三条之一：**（1）他们没有共同先验；（2）其中至少一方没有按贝叶斯规则更新；（3）他们尚未就彼此的判断真正达成公共知识。**
+
+<details>
+<summary>查看形式化陈述与 Lean 4 证明（推论 / 相容体系）</summary>
+
+- **形式化陈述**：设公共知识连通分量 `M` 同时被划分为甲的等价类列表 `partA` 与乙的等价类列表 `partB`（二者覆盖同一总权重 `W(M) > 0` 与同一事件权重 `W(E ∩ M)`）。若甲在 `partA` 每个格子上的后验比均为 `numA / denA`、乙在 `partB` 每个格子上的后验比均为 `numB / denB`，则交叉相乘严格相等：`numA * denB = numB * denA`（即 $q_A = q_B$）。
+- **Lean 标识符**：`Ethica.Epistemology.aumann_agreement_theorem`
+- **逻辑前置依赖**：`1.5`, `1.7`
+- **公理依赖**：依赖 Lean 标准公理：`propext`
+- **源码位置**：[`Ethica/Epistemology/SocialEpistemology.lean#L59`](../../Ethica/Epistemology/SocialEpistemology.lean#L59)
+
+```lean
+theorem aumann_agreement_theorem {W : Type u}
+    (weight : W → Nat) (E : W → Bool)
+    (partA partB : List (List W))
+    (numA denA numB denB : Nat)
+    (hSameTotal : partitionTotalWeight weight partA = partitionTotalWeight weight partB)
+    (hSameEvent : partitionEventWeight weight E partA = partitionEventWeight weight E partB)
+    (hPosTotal  : partitionTotalWeight weight partA > 0)
+    (hConstA    : ∀ c ∈ partA, cellEventWeight weight E c * denA = numA * cellWeight weight c)
+    (hConstB    : ∀ c ∈ partB, cellEventWeight weight E c * denB = numB * cellWeight weight c) :
+    numA * denB = numB * denA := by
+  have hA : partitionEventWeight weight E partA * denA = numA * partitionTotalWeight weight partA :=
+    partition_ratio_agg weight E numA denA partA 0 0 (by simp) hConstA
+  have hB : partitionEventWeight weight E partB * denB = numB * partitionTotalWeight weight partB :=
+    partition_ratio_agg weight E numB denB partB 0 0 (by simp) hConstB
+  rw [← hSameEvent, ← hSameTotal] at hB
+  let WE := partitionEventWeight weight E partA
+  let WM := partitionTotalWeight weight partA
+  have h1 : (numA * denB) * WM = WE * denA * denB := by
+    calc (numA * denB) * WM
+        = (numA * WM) * denB := by rw [Nat.mul_right_comm]
+      _ = (WE * denA) * denB := by rw [← hA]
+  have h2 : (numB * denA) * WM = WE * denA * denB := by
+    calc (numB * denA) * WM
+        = (numB * WM) * denA := by rw [Nat.mul_right_comm]
+      _ = (WE * denB) * denA := by rw [← hB]
+      _ = WE * denA * denB   := by rw [Nat.mul_right_comm]
+  have hEq : (numA * denB) * WM = (numB * denA) * WM := h1.trans h2.symm
+  exact Nat.eq_of_mul_eq_mul_right hPosTotal hEq
+```
+</details>
+
+### 1.15 · 信息瀑布（行为经济学）：为什么每个人都完全理性，群体却可能集体犯错？
+
+> **在依次观察他人行动与各自私有噪声信号的博弈模型中，只要前两个人碰巧收到错误信号并选择采纳，第三个人即使亲眼收到反面的真实信号，按贝叶斯公式算出的最优决策依然是忽略自己的信号、跟随人群。**
+
+奥曼定理讲的是理想沟通后的共识；但在真实社会里，人们往往**看不见别人手里的原始证据，只能看见别人的行动**（比如餐厅门口排长队、股市里别人在买入、热门商品的销量）。
+
+1992 年，经济学家比克钱达尼、赫什莱弗与韦尔奇（Bikhchandani, Hirshleifer & Welch）揭示了著名的**信息瀑布（Information Cascade）**现象。设想一个项目事前好坏各占 50%，每个人都能独立获得一份准确率为 $2/3$ 的私有信号（看涨或看跌）：
+1. 第 1 个人恰好撞上噪声，拿到“看涨”信号，按贝叶斯更新后好坏比为 $2 : 1$，于是理性选择**跟进**；
+2. 第 2 个人也恰好撞上噪声，拿到“看涨”信号，结合第 1 个人的行动，好坏比升到 $4 : 1$，同样理性选择**跟进**；
+3. 轮到第 3 个人——**哪怕他自己亲手拿到了真实的“看跌”信号**，他根据前两人的行动推断出两个“看涨”，再结合自己的一个“看跌”，严格代入软贝叶斯公式：
+
+$$
+\frac{P(\text{好} \mid \text{涨}, \text{涨}, \text{跌})}{P(\text{坏} \mid \text{涨}, \text{涨}, \text{跌})} = \frac{(2/3)^2 \cdot (1/3)}{(1/3)^2 \cdot (2/3)} = \frac{2}{1} > 1
+$$
+
+结果令人震惊：无论第 3 个人自己拿到的是“看涨”还是“看跌”，**他理性计算出的最优决定都是“跟进”**！这意味着从第 3 个人开始，他的公开行动彻底不再反映他的私有信息。第 4、第 5、直到第 100 个人都面临完全相同的处境——哪怕后面九十八个人手里全都是真实的“看跌”信号，群体依然会锁死在错误的集体狂热里。
+
+信息瀑布以极冷峻的数学说明：**个体理性并不自动保证群体智慧**。要想打破从众盲区，制度上必须鼓励公开原始私有信号（而不只是展示投票结果或排队人数）。
+
+<details>
+<summary>查看形式化陈述与 Lean 4 证明（推论 / 相容体系）</summary>
+
+- **形式化陈述**：在 BHW 标准模型（先验 1:1，信号准确率 2/3）中，证出当第 3 个主体观察到前两个 `High` 行动后，无论其自身私有信号为 `signalHighLik` 还是 `signalLowLik`，软贝叶斯更新后 `isGoodProject` 的后验权重均严格大于 `isBadProject`（理性最优行动与私有信号无关）。
+- **Lean 标识符**：`Ethica.Epistemology.information_cascade_overrides_private_signal`
+- **逻辑前置依赖**：`1.12`, `1.14`
+- **公理依赖**：纯构造性证明（不依赖经典公理）
+- **源码位置**：[`Ethica/Epistemology/SocialEpistemology.lean#L172`](../../Ethica/Epistemology/SocialEpistemology.lean#L172)
+
+```lean
+theorem information_cascade_overrides_private_signal :
+    let postIfHigh := softUpdate afterTwoHighs signalHighLik
+    let postIfLow  := softUpdate afterTwoHighs signalLowLik
+    (eventWeight postIfHigh isGoodProject > eventWeight postIfHigh isBadProject) ∧
+    (eventWeight postIfLow  isGoodProject > eventWeight postIfLow  isBadProject) := by
+  decide
 ```
 </details>
 

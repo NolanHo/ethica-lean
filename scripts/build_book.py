@@ -4,9 +4,8 @@ Literate Formal Philosophy Compiler (`scripts/build_book.py`)
 =============================================================
 Single Source of Truth: Lean 4 files under `Ethica/`.
 
-Compiles structured `@entry` metadata from Lean 4 sources into:
-  - Human-readable English and Chinese volumes & single-page books (`book/en/`, `book/zh/`)
-  - System dependency blueprint & consistent-system comparison matrix (`book/BLUEPRINT.md`)
+Supports a 3-level treatise hierarchy: Volume -> Chapter -> Section,
+expressing the architecture "Philosophy as Skeleton, Specific Disciplines as Flesh".
 """
 
 from __future__ import annotations
@@ -40,26 +39,70 @@ VOLUMES = [
         "vol1-epistemology.md",
         "第一卷：我们如何认识世界？",
         "Volume I: How Do We Come to Know?",
-        "从“相信”这个最朴素的起点出发，沿着哲学史的追问一路往前走：为什么延续两千年的 JTB 会在停摆的钟面前失效，又如何由此引出模态逻辑？接着，我们从理想化假设最多的模型出发，逐级放松不切实际的假设（无误差 S5 ⊂ 有限误差安全知识 ⊂ 概率置信度），并在这条递进链上推出四条核心认知定律：人人皆知不等于公共知识、克伦威尔法则、证据顺序无关律与科学预言证实律。",
-        "Starting from bare belief and tracing why Plato's two-thousand-year JTB broke on a stopped clock—forcing the turn to modal logic—we then relax ideal assumptions one layer at a time (Ideal S5 ⊂ Fallibilist Safety ⊂ Graded Credence) and derive four substantive laws: Everyone Knows ≠ Common Knowledge, Cromwell's Rule, Order Invariance, and Confirmation of Risky Predictions.",
+        "以认识论哲学为骨架，延伸至概率决策、统计学与博弈论。第一章从日常直觉与停摆的钟走到贝叶斯框架；第二章拆掉“免费与无噪声”的理想假设，引入荷兰赌、基础比率谬误与信息价值；第三章走进多人博弈，证出奥曼一致性定理与信息瀑布。",
+        "Philosophy of knowledge as skeleton, extending into decision theory, statistics, and game theory. Chapter 1 progresses from belief and JTB to Bayesian credence; Chapter 2 brings in real stakes, noisy signals, and Value of Information; Chapter 3 enters multi-agent game theory with Aumann's Agreement Theorem and Information Cascades.",
     ),
     (
         "II",
         "vol2-ethics.md",
         "第二卷：道德判断的结构与分歧",
         "Volume II: The Structure of Ethical Systems",
-        "不预先替任何伦理学派站队。从“事实能否推出应当”出发，考察道德排序背后的四条基本分歧，顺着几个经典思想实验看清哪些愿望彼此冲突，最终呈现出三类各自逻辑自洽的伦理体系——后果主义、词典序约束与价值多元论——以及选择每一种体系必须承担的代价。",
-        "Without endorsing any single ethical camp, we begin with the fact-value boundary, examine the four structural axes behind ethical disagreement, follow classic thought experiments where naive intuitions collide, and map three consistent ethical families—Consequentialism, Constraint Ethics, and Value Pluralism—along with each family's logical trade-off.",
+        "以元伦理学为骨架，延伸至社会选择理论与福利经济学。第一章从事实与规范边界出发，通过经典悖论呈现出三类各自逻辑自洽的伦理体系及其代价；第二章走进多人社会决策，证出孔多塞投票循环与阿马蒂亚·森的自由主义悖论。",
+        "Meta-ethics as skeleton, extending into Social Choice Theory and Welfare Economics. Chapter 1 maps three consistent ethical families and their logical costs; Chapter 2 moves to collective decision-making with Condorcet's voting cycle and Amartya Sen's Impossibility of a Paretian Liberal.",
     ),
     (
         "III",
         "vol3-epistemic-ethics.md",
         "第三卷：当有限的认知遇上道德抉择",
         "Volume III: When Bounded Knowledge Meets Ethical Choice",
-        "保持对具体伦理学派的中立：无论你采纳第二卷中的哪一套自洽规范标准，只要放进有限认知主体的真实决策情境中，都会自然浮现三条跨体系成立的规律——不确定性下的风险不对称、“无力查明”与“故意不看”的界线，以及诚实交换信息的协同效应。",
+        "保持对具体伦理学派的中立：无论采纳第二卷中的哪一套自洽规范标准，只要放进有限认知主体的真实决策情境中，都会自然浮现三条跨体系成立的规律——不确定性下的风险不对称、“无力查明”与“故意不看”的界线，以及诚实交换信息的协同效应。",
         "Remaining neutral across Volume II's ethical families, this volume examines what follows whenever bounded agents act under any consistent acceptability standard: risk asymmetry under uncertainty, the line between unavoidable ignorance and looking away, and the epistemic value of honest information sharing.",
     ),
 ]
+
+# Ordered chapters per volume (for multi-chapter volumes).
+# Entries without an explicit `chapter:` key default to the first chapter of their volume.
+CHAPTERS: Dict[str, List[Tuple[str, str, str, str, str]]] = {
+    "I": [
+        (
+            "ch1_1",
+            "第一章 · 基础理论：从日常直觉到贝叶斯框架",
+            "Chapter 1 · Foundations: From Naive Belief to Bayesian Credence",
+            "从相信、真信念与延续两千年的 JTB 出发，经停摆之钟引出模态逻辑，再逐级放松理想假设（S5 ⊂ 可错安全 ⊂ 概率置信度），推导出公共知识鸿沟、克伦威尔法则、顺序无关律以及与香农信息论呼应的预言证实律。",
+            "Traces the shift from Plato's JTB to modal logic and relaxes ideal assumptions layer by layer (S5 ⊂ Fallibilist Safety ⊂ Bayesian Credence), deriving four foundational epistemic theorems.",
+        ),
+        (
+            "ch1_2",
+            "第二章 · 走向决策科学：荷兰赌、噪声证据与信息价值",
+            "Chapter 2 · Decision Science & Statistics: Dutch Books, Noisy Signals & Value of Information",
+            "拆掉实验室里“信息无成本、观测无噪声、公理凭空来”的假设，将第一卷的认识论延伸至概率决策论与统计推断：荷兰赌定理（Ramsey / de Finetti）、软贝叶斯与基础比率谬误、以及信息价值定理（I. J. Good）。",
+            "Extends epistemology into real-world betting, noisy inference, and costly inquiry: Ramsey–de Finetti Dutch Books, soft Bayesian updating and the Base Rate Fallacy, and I. J. Good's Value of Information.",
+        ),
+        (
+            "ch1_3",
+            "第三章 · 走向博弈论与社会认识论：共识边界与群体盲区",
+            "Chapter 3 · Game Theory & Social Epistemology: Agreement & Information Cascades",
+            "放宽单主体孤立假设，走进真实社会互动：证出博弈论中的奥曼一致性定理（拥有共同先验的理性人无法同意彼此保留分歧），以及行为经济学中的信息瀑布（个体完全理性却集体锁死在错误从众里）。",
+            "Moves into multi-agent strategic interaction: Robert Aumann's Agreement Theorem and Bikhchandani–Hirshleifer–Welch Information Cascades.",
+        ),
+    ],
+    "II": [
+        (
+            "ch2_1",
+            "第一章 · 元伦理学基础：事实边界、公理冲突与三大自洽体系",
+            "Chapter 1 · Meta-Ethical Foundations: Fact–Value Boundary & Consistent Families",
+            "从休谟的事实与规范界限出发，拆解道德排序背后的四条基本分歧，经齐硕姆、帕菲特与康德检验后，刻画出后果主义、词典序约束与价值多元论三类逻辑自洽的伦理体系及其各自代价。",
+            "Starts from Hume's boundary, examines four axes of ethical disagreement, and proves the consistency and logical costs of Consequentialism, Constraint Ethics, and Value Pluralism.",
+        ),
+        (
+            "ch2_3",
+            "第二章 · 走向社会选择与福利经济学：投票循环与自由效率冲突",
+            "Chapter 2 · Social Choice & Welfare Economics: Majority Cycles & Sen's Paradox",
+            "从个体伦理排序走向多人集体决策，吸收社会选择理论的两座丰碑：孔多塞多数决投票循环（阿罗不可能定理的起点）与阿马蒂亚·森的帕累托自由主义不可能定理。",
+            "Extends meta-ethics into collective decision-making and institutional economics via Condorcet's Voting Paradox and Amartya Sen's Impossibility of a Paretian Liberal.",
+        ),
+    ],
+}
 
 KIND_META = {
     "axiom": ("元公理", "Meta-Axiom"),
@@ -75,6 +118,7 @@ class Entry:
     id: str
     kind: str
     volume: str
+    chapter: str
     lean_name: str
     depends: List[str]
     title_zh: str
@@ -135,10 +179,15 @@ def parse_entry_block(body: str, rel_path: str, line_no: int, snippet: str) -> E
         if r not in data:
             raise ValueError(f"{rel_path}:{line_no}: missing required key '{r}'")
 
+    vol = data["volume"]
+    default_ch = CHAPTERS[vol][0][0] if vol in CHAPTERS else ""
+    chapter = data.get("chapter", default_ch).strip() or default_ch
+
     return Entry(
         id=data["id"],
         kind=data["kind"],
-        volume=data["volume"],
+        volume=vol,
+        chapter=chapter,
         lean_name=data["lean_name"],
         depends=deps,
         title_zh=data["title_zh"],
@@ -253,7 +302,7 @@ def format_axioms_badge(e: Entry, lang: str) -> str:
     return f"依赖 Lean 标准公理：{ax_str}" if lang == "zh" else f"Depends on Lean axioms: {ax_str}"
 
 
-def render_entry_block(e: Entry, lang: str, rel_prefix: str = "../..") -> List[str]:
+def render_entry_block(e: Entry, lang: str, heading_prefix: str = "##", rel_prefix: str = "../..") -> List[str]:
     k_zh, k_en = KIND_META.get(e.kind, (e.kind, e.kind))
     k_label = k_zh if lang == "zh" else k_en
     etitle = e.title_zh if lang == "zh" else e.title_en
@@ -264,7 +313,7 @@ def render_entry_block(e: Entry, lang: str, rel_prefix: str = "../..") -> List[s
     ax_badge = format_axioms_badge(e, lang)
 
     out: List[str] = []
-    out.append(f"## {e.id} · {etitle}")
+    out.append(f"{heading_prefix} {e.id} · {etitle}")
     out.append("")
     if "$" in ethesis:
         out.append(f"> {ethesis}")
@@ -296,8 +345,30 @@ def render_entry_block(e: Entry, lang: str, rel_prefix: str = "../..") -> List[s
     return out
 
 
+def render_volume_body(vol_id: str, entries: List[Entry], lang: str, rel_prefix: str = "../..") -> List[str]:
+    out: List[str] = []
+    if vol_id in CHAPTERS:
+        by_ch: Dict[str, List[Entry]] = {}
+        for e in entries:
+            by_ch.setdefault(e.chapter, []).append(e)
+        for ch_id, ch_zh, ch_en, ch_intro_zh, ch_intro_en in CHAPTERS[vol_id]:
+            ch_entries = by_ch.get(ch_id, [])
+            if not ch_entries:
+                continue
+            out.append(f"## {ch_zh if lang == 'zh' else ch_en}")
+            out.append("")
+            out.append(ch_intro_zh if lang == "zh" else ch_intro_en)
+            out.append("")
+            for e in ch_entries:
+                out.extend(render_entry_block(e, lang, heading_prefix="###", rel_prefix=rel_prefix))
+    else:
+        for e in entries:
+            out.extend(render_entry_block(e, lang, heading_prefix="##", rel_prefix=rel_prefix))
+    return out
+
+
 def render_volume(vol_meta: Tuple[str, str, str, str, str, str], entries: List[Entry], lang: str) -> str:
-    _, _, title_zh, title_en, intro_zh, intro_en = vol_meta
+    vol_id, _, title_zh, title_en, intro_zh, intro_en = vol_meta
     title = title_zh if lang == "zh" else title_en
     intro = intro_zh if lang == "zh" else intro_en
 
@@ -312,8 +383,7 @@ def render_volume(vol_meta: Tuple[str, str, str, str, str, str], entries: List[E
         "",
     ]
 
-    for e in entries:
-        out.extend(render_entry_block(e, lang, rel_prefix="../.."))
+    out.extend(render_volume_body(vol_id, entries, lang, rel_prefix="../.."))
 
     nav_back = (
         "[← 返回中文目录](README.md) · [一页通读全书](FULL_BOOK.md) · [查看全体系蓝图](../BLUEPRINT.md)"
@@ -331,9 +401,9 @@ def render_full_book(by_vol: Dict[str, List[Entry]], lang: str) -> str:
         out = [
             "<!-- AUTO-GENERATED by scripts/build_book.py -->",
             "",
-            "# Ethica：元认识论与元伦理学",
+            "# Ethica：哲学为骨，学科为肉（元认识论与元伦理学）",
             "",
-            "本书不预设单一哲学立场，而是从日常直觉与最中立的逻辑结构出发，沿着思想史的关键转折一路往前追问，看清哪些想法无法共存，又有哪些认知系统与伦理体系在逻辑上各自成立。阅读正文不需要数学符号或编程基础；如果想核查某条推演的严密性，点开每节下方的折叠栏即可查看对应的 Lean 4 证明。",
+            "本书不预设单一哲学立场，而是从日常直觉与最中立的逻辑结构出发，以元认识论与元伦理学为骨架，自然生长出概率决策科学、博弈论与社会选择理论的具体定理。每节下方可按需展开对应的 Lean 4 证明。",
             "",
             "[分卷目录](README.md) · [English Complete Book](../en/FULL_BOOK.md) · [全体系蓝图与相容系统对照](../BLUEPRINT.md)",
             "",
@@ -344,9 +414,9 @@ def render_full_book(by_vol: Dict[str, List[Entry]], lang: str) -> str:
         out = [
             "<!-- AUTO-GENERATED by scripts/build_book.py -->",
             "",
-            "# Ethica: Meta-Epistemology and Meta-Ethics",
+            "# Ethica: Philosophy as Skeleton, Disciplines as Flesh",
             "",
-            "Rather than selling a preconceived philosophical camp, this book starts from everyday intuitions and minimal neutral structures, follows the turning points where naive assumptions break down, and maps out the distinct consistent epistemic and ethical systems that remain. No logic notation is needed to read the main prose; expand any collapsible block to inspect its Lean 4 proof.",
+            "Starting from everyday intuitions and neutral meta-structures, this book builds meta-epistemology and meta-ethics as its skeleton, then grows directly into decision theory, statistics, game theory, and social choice theory. Expand any collapsible block to inspect its Lean 4 proof.",
             "",
             "[Chapter Index](README.md) · [中文通读版](../zh/FULL_BOOK.md) · [System Blueprint](../BLUEPRINT.md)",
             "",
@@ -360,8 +430,7 @@ def render_full_book(by_vol: Dict[str, List[Entry]], lang: str) -> str:
         out.append("")
         out.append(intro_zh if lang == "zh" else intro_en)
         out.append("")
-        for e in by_vol.get(vid, []):
-            out.extend(render_entry_block(e, lang, rel_prefix="../.."))
+        out.extend(render_volume_body(vid, by_vol.get(vid, []), lang, rel_prefix="../.."))
         out.append("---")
         out.append("")
 
@@ -379,7 +448,7 @@ def render_book_index(entries: List[Entry], lang: str) -> str:
             "",
             "# Ethica（中文版）",
             "",
-            "> 本书不预先站队，而是沿着哲学史的追问一路推进，厘清逻辑上各自相容的认知系统与伦理体系。正文全部采用日常语言编写，每节下方可按需展开对应的 Lean 4 证明。",
+            "> 以元认识论与元伦理学为骨，延伸出决策科学、统计学、博弈论与社会选择理论的具体定理。每节下方可按需展开对应的 Lean 4 证明。",
             "",
             "**[一页通读全书](FULL_BOOK.md)** · [English Edition](../en/README.md) · [全体系蓝图与相容系统对照](../BLUEPRINT.md) · [返回首页](../../README.zh-CN.md)",
             "",
@@ -387,21 +456,34 @@ def render_book_index(entries: List[Entry], lang: str) -> str:
             "",
         ]
         for vid, fname, tzh, _, izh, _ in VOLUMES:
-            cnt = len(by_vol.get(vid, []))
-            lines.append(f"### [{tzh}]({fname})（{cnt} 节）")
+            ventries = by_vol.get(vid, [])
+            lines.append(f"### [{tzh}]({fname})（{len(ventries)} 节）")
             lines.append("")
             lines.append(izh)
             lines.append("")
-            for e in by_vol.get(vid, []):
-                lines.append(f"- **{e.id}** · [{e.title_zh}]({fname})")
-            lines.append("")
+            if vid in CHAPTERS:
+                by_ch: Dict[str, List[Entry]] = {}
+                for e in ventries:
+                    by_ch.setdefault(e.chapter, []).append(e)
+                for ch_id, ch_zh, _, _, _ in CHAPTERS[vid]:
+                    ch_entries = by_ch.get(ch_id, [])
+                    if not ch_entries:
+                        continue
+                    lines.append(f"**{ch_zh}**")
+                    for e in ch_entries:
+                        lines.append(f"- **{e.id}** · [{e.title_zh}]({fname})")
+                    lines.append("")
+            else:
+                for e in ventries:
+                    lines.append(f"- **{e.id}** · [{e.title_zh}]({fname})")
+                lines.append("")
     else:
         lines = [
             "<!-- AUTO-GENERATED by scripts/build_book.py -->",
             "",
             "# Ethica (English Edition)",
             "",
-            "> Starting from neutral structures and classic philosophical turning points, this book maps out the consistent epistemic and ethical systems that stand up to scrutiny. Every section is readable in plain prose, with collapsible Lean 4 proofs underneath.",
+            "> Philosophy as skeleton, extending into decision theory, statistics, game theory, and social choice. Expand any section's collapsible block to inspect its Lean 4 proof.",
             "",
             "**[Read the Complete Book on One Page](FULL_BOOK.md)** · [简体中文版](../zh/README.md) · [System Blueprint](../BLUEPRINT.md) · [Repository Home](../../README.md)",
             "",
@@ -409,14 +491,27 @@ def render_book_index(entries: List[Entry], lang: str) -> str:
             "",
         ]
         for vid, fname, _, ten, _, ien in VOLUMES:
-            cnt = len(by_vol.get(vid, []))
-            lines.append(f"### [{ten}]({fname}) ({cnt} sections)")
+            ventries = by_vol.get(vid, [])
+            lines.append(f"### [{ten}]({fname}) ({len(ventries)} sections)")
             lines.append("")
             lines.append(ien)
             lines.append("")
-            for e in by_vol.get(vid, []):
-                lines.append(f"- **{e.id}** · [{e.title_en}]({fname})")
-            lines.append("")
+            if vid in CHAPTERS:
+                by_ch = {}
+                for e in ventries:
+                    by_ch.setdefault(e.chapter, []).append(e)
+                for ch_id, _, ch_en, _, _ in CHAPTERS[vid]:
+                    ch_entries = by_ch.get(ch_id, [])
+                    if not ch_entries:
+                        continue
+                    lines.append(f"**{ch_en}**")
+                    for e in ch_entries:
+                        lines.append(f"- **{e.id}** · [{e.title_en}]({fname})")
+                    lines.append("")
+            else:
+                for e in ventries:
+                    lines.append(f"- **{e.id}** · [{e.title_en}]({fname})")
+                lines.append("")
     return "\n".join(lines)
 
 
@@ -425,27 +520,30 @@ def render_blueprint(entries: List[Entry]) -> str:
         "<!-- AUTO-GENERATED by scripts/build_book.py -->",
         "",
         "# System Dependency Blueprint & Consistent-System Map",
-        "# 全体系演进蓝图与相容系统对照表",
+        "# 全体系演进蓝图与学科延伸地图",
         "",
         "> Every node below is verified against Lean 4 (`lake env lean`).",
         "",
-        "## 1. Consistent System Classification Matrices",
+        "## 1. Architecture: Philosophy as Skeleton, Disciplines as Flesh",
         "",
-        "### Volume I: Stepwise Relaxation of Epistemic Assumptions (`S5 ⊂ Safety ⊂ Credence`)",
+        "### Volume I: Epistemology → Decision Science → Game Theory",
         "",
-        "| Layer | Ideal Assumption Relaxed | Strictly Contains | Substantive Theorems Derived |",
+        "| Chapter / Layer | Ideal Assumption Relaxed | Discipline Reached | Key Theorems Proved |",
         "| :--- | :--- | :--- | :--- |",
-        "| **Layer 1: Ideal S5 (`1.5`)** | Baseline (error-free partitions, binary knowledge) | — | **Everyone Knows ≠ Common Knowledge** (`1.5`) |",
-        "| **Layer 2: Fallibilist Safety (`1.6`)** | Relaxes **transitivity** (allows perceptual margins of error) | Embeds every S5 frame (`1.6`) | Veridicality without unconditional KK; cognitive humility |",
-        "| **Layer 3: Graded Credence (`1.7–1.10`)** | Relaxes **binary cutoffs** (introduces weighted credence) | Recovers binary certainty at credence = 1 (`1.7`) | **Cromwell's Rule** (`1.8`), **Order Invariance** (`1.9`), **Confirmation Boost** (`1.10`) |",
+        "| **Ch. 1 · Layer 1: Ideal S5 (`1.5`)** | Baseline (error-free binary partitions) | Modal Epistemic Logic | **Everyone Knows ≠ Common Knowledge** (`1.5`) |",
+        "| **Ch. 1 · Layer 2: Fallibilist Safety (`1.6`)** | Relaxes transitivity (allows sensory error) | Fallibilist Epistemology | S5 embeds into Safety (`1.6`) |",
+        "| **Ch. 1 · Layer 3: Bayesian Credence (`1.7–1.10`)** | Relaxes binary cutoffs (introduces weights) | Probability & Information Theory | **Cromwell's Rule** (`1.8`), **Order Invariance** (`1.9`), **Confirmation & Shannon Surprisal** (`1.10`) |",
+        "| **Ch. 2 · Decision Science (`1.11–1.13`)** | Relaxes free/noiseless observations | Decision Theory & Statistics | **Dutch Book** (`1.11`), **Base Rate Fallacy** (`1.12`), **Good's Value of Information** (`1.13`) |",
+        "| **Ch. 3 · Social Epistemology (`1.14–1.15`)** | Relaxes single-agent isolation | Game Theory & Behavioral Economics | **Aumann's Agreement Theorem** (`1.14`), **BHW Information Cascades** (`1.15`) |",
         "",
-        "### Meta-Ethical Families (Volume II)",
+        "### Volume II: Meta-Ethics → Consistent Families → Social Choice Theory",
         "",
-        "| Family | Normative Consistency | Total Comparability | Unbounded Substitutability | Floor / Quality Protection | Exact Logical Cost |",
+        "| Chapter / Family | Normative Consistency | Total Comparability | Unbounded Substitutability | Floor / Liberty | Key Result / Logical Cost |",
         "| :--- | :---: | :---: | :---: | :---: | :--- |",
-        "| **M-I: Consequentialism (`2.7`)** | Yes | Yes | Yes | No | Must accept Repugnant Conclusion & minority trade-offs |",
-        "| **M-II: Lexicographic Constraints (`2.8`)** | Yes | Tiered | No | Yes | Must accept sharp threshold cliffs; external thresholds |",
-        "| **M-III: Value Pluralism (`2.9`)** | Yes | No (Partial Order) | No | Dimension-wise | Must accept genuinely incomparable tragic choices |",
+        "| **Ch. 1 · M-I: Consequentialism (`2.7`)** | Yes | Yes | Yes | No | Accepts Repugnant Conclusion & minority trade-offs |",
+        "| **Ch. 1 · M-II: Lexicographic Constraints (`2.8`)** | Yes | Tiered | No | Yes | Threshold cliffs; external threshold specification |",
+        "| **Ch. 1 · M-III: Value Pluralism (`2.9`)** | Yes | No (Partial Order) | No | Dimension-wise | Admits incomparable tragic dilemmas |",
+        "| **Ch. 2 · Social Choice (`2.10–2.11`)** | Collective aggregation | Breaks under voting / rights | — | Minimal Liberty | **Condorcet Cycle** (`2.10`), **Sen's Paretian Liberal Paradox** (`2.11`) |",
         "",
         "## 2. Structural Dependency Graph (Mermaid)",
         "",
@@ -455,8 +553,8 @@ def render_blueprint(entries: List[Entry]) -> str:
 
     vol_names = {
         "0": 'subgraph VOL0["Vol. 0: Basic Concepts & Notation"]',
-        "I": 'subgraph VOL1["Vol. I: How Do We Come to Know?"]',
-        "II": 'subgraph VOL2["Vol. II: The Structure of Ethical Systems"]',
+        "I": 'subgraph VOL1["Vol. I: Epistemology -> Decision Science -> Game Theory"]',
+        "II": 'subgraph VOL2["Vol. II: Meta-Ethics -> Social Choice Theory"]',
         "III": 'subgraph VOL3["Vol. III: Neutral Synthesis"]',
     }
     by_vol: Dict[str, List[Entry]] = {}

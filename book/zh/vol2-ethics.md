@@ -2,11 +2,15 @@
 
 # 第二卷：道德判断的结构与分歧
 
-不预先替任何伦理学派站队。从“事实能否推出应当”出发，考察道德排序背后的四条基本分歧，顺着几个经典思想实验看清哪些愿望彼此冲突，最终呈现出三类各自逻辑自洽的伦理体系——后果主义、词典序约束与价值多元论——以及选择每一种体系必须承担的代价。
+以元伦理学为骨架，延伸至社会选择理论与福利经济学。第一章从事实与规范边界出发，通过经典悖论呈现出三类各自逻辑自洽的伦理体系及其代价；第二章走进多人社会决策，证出孔多塞投票循环与阿马蒂亚·森的自由主义悖论。
 
 ---
 
-## 2.1 · 事实本身，能推出“应当”吗？
+## 第一章 · 元伦理学基础：事实边界、公理冲突与三大自洽体系
+
+从休谟的事实与规范界限出发，拆解道德排序背后的四条基本分歧，经齐硕姆、帕菲特与康德检验后，刻画出后果主义、词典序约束与价值多元论三类逻辑自洽的伦理体系及其各自代价。
+
+### 2.1 · 事实本身，能推出“应当”吗？
 
 > **只陈述世界实际上处于什么状态，在逻辑上无法推出任何非平凡的道德规范；任何伦理体系都必须独立引入自己的评价结构。**
 
@@ -34,7 +38,7 @@ theorem fact_value_separation {W : Type u}
 ```
 </details>
 
-## 2.2 · 道德排序背后的四条基本分歧
+### 2.2 · 道德排序背后的四条基本分歧
 
 > **不预设功利主义、义务论或多元论，而是把任何道德排序拆成四个可以独立考察的结构特征：一致性、完备可比性、可替代性与底线约束。**
 
@@ -63,7 +67,7 @@ def IsNormativelyConsistent {α : Type u} (Better : α → α → Prop) : Prop :
 ```
 </details>
 
-## 2.3 · 爽约的邻居：当人犯错之后，规则该怎么办？
+### 2.3 · 爽约的邻居：当人犯错之后，规则该怎么办？
 
 > **只区分“应当”与“禁止”的单层道义逻辑，在面对“已经违背了首要义务，接下来该怎么补救”这一常识场景时会直接推出矛盾；因此能够处理补救义务的规范系统，底层必须具备偏好排序结构。**
 
@@ -103,7 +107,7 @@ theorem sdl_excluded_for_remedial_duty :
 ```
 </details>
 
-## 2.4 · 算总分的困境：数量能永远压过质量吗？
+### 2.4 · 算总分的困境：数量能永远压过质量吗？
 
 > **在任何伦理排序中，不可能同时既允许用足够多的微弱正福利替代任意高福利，又拒绝让海量勉强存活的人群胜过繁荣群体——这两个愿望合在一起必然导出矛盾。**
 
@@ -142,7 +146,7 @@ theorem unbounded_substitution_excludes_flourishing_guard
 ```
 </details>
 
-## 2.5 · 算平均分的困境：改算均值为什么还是不对劲？
+### 2.5 · 算平均分的困境：改算均值为什么还是不对劲？
 
 > **如果为了避开总福利的厌恶结论而改按“人均福利”排名，系统会立刻与两条常识直觉冲突：增加一个非常幸福的人反而让世界变差，而增加一个受苦的人反而让世界变好。**
 
@@ -171,7 +175,7 @@ theorem average_aggregation_excludes_positive_addition :
 ```
 </details>
 
-## 2.6 · 撒谎借钱的测试：当一条规则被所有人遵守时
+### 2.6 · 撒谎借钱的测试：当一条规则被所有人遵守时
 
 > **如果一条行动准则之所以能达成目的，全靠别人遵守相反的规则（例如靠大家信任承诺来撒谎借钱），那么把它普遍化为全体法则时，它会在逻辑上自我瓦解。**
 
@@ -198,7 +202,7 @@ theorem universalizability_excludes_self_defeating_maxim :
 ```
 </details>
 
-## 2.7 · 第一种自洽体系：以总结果为尺度的后果主义
+### 2.7 · 第一种自洽体系：以总结果为尺度的后果主义
 
 > **如果选择保留“完备可比性”和“无限可替代性”（把所有人的福利统一折算加总），可以得到一套完全逻辑自洽的伦理系统——但它逻辑上必然要承担接受厌恶结论与允许牺牲少数人的代价。**
 
@@ -243,7 +247,7 @@ theorem system_consequentialist_consistent :
 ```
 </details>
 
-## 2.8 · 第二种自洽体系：以底线和门槛为先的约束伦理
+### 2.8 · 第二种自洽体系：以底线和门槛为先的约束伦理
 
 > **如果选择关闭“无限可替代性”开关，把个体底线和生命繁荣设为优先于总量计算的词典式约束，同样可以得到一套完全相容的系统——其必然代价是放弃跨门槛的连续折算。**
 
@@ -321,7 +325,7 @@ theorem system_constraint_lexicographic_consistent (S : ThresholdSpec) (hF : 1 <
 ```
 </details>
 
-## 2.9 · 第三种自洽体系：承认不同价值无法通约的多元论
+### 2.9 · 第三种自洽体系：承认不同价值无法通约的多元论
 
 > **如果认为自由、公平与福利等不同价值根本无法按固定比例折算，也不存在统一的词典先后顺序，便可以通过“放弃完备可比性”得到第三类相容系统——其必然代价是承认某些价值冲突在纯排序里没有唯一最优解。**
 
@@ -362,6 +366,101 @@ theorem system_value_pluralism_consistent :
     · simp [a, b] at h2
     · simp [a, b] at h1
     · simp [a, b] at hEq
+```
+</details>
+
+## 第二章 · 走向社会选择与福利经济学：投票循环与自由效率冲突
+
+从个体伦理排序走向多人集体决策，吸收社会选择理论的两座丰碑：孔多塞多数决投票循环（阿罗不可能定理的起点）与阿马蒂亚·森的帕累托自由主义不可能定理。
+
+### 2.10 · 孔多塞投票悖论（社会选择理论）：为什么理性个体的多数决会产生循环？
+
+> **即使每一位选民的个人偏好都严格满足一致性与传递性，使用简单多数决把三人的偏好聚合成群体选择时，仍可能产生 A 胜 B、B 胜 C、C 又胜 A 的死循环。**
+
+前面两章讨论的是单套评价排序的内部结构；一旦走进现实多人社会，核心问题立刻变成：**当每个公民各有自己合理且自洽的偏好排序，怎样把它们汇总成一个“集体决定”？**
+
+1785 年，法国数学家兼哲学家孔多塞发现了社会选择理论的第一个惊人裂缝。假设三位完全理性的选民对三个方案 $A, B, C$ 有如下严格传递的排序：
+- 选民 1：$A > B > C$
+- 选民 2：$B > C > A$
+- 选民 3：$C > A > B$
+
+如果采用最符合直觉的民主规则——两两对比、少数服从多数：
+- $A$ 对 $B$：选民 1 和 3 支持 $A$（2 票对 1 票），集体判定 **$A$ 胜 $B$**；
+- $B$ 对 $C$：选民 1 和 2 支持 $B$（2 票对 1 票），集体判定 **$B$ 胜 $C$**；
+- $C$ 对 $A$：选民 2 和 3 支持 $C$（2 票对 1 票），集体判定 **$C$ 胜 $A$**！
+
+每个选民个体都完全理性、绝不循环，可多数决聚合出的集体意志竟然成了 $A > B > C > A$ 的闭环，直接违背传递性！这也是二十世纪肯尼斯·阿罗（Kenneth Arrow）证明**阿罗不可能定理**的直接起点：不存在任何完美的投票规则，能同时满足非独裁、帕累托效率、无关选项独立与集体传递性——正因如此，现实民主制度中的议程设置权（谁先和谁投票）才拥有如此巨大的隐性权力。
+
+<details>
+<summary>查看形式化陈述与 Lean 4 证明（内在张力）</summary>
+
+- **形式化陈述**：在三选民三候选人模型中，证明每位选民的偏好均严格传递，而多数决社会排序 `majorityBeats` 同时满足 `majorityBeats A B ∧ majorityBeats B C ∧ majorityBeats C A`，从而严格违背传递性（`¬ IsOrderTransitive majorityBeats`）。
+- **Lean 标识符**：`Ethica.MetaEthics.condorcet_voting_paradox`
+- **逻辑前置依赖**：`2.2`, `2.9`
+- **公理依赖**：纯构造性证明（不依赖经典公理）
+- **源码位置**：[`Ethica/MetaEthics/SocialChoice.lean#L41`](../../Ethica/MetaEthics/SocialChoice.lean#L41)
+
+```lean
+theorem condorcet_voting_paradox :
+    majorityBeats .A .B ∧
+    majorityBeats .B .C ∧
+    majorityBeats .C .A ∧
+    ¬ IsOrderTransitive majorityBeats := by
+  have hAB : majorityBeats .A .B := by unfold majorityBeats; decide
+  have hBC : majorityBeats .B .C := by unfold majorityBeats; decide
+  have hCA : majorityBeats .C .A := by unfold majorityBeats; decide
+  have hNotAC : ¬ majorityBeats .A .C := by unfold majorityBeats; decide
+  refine ⟨hAB, hBC, hCA, ?_⟩
+  intro hTrans
+  exact hNotAC (hTrans .A .B .C hAB hBC)
+```
+</details>
+
+### 2.11 · 森的自由主义悖论（福利经济学）：为什么“全体一致同意”与“最小个人自由”无法共存？
+
+> **诺贝尔经济学奖得主阿马蒂亚·森证明：只要社会选择同时尊重“全体一致同意（弱帕累托）”和“每人至少有一件私事自己做主（最小自由）”，就会存在某些偏好分布，使得社会根本找不到任何一个不被打败的最优方案。**
+
+1970 年，阿马蒂亚·森（Amartya Sen，1998 年诺贝尔经济学奖得主）用一页多纸，证出了现代政治哲学与福利经济学中最具冲击力的定理之一——**帕累托自由主义的不可能性**。
+
+它不需要复杂的多数投票，只用到两条看起来弱到极致、几乎人人都愿意同时接受的原则：
+1. **弱帕累托原则（一致同意）**：如果社会里的**每一个人**都认为方案 $x$ 比 $y$ 好，社会就应该认为 $x$ 比 $y$ 好；
+2. **最小自由原则**：社会里的每个人，至少在**仅仅涉及自己的一件私事**上拥有决定权。
+
+森构造了一个只有两个人和一本书的绝妙故事：社会里有一本争议小说，有三个可能状态——**都不读**、**保守派甲读**、**自由派乙读**。
+- 保守派甲的偏好：**都不读 $>$ 甲读 $>$ 乙读**（最好没人读；如果非得有人读，宁可自己硬着头皮读，也不想让本就爱胡思乱想的乙读）；
+- 自由派乙的偏好：**甲读 $>$ 乙读 $>$ 都不读**（最想看到古板的甲去读这本书开开眼；其次是自己读；最差是没人读）。
+
+现在把两条温和原则同时打开，看看会发生什么：
+- 按**最小自由**，甲有权决定自己读不读，于是社会必须判定：**都不读 $>$ 甲读**；
+- 按**最小自由**，乙有权决定自己读不读，于是社会必须判定：**乙读 $>$ 都不读**；
+- 按**弱帕累托**，你会惊奇地发现甲和乙在“甲读 vs 乙读”上竟然**完全一致**（两人都认为甲读比乙读好！），于是社会必须判定：**甲读 $>$ 乙读**。
+
+三条合在一起，瞬间锁成一个死环：**甲读 $>$ 乙读 $>$ 都不读 $>$ 甲读**——三个状态里，**每一个都被另一个严格打败**，社会根本选不出任何一个不被否决的方案！
+
+森的定理深刻揭示了自由主义与福利经济学的底层裂痕：**哪怕只是最微弱的个人自由权利，与最温和的帕累托效率（全体一致同意）之间，也存在无法在逻辑上彻底消解的张力。** 现实社会必须在二者之间做出明确的制度权衡——这也与第二卷前面展示的“后果效率 vs 权利约束”的元伦理分叉遥相呼应。
+
+<details>
+<summary>查看形式化陈述与 Lean 4 证明（内在张力）</summary>
+
+- **形式化陈述**：证明在三状态读书模型 `BookState` 上，`SatisfiesWeakPareto SocialBetter`、`SatisfiesMinimalLiberty SocialBetter` 与 `HasSociallyBestState SocialBetter`（存在不被严格打败的社会最优状态）三者联合不一致，必然导出 `False`。
+- **Lean 标识符**：`Ethica.MetaEthics.sen_paretian_liberal_impossibility`
+- **逻辑前置依赖**：`2.2`, `2.10`
+- **公理依赖**：纯构造性证明（不依赖经典公理）
+- **源码位置**：[`Ethica/MetaEthics/SocialChoice.lean#L133`](../../Ethica/MetaEthics/SocialChoice.lean#L133)
+
+```lean
+theorem sen_paretian_liberal_impossibility (SocialBetter : BookState → BookState → Prop) :
+    JointlyInconsistent
+      (SatisfiesWeakPareto SocialBetter ∧
+       SatisfiesMinimalLiberty SocialBetter ∧
+       HasSociallyBestState SocialBetter) := by
+  rintro ⟨hPareto, ⟨hNoneOverA, hBOverNone⟩, ⟨best, hBest⟩⟩
+  have hAOverB : SocialBetter .aReads .bReads :=
+    hPareto .aReads .bReads (by decide) (by decide)
+  cases best with
+  | none   => exact hBest .bReads hBOverNone
+  | aReads => exact hBest .none hNoneOverA
+  | bReads => exact hBest .aReads hAOverB
 ```
 </details>
 

@@ -2,7 +2,7 @@
 
 # Ethica (English Edition)
 
-> Starting from neutral structures and classic philosophical turning points, this book maps out the consistent epistemic and ethical systems that stand up to scrutiny. Every section is readable in plain prose, with collapsible Lean 4 proofs underneath.
+> Philosophy as skeleton, extending into decision theory, statistics, game theory, and social choice. Expand any section's collapsible block to inspect its Lean 4 proof.
 
 **[Read the Complete Book on One Page](FULL_BOOK.md)** · [简体中文版](../zh/README.md) · [System Blueprint](../BLUEPRINT.md) · [Repository Home](../../README.md)
 
@@ -17,10 +17,11 @@ Before entering the main discussion, four short sections introduce the basic too
 - **0.3** · [What Is "Transitivity"—and Why Do Human Senses Break It?](vol0-foundations.md)
 - **0.4** · ["Holding Across All Relevant Scenarios" vs. "Existing as a Possibility"](vol0-foundations.md)
 
-### [Volume I: How Do We Come to Know?](vol1-epistemology.md) (10 sections)
+### [Volume I: How Do We Come to Know?](vol1-epistemology.md) (15 sections)
 
-Starting from bare belief and tracing why Plato's two-thousand-year JTB broke on a stopped clock—forcing the turn to modal logic—we then relax ideal assumptions one layer at a time (Ideal S5 ⊂ Fallibilist Safety ⊂ Graded Credence) and derive four substantive laws: Everyone Knows ≠ Common Knowledge, Cromwell's Rule, Order Invariance, and Confirmation of Risky Predictions.
+Philosophy of knowledge as skeleton, extending into decision theory, statistics, and game theory. Chapter 1 progresses from belief and JTB to Bayesian credence; Chapter 2 brings in real stakes, noisy signals, and Value of Information; Chapter 3 enters multi-agent game theory with Aumann's Agreement Theorem and Information Cascades.
 
+**Chapter 1 · Foundations: From Naive Belief to Bayesian Credence**
 - **1.1** · [Does Believing Something Mean Knowing It?](vol1-epistemology.md)
 - **1.2** · [What If You Believe It—and Happen to Be Right?](vol1-epistemology.md)
 - **1.3** · [A Two-Thousand-Year Definition, a Stopped Clock, and the Turn to Modal Logic](vol1-epistemology.md)
@@ -32,10 +33,20 @@ Starting from bare belief and tracing why Plato's two-thousand-year JTB broke on
 - **1.9** · [Theorem 2 (Order Invariance): Sequential Updating Equals Joint Updating](vol1-epistemology.md)
 - **1.10** · [Theorem 3 (Confirmation Boost & Information Theory): Rarer Predictions Carry More Information](vol1-epistemology.md)
 
-### [Volume II: The Structure of Ethical Systems](vol2-ethics.md) (9 sections)
+**Chapter 2 · Decision Science & Statistics: Dutch Books, Noisy Signals & Value of Information**
+- **1.11** · [The Dutch Book Theorem: Why Credence Must Obey Probability Axioms](vol1-epistemology.md)
+- **1.12** · [Noisy Signals and the Base Rate Fallacy: Why a 99% Accurate Positive Test Can Still Mean Under 10% Risk](vol1-epistemology.md)
+- **1.13** · [Good's Value of Information Theorem: Free Information Never Hurts Expected Utility](vol1-epistemology.md)
 
-Without endorsing any single ethical camp, we begin with the fact-value boundary, examine the four structural axes behind ethical disagreement, follow classic thought experiments where naive intuitions collide, and map three consistent ethical families—Consequentialism, Constraint Ethics, and Value Pluralism—along with each family's logical trade-off.
+**Chapter 3 · Game Theory & Social Epistemology: Agreement & Information Cascades**
+- **1.14** · [Aumann's Agreement Theorem: Rational Agents With a Common Prior Cannot Agree to Disagree](vol1-epistemology.md)
+- **1.15** · [Information Cascades: Why Completely Rational Individuals Can Herd Into Collective Error](vol1-epistemology.md)
 
+### [Volume II: The Structure of Ethical Systems](vol2-ethics.md) (11 sections)
+
+Meta-ethics as skeleton, extending into Social Choice Theory and Welfare Economics. Chapter 1 maps three consistent ethical families and their logical costs; Chapter 2 moves to collective decision-making with Condorcet's voting cycle and Amartya Sen's Impossibility of a Paretian Liberal.
+
+**Chapter 1 · Meta-Ethical Foundations: Fact–Value Boundary & Consistent Families**
 - **2.1** · [Can Facts Alone Ever Entail an "Ought"?](vol2-ethics.md)
 - **2.2** · [Four Structural Axes Behind Ethical Disagreement](vol2-ethics.md)
 - **2.3** · [The Broken Promise: How Should Norms Work After a Mistake?](vol2-ethics.md)
@@ -45,6 +56,10 @@ Without endorsing any single ethical camp, we begin with the fact-value boundary
 - **2.7** · [System M-I: Consequentialist Aggregation (and Its Logical Cost)](vol2-ethics.md)
 - **2.8** · [System M-II: Constraint & Lexicographic Ethics (and Its Logical Cost)](vol2-ethics.md)
 - **2.9** · [System M-III: Value Pluralism & Partial Orders (and Its Logical Cost)](vol2-ethics.md)
+
+**Chapter 2 · Social Choice & Welfare Economics: Majority Cycles & Sen's Paradox**
+- **2.10** · [Condorcet's Voting Paradox: Why Rational Voters Produce Collective Majority Cycles](vol2-ethics.md)
+- **2.11** · [Sen's Impossibility of a Paretian Liberal: Why Unanimity Collides With Minimal Liberty](vol2-ethics.md)
 
 ### [Volume III: When Bounded Knowledge Meets Ethical Choice](vol3-epistemic-ethics.md) (3 sections)
 
