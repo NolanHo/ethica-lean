@@ -184,7 +184,9 @@ theorem s5_embeds_into_fallibilist_safety :
 
 Relaxing the binary all-or-nothing assumption introduces weights $W(w)$ over states, defining the credence of an event $E$ as $P(E) = W(E) / W(\Omega)$. When new evidence $H$ arrives, states contradicting $H$ are zeroed out and the rest are renormalized—giving Bayes' rule:
 
-$$P(E \mid H) = \frac{P(E \cap H)}{P(H)} = \frac{P(H \mid E)\, P(E)}{P(H)}$$
+$$
+P(E \mid H) = \frac{P(E \cap H)}{P(H)} = \frac{P(H \mid E)\, P(E)}{P(H)}
+$$
 
 Again, this strictly generalizes earlier layers: whenever a proposition holds across every positively weighted state (binary `Box` certainty), its event weight equals the full total weight, recovering $P(E) = 1$ as the boundary case.
 
@@ -213,15 +215,17 @@ theorem binary_certainty_is_credence_one {W : Type u} (C : CredenceSpace W) (E :
 ```
 </details>
 
-## 1.8 · Theorem 1 (Cromwell's Rule): Why $0$ and $1$ Are Absorbing States in Bayesian Updating
+## 1.8 · Theorem 1 (Cromwell's Rule): Why 0 and 1 Are Absorbing States in Bayesian Updating
 
-> **Because the prior $P(E)$ enters Bayes' rule multiplicatively, both $P(E) = 0$ (dogmatic denial) and $P(E) = 1$ (dogmatic certainty) act as absorbing states that no subsequent evidence can ever revise.**
+> Because the prior $P(E)$ enters Bayes' rule multiplicatively, both $P(E) = 0$ (dogmatic denial) and $P(E) = 1$ (dogmatic certainty) act as absorbing states that no subsequent evidence can ever revise.
 
 Look directly at Bayes' rule:
 
-$$P(E \mid H) = \frac{P(H \mid E)}{P(H)} \cdot P(E)$$
+$$
+P(E \mid H) = \frac{P(H \mid E)}{P(H)} \cdot P(E)
+$$
 
-All evidential force sits inside the likelihood ratio $P(H \mid E) / P(H)$, which multiplies the prior $P(E)$. Consequently, both endpoints of $[0, 1]$ become **absorbing states**:
+All evidential force sits inside the likelihood ratio $P(H \mid E) / P(H)$, which multiplies the prior $P(E)$. Consequently, both endpoints of $[0, 1]$ become absorbing states:
 - If $P(E) = 0$, even a million-fold likelihood ratio leaves $P(E \mid H) = 0$.
 - Symmetrically, if $P(E) = 1$, then $P(\neg E) = 0$, so every compatible observation leaves $P(E \mid H) = 1$.
 
@@ -234,7 +238,7 @@ Cromwell's Rule therefore draws a sharp epistemic discipline: reserve $0$ and $1
 - **Lean Identifier**：`Ethica.Epistemology.cromwell_zero_prior_dogmatism`
 - **Logical Dependencies**：`1.7`
 - **Axiom Dependencies**：Depends on Lean axioms: `propext`, `Classical.choice`, `Quot.sound`
-- **Source**：[`Ethica/Epistemology/Dialectics.lean#L415`](../../Ethica/Epistemology/Dialectics.lean#L415)
+- **Source**：[`Ethica/Epistemology/Dialectics.lean#L421`](../../Ethica/Epistemology/Dialectics.lean#L421)
 
 ```lean
 theorem cromwell_zero_prior_dogmatism {W : Type u} (C : CredenceSpace W) (H : W → Bool) :
@@ -265,11 +269,13 @@ theorem cromwell_zero_prior_dogmatism {W : Type u} (C : CredenceSpace W) (H : W 
 
 ## 1.9 · Theorem 2 (Order Invariance): Sequential Updating Equals Joint Updating
 
-> **Under Bayesian conditioning, updating on $H_1$ then $H_2$, on $H_2$ then $H_1$, or jointly on $H_1 \cap H_2$ all produce the exact same posterior distribution—rational belief is path-independent.**
+> Under Bayesian conditioning, updating on $H_1$ then $H_2$, on $H_2$ then $H_1$, or jointly on $H_1 \cap H_2$ all produce the exact same posterior distribution—rational belief is path-independent.
 
 Writing out two consecutive Bayesian updates reveals **path independence**:
 
-$$P_1(E \mid H_2) = \frac{P(E \cap H_1 \cap H_2) / P(H_1)}{P(H_1 \cap H_2) / P(H_1)} = P(E \mid H_1 \cap H_2)$$
+$$
+P_1(E \mid H_2) = \frac{P(E \cap H_1 \cap H_2) / P(H_1)}{P(H_1 \cap H_2) / P(H_1)} = P(E \mid H_1 \cap H_2)
+$$
 
 The intermediate normalizer $P(H_1)$ cancels out completely. Two deep consequences follow together:
 1. **Sequential = Joint updating**: the current posterior is a sufficient statistic compressing all prior evidence without loss.
@@ -282,7 +288,7 @@ The intermediate normalizer $P(H_1)$ cancels out completely. Two deep consequenc
 - **Lean Identifier**：`Ethica.Epistemology.bayesian_order_invariance`
 - **Logical Dependencies**：`1.7`
 - **Axiom Dependencies**：Depends on Lean axioms: `propext`, `Quot.sound`
-- **Source**：[`Ethica/Epistemology/Dialectics.lean#L474`](../../Ethica/Epistemology/Dialectics.lean#L474)
+- **Source**：[`Ethica/Epistemology/Dialectics.lean#L484`](../../Ethica/Epistemology/Dialectics.lean#L484)
 
 ```lean
 theorem bayesian_order_invariance {W : Type u} (C : CredenceSpace W) (H1 H2 : W → Bool) :
@@ -304,17 +310,21 @@ theorem bayesian_order_invariance {W : Type u} (C : CredenceSpace W) (H1 H2 : W 
 
 ## 1.10 · Theorem 3 (Confirmation Boost & Information Theory): Rarer Predictions Carry More Information
 
-> **When a hypothesis $E$ entails prediction $H$, observing $H$ multiplies credence by $1 / P(H)$—which on a logarithmic scale equals Shannon's self-information (surprisal) $I(H) = -\log_2 P(H)$.**
+> When a hypothesis $E$ entails prediction $H$, observing $H$ multiplies credence by $1 / P(H)$—which on a logarithmic scale equals Shannon's self-information (surprisal) $I(H) = -\log_2 P(H)$.
 
-If hypothesis $E$ entails prediction $H$, then $P(H \mid E) = 1$, and Bayes' rule simplifies dramatically:
+If hypothesis $E$ entails prediction $H$, then $P(H \mid E) = 1$, and Bayes' rule simplifies directly:
 
-$$P(E \mid H) = \frac{1}{P(H)} \cdot P(E)$$
+$$
+P(E \mid H) = \frac{1}{P(H)} \cdot P(E)
+$$
 
-Taking base-2 logarithms connects confirmation theory directly to **Shannon information theory**:
+Taking base-2 logarithms connects confirmation theory directly to Shannon information theory:
 
-$$\log_2 P(E \mid H) - \log_2 P(E) = -\log_2 P(H) = I(H)$$
+$$
+\log_2 P(E \mid H) - \log_2 P(E) = -\log_2 P(H) = I(H)
+$$
 
-The log-credence gain equals Shannon's **self-information (surprisal)** $I(H)$ of the observation! Safe, trivial predictions ($P(H) \approx 1$, $I(H) \approx 0$ bits) barely budge confidence, while bold, risky predictions ($P(H) \ll 1$, high $I(H)$) deliver massive confirmation when observed. Lean proves both strict confirmation ($P(E \mid H) > P(E)$) and the comparative monotonicity law: if $H_1$ is strictly rarer than $H_2$, then $P(E \mid H_1) > P(E \mid H_2)$.
+The log-credence gain equals Shannon's self-information (surprisal) $I(H)$ of the observation. Safe, trivial predictions ( $P(H) \approx 1$, $I(H) \approx 0$ bits) barely budge confidence, while bold, risky predictions ( $P(H) \ll 1$, high $I(H)$ ) deliver massive confirmation when observed. Lean proves both strict confirmation ( $P(E \mid H) > P(E)$ ) and comparative information monotonicity: if $H_1$ is strictly rarer than $H_2$, then $P(E \mid H_1) > P(E \mid H_2)$.
 
 <details>
 <summary>Inspect formal statement & Lean 4 proof (Theorem / Consistent System)</summary>
@@ -323,7 +333,7 @@ The log-credence gain equals Shannon's **self-information (surprisal)** $I(H)$ o
 - **Lean Identifier**：`Ethica.Epistemology.bayesian_confirmation_boost`
 - **Logical Dependencies**：`1.7`, `1.8`
 - **Axiom Dependencies**：Depends on Lean axioms: `propext`
-- **Source**：[`Ethica/Epistemology/Dialectics.lean#L524`](../../Ethica/Epistemology/Dialectics.lean#L524)
+- **Source**：[`Ethica/Epistemology/Dialectics.lean#L538`](../../Ethica/Epistemology/Dialectics.lean#L538)
 
 ```lean
 theorem bayesian_confirmation_boost {W : Type u} (C : CredenceSpace W) (E H1 H2 : W → Bool)

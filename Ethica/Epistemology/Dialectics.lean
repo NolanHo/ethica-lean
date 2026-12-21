@@ -378,13 +378,17 @@ thesis_en: Relaxing the all-or-nothing binary cutoff into numerical weights yiel
 prose_zh: |
   走到第二层，我们已经能处理感官误差了，但仍然有一个过于理想化的假设：认为一个命题要么“知道”，要么“不知道”，非黑即白。
 
-  现在再放松这最后一道二元限制，正式引入概率数学：给每个可能状态 $w$ 赋予一个非负权重 $W(w)$，一个命题 $E$ 的**置信度（概率）**定义为所有使 $E$ 成立的状态权重之和占总权重的比例：
+  现在再放松这最后一道二元限制，正式引入概率数学：给每个可能状态 $w$ 赋予一个非负权重 $W(w)$，一个命题 $E$ 的置信度（概率）定义为所有使 $E$ 成立的状态权重之和占总权重的比例：
 
-  $$P(E) = \frac{W(E)}{W(\Omega)}$$
+  $$
+  P(E) = \frac{W(E)}{W(\Omega)}
+  $$
 
-  当获得新证据 $H$ 时，把所有与 $H$ 矛盾的状态权重清零，在剩下的状态中按原比例重新归一化，这就是**贝叶斯条件更新**：
+  当获得新证据 $H$ 时，把所有与 $H$ 矛盾的状态权重清零，在剩下的状态中按原比例重新归一化，这就是贝叶斯条件更新：
 
-  $$P(E \mid H) = \frac{P(E \cap H)}{P(H)} = \frac{P(H \mid E)\, P(E)}{P(H)}$$
+  $$
+  P(E \mid H) = \frac{P(E \cap H)}{P(H)} = \frac{P(H \mid E)\, P(E)}{P(H)}
+  $$
 
   同样地，这不是抛弃前面的二元逻辑，而是向上兼容的扩展：如果一个命题在所有正权重状态里都为真（即前面 `Box` 意义下的确知），它的事件权重就精确等于总权重，对应 $P(E) = 1$。二元知识，只是连续置信区间 $[0, 1]$ 右端点上的一个特例。
 
@@ -392,7 +396,9 @@ prose_zh: |
 prose_en: |
   Relaxing the binary all-or-nothing assumption introduces weights $W(w)$ over states, defining the credence of an event $E$ as $P(E) = W(E) / W(\Omega)$. When new evidence $H$ arrives, states contradicting $H$ are zeroed out and the rest are renormalized—giving Bayes' rule:
 
-  $$P(E \mid H) = \frac{P(E \cap H)}{P(H)} = \frac{P(H \mid E)\, P(E)}{P(H)}$$
+  $$
+  P(E \mid H) = \frac{P(E \cap H)}{P(H)} = \frac{P(H \mid E)\, P(E)}{P(H)}
+  $$
 
   Again, this strictly generalizes earlier layers: whenever a proposition holds across every positively weighted state (binary `Box` certainty), its event weight equals the full total weight, recovering $P(E) = 1$ as the boundary case.
 formal_zh: 证明嵌套还原定理：对任意有限权重空间 `C` 与事件 `E`，若对所有 `w ∈ C.states`，只要 `C.weight w > 0` 必有 `E w = true`（二元确知），则 `eventWeight C E = totalWeight C`（置信度为 1），且一般情形下恒满足互补律 `eventWeight C E + eventWeight C (¬E) = totalWeight C`。
@@ -419,26 +425,30 @@ kind: theorem
 volume: I
 lean_name: Ethica.Epistemology.cromwell_zero_prior_dogmatism
 depends: [1.7]
-title_zh: 推论一（克伦威尔法则）：贝叶斯更新里的两个吸收态——$0$ 与 $1$
-title_en: Theorem 1 (Cromwell's Rule): Why $0$ and $1$ Are Absorbing States in Bayesian Updating
-thesis_zh: 在贝叶斯公式里，先验概率 $P(E)$ 以乘子形式直接出现在分子中；因此 $0$（绝对否定）与 $1$（绝对确信）构成了两个无法逃脱的吸收态——一旦落入其中，任何后续证据都再也无法修正你的判断。
+title_zh: 推论一（克伦威尔法则）：贝叶斯更新里的两个吸收态——0 与 1
+title_en: Theorem 1 (Cromwell's Rule): Why 0 and 1 Are Absorbing States in Bayesian Updating
+thesis_zh: 在贝叶斯公式里，先验概率 $P(E)$ 以乘子形式直接出现在分子中；因此 0（绝对否定）与 1（绝对确信）构成了两个无法逃脱的吸收态——一旦落入其中，任何后续证据都再也无法修正你的判断。
 thesis_en: Because the prior $P(E)$ enters Bayes' rule multiplicatively, both $P(E) = 0$ (dogmatic denial) and $P(E) = 1$ (dogmatic certainty) act as absorbing states that no subsequent evidence can ever revise.
 prose_zh: |
   十七世纪英国的克伦威尔曾给苏格兰长老会写过一句名言：“我恳求你们想一想，你们或许有可能弄错了。”把这句话放进贝叶斯公式，它的数学结构一眼就能看穿：
 
-  $$P(E \mid H) = \frac{P(H \mid E)}{P(H)} \cdot P(E)$$
+  $$
+  P(E \mid H) = \frac{P(H \mid E)}{P(H)} \cdot P(E)
+  $$
 
-  注意右边的乘子结构——证据 $H$ 对假说 $E$ 的全部支持力度，都体现在似然比 $\dfrac{P(H \mid E)}{P(H)}$ 上，但它最终必须**乘以先验 $P(E)$**。由此立刻产生两个对称的“吸收态（Absorbing States）”：
-  - **绝对否定（$P(E) = 0$）**：哪怕新证据把似然比放大了一百万倍，$10^6 \times 0$ 依然等于 $0$。只要一开始把某个可能状态武断地设为 $0$，此后无论证据多强、更新多少轮，它的后验概率永远停在 $0$。
-  - **绝对盲信（$P(E) = 1$）**：说一件事概率为 $1$，等价于说它的反面 $\neg E$ 概率为 $0$。因此，只要不出现把总权重彻底归零的逻辑崩溃，任意相容证据更新后，$P(E \mid H)$ 依然恒等于 $1$——任何反常迹象都无法松动它。
+  注意右边的乘子结构：证据 $H$ 对假说 $E$ 的全部支持力度，都体现在似然比 $P(H \mid E) / P(H)$ 上，但它最终必须乘以先验 $P(E)$。由此立刻产生两个对称的“吸收态（Absorbing States）”：
+  - 绝对否定（ $P(E) = 0$ ）：哪怕新证据把似然比放大了一百万倍，$10^6 \times 0$ 依然等于 $0$。只要一开始把某个可能状态武断地设为 $0$，此后无论证据多强、更新多少轮，它的后验概率永远停在 $0$。
+  - 绝对盲信（ $P(E) = 1$ ）：说一件事概率为 $1$，等价于说它的反面 $\neg E$ 概率为 $0$。因此，只要不出现把总权重彻底归零的逻辑崩溃，任意相容证据更新后，$P(E \mid H)$ 依然恒等于 $1$——任何反常迹象都无法松动它。
 
-  这就是克伦威尔法则的真正分量：在认知动力学上，$0$ 和 $1$ 是**永久关闭学习通道的死点**。除了逻辑上已经自相矛盾的命题（必须给 $0$）和逻辑永真式（必须给 $1$），对一切经验世界里的可能性，理性主体都应当把先验严格保留在开区间 $(0, 1)$ 之内，为未来的纠错留出余地。
+  这就是克伦威尔法则的真正分量：在认知动力学上，$0$ 和 $1$ 是永久关闭学习通道的死点。除了逻辑上已经自相矛盾的命题（必须给 $0$）和逻辑永真式（必须给 $1$），对一切经验世界里的可能性，理性主体都应当把先验严格保留在开区间 $(0, 1)$ 之内，为未来的纠错留出余地。
 prose_en: |
   Look directly at Bayes' rule:
 
-  $$P(E \mid H) = \frac{P(H \mid E)}{P(H)} \cdot P(E)$$
+  $$
+  P(E \mid H) = \frac{P(H \mid E)}{P(H)} \cdot P(E)
+  $$
 
-  All evidential force sits inside the likelihood ratio $P(H \mid E) / P(H)$, which multiplies the prior $P(E)$. Consequently, both endpoints of $[0, 1]$ become **absorbing states**:
+  All evidential force sits inside the likelihood ratio $P(H \mid E) / P(H)$, which multiplies the prior $P(E)$. Consequently, both endpoints of $[0, 1]$ become absorbing states:
   - If $P(E) = 0$, even a million-fold likelihood ratio leaves $P(E \mid H) = 0$.
   - Symmetrically, if $P(E) = 1$, then $P(\neg E) = 0$, so every compatible observation leaves $P(E \mid H) = 1$.
 
@@ -487,7 +497,9 @@ prose_zh: |
 
   设先观测到 $H_1$，得到中间后验 $P_1(\cdot) = P(\cdot \mid H_1)$；接着以 $P_1$ 为新的先验，再观测到 $H_2$，得到：
 
-  $$P_2(E) = P_1(E \mid H_2) = \frac{P(E \cap H_1 \cap H_2) / P(H_1)}{P(H_1 \cap H_2) / P(H_1)} = \frac{P(E \cap H_1 \cap H_2)}{P(H_1 \cap H_2)} = P(E \mid H_1 \cap H_2)$$
+  $$
+  P_2(E) = P_1(E \mid H_2) = \frac{P(E \cap H_1 \cap H_2) / P(H_1)}{P(H_1 \cap H_2) / P(H_1)} = \frac{P(E \cap H_1 \cap H_2)}{P(H_1 \cap H_2)} = P(E \mid H_1 \cap H_2)
+  $$
 
   中间的 $P(H_1)$ 恰好上下约掉了！由此直接得到两条合二为一的结论：
   1. **结合律（分步更新 = 联合更新）**：昨天得到一条线索、今天再得到一条线索，和你今天一口气同时拿到两条线索，最终得出的置信度一模一样。这说明贝叶斯后验分布本身就是一个**充分统计量**——它已经无损压缩了全部历史证据，更新时不需要翻回最初的原始记录。
@@ -497,7 +509,9 @@ prose_zh: |
 prose_en: |
   Writing out two consecutive Bayesian updates reveals **path independence**:
 
-  $$P_1(E \mid H_2) = \frac{P(E \cap H_1 \cap H_2) / P(H_1)}{P(H_1 \cap H_2) / P(H_1)} = P(E \mid H_1 \cap H_2)$$
+  $$
+  P_1(E \mid H_2) = \frac{P(E \cap H_1 \cap H_2) / P(H_1)}{P(H_1 \cap H_2) / P(H_1)} = P(E \mid H_1 \cap H_2)
+  $$
 
   The intermediate normalizer $P(H_1)$ cancels out completely. Two deep consequences follow together:
   1. **Sequential = Joint updating**: the current posterior is a sufficient statistic compressing all prior evidence without loss.
@@ -533,33 +547,41 @@ title_en: Theorem 3 (Confirmation Boost & Information Theory): Rarer Predictions
 thesis_zh: 当假说 $E$ 必然推出预言 $H$ 时，观测到 $H$ 会把假说的置信度放大 $1 / P(H)$ 倍——取对数后，放大增量恰好等于香农信息论中事件 $H$ 的自信息量 $I(H) = -\log_2 P(H)$。
 thesis_en: When a hypothesis $E$ entails prediction $H$, observing $H$ multiplies credence by $1 / P(H)$—which on a logarithmic scale equals Shannon's self-information (surprisal) $I(H) = -\log_2 P(H)$.
 prose_zh: |
-  爱因斯坦的广义相对论预言“星光经过太阳附近会发生特定角度的偏折”。1919 年日全食观测一经证实，科学界对相对论的信心大幅跃升。把贝叶斯公式写出来，这件事立刻就和**香农信息论**遥相呼应。
+  爱因斯坦的广义相对论预言“星光经过太阳附近会发生特定角度的偏折”。1919 年日全食观测一经证实，科学界对相对论的信心大幅跃升。把贝叶斯公式写出来，这件事立刻就和香农信息论遥相呼应。
 
   假说 $E$ 必然推出预言 $H$，意味着在假说成立的前提下，现象 $H$ 必然发生，即 $P(H \mid E) = 1$。代入贝叶斯公式：
 
-  $$P(E \mid H) = \frac{P(H \mid E)\, P(E)}{P(H)} = \frac{1}{P(H)} \cdot P(E)$$
+  $$
+  P(E \mid H) = \frac{P(H \mid E)\, P(E)}{P(H)} = \frac{1}{P(H)} \cdot P(E)
+  $$
 
-  只要 $H$ 不是必然发生的废话（$0 < P(H) < 1$），放大倍数 $\dfrac{1}{P(H)} > 1$，因此 $P(E \mid H) > P(E)$ 严格成立。更迷人的是对等式两边取以 2 为底的对数：
+  只要 $H$ 不是必然发生的废话（ $0 < P(H) < 1$ ），放大倍数 $1 / P(H) > 1$，因此 $P(E \mid H) > P(E)$ 严格成立。对等式两边取以 2 为底的对数：
 
-  $$\log_2 P(E \mid H) - \log_2 P(E) = -\log_2 P(H) = I(H)$$
+  $$
+  \log_2 P(E \mid H) - \log_2 P(E) = -\log_2 P(H) = I(H)
+  $$
 
-  等式右边的 **$I(H) = -\log_2 P(H)$**，正是香农信息论中事件 $H$ 的**自信息量（Surprisal，单位：比特）**！
+  等式右边的 $I(H) = -\log_2 P(H)$，正是香农信息论中事件 $H$ 的**自信息量（Surprisal，单位：比特）**。
 
   这一等式把科学哲学（波普尔的“大胆猜想与可证伪性”）和信息论接成了同一枚硬币的两面：
-  - 如果一个理论只预言平淡无奇的必然事件（$P(H) \approx 1$），它的信息量 $I(H) \approx 0\text{ bit}$，哪怕应验一万次，对假说的置信度也几乎没有抬升（算命里的“万金油预言”之所以廉价，数学根源就在这里）；
-  - 如果一个理论敢于预言一个事前极罕见的现象（例如 $P(H) = \frac{1}{1024}$，自信息量 $I(H) = 10\text{ bit}$），一旦实验测到它，假说的置信度会直接放大 $1024$ 倍。
+  - 如果一个理论只预言平淡无奇的必然事件（ $P(H) \approx 1$ ），它的信息量 $I(H) \approx 0$ bit，哪怕应验一万次，对假说的置信度也几乎没有抬升（算命里的“万金油预言”之所以廉价，数学根源就在这里）；
+  - 如果一个理论敢于预言一个事前极罕见的现象（例如 $P(H) = 1 / 1024$，自信息量 $I(H) = 10$ bit），一旦实验测到它，假说的置信度会直接放大 1024 倍。
 
-  在下面的 Lean 证明里，我们不仅证出了单个预言的严格抬升（$P(E \mid H) > P(E)$），还同时证出了**信息量单调比较定理**：如果同一假说预言了两个现象 $H_1$ 和 $H_2$，且 $H_1$ 更罕见（$P(H_1) < P(H_2)$，即 $I(H_1) > I(H_2)$），那么观测到 $H_1$ 带来的后验置信度严格高于观测到 $H_2$（$P(E \mid H_1) > P(E \mid H_2)$）。
+  在下面的 Lean 证明里，我们不仅证出了单个预言的严格抬升（ $P(E \mid H) > P(E)$ ），还同时证出了信息量单调比较定理：如果同一假说预言了两个现象 $H_1$ 和 $H_2$，且 $H_1$ 更罕见（ $P(H_1) < P(H_2)$，即 $I(H_1) > I(H_2)$ ），那么观测到 $H_1$ 带来的后验置信度严格高于观测到 $H_2$（ $P(E \mid H_1) > P(E \mid H_2)$ ）。
 prose_en: |
-  If hypothesis $E$ entails prediction $H$, then $P(H \mid E) = 1$, and Bayes' rule simplifies dramatically:
+  If hypothesis $E$ entails prediction $H$, then $P(H \mid E) = 1$, and Bayes' rule simplifies directly:
 
-  $$P(E \mid H) = \frac{1}{P(H)} \cdot P(E)$$
+  $$
+  P(E \mid H) = \frac{1}{P(H)} \cdot P(E)
+  $$
 
-  Taking base-2 logarithms connects confirmation theory directly to **Shannon information theory**:
+  Taking base-2 logarithms connects confirmation theory directly to Shannon information theory:
 
-  $$\log_2 P(E \mid H) - \log_2 P(E) = -\log_2 P(H) = I(H)$$
+  $$
+  \log_2 P(E \mid H) - \log_2 P(E) = -\log_2 P(H) = I(H)
+  $$
 
-  The log-credence gain equals Shannon's **self-information (surprisal)** $I(H)$ of the observation! Safe, trivial predictions ($P(H) \approx 1$, $I(H) \approx 0$ bits) barely budge confidence, while bold, risky predictions ($P(H) \ll 1$, high $I(H)$) deliver massive confirmation when observed. Lean proves both strict confirmation ($P(E \mid H) > P(E)$) and the comparative monotonicity law: if $H_1$ is strictly rarer than $H_2$, then $P(E \mid H_1) > P(E \mid H_2)$.
+  The log-credence gain equals Shannon's self-information (surprisal) $I(H)$ of the observation. Safe, trivial predictions ( $P(H) \approx 1$, $I(H) \approx 0$ bits) barely budge confidence, while bold, risky predictions ( $P(H) \ll 1$, high $I(H)$ ) deliver massive confirmation when observed. Lean proves both strict confirmation ( $P(E \mid H) > P(E)$ ) and comparative information monotonicity: if $H_1$ is strictly rarer than $H_2$, then $P(E \mid H_1) > P(E \mid H_2)$.
 formal_zh: 联合证出两项精确整数交叉相乘定理：（1）严格证实抬升：若 `E` 蕴含 `H`、`eventWeight C E > 0` 且 `eventWeight C H < totalWeight C`，则 `P(E | H) > P(E)`；（2）信息量单调比较：若 `E` 同时蕴含 `H1` 与 `H2` 且 `eventWeight C H1 < eventWeight C H2`（即 $P(H_1) < P(H_2)$、自信息量 $I(H_1) > I(H_2)$），则 `P(E | H1) > P(E | H2)`。
 formal_en: Proves both exact cross-multiplied theorems: (1) strict boost `P(E | H) > P(E)` when `E` entails non-trivial `H`, and (2) comparative information monotonicity: if `E` entails both `H1` and `H2` with `eventWeight C H1 < eventWeight C H2`, then `P(E | H1) > P(E | H2)`.
 @end

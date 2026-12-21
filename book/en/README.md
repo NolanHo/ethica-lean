@@ -28,7 +28,7 @@ Starting from bare belief and tracing why Plato's two-thousand-year JTB broke on
 - **1.5** · [Layer 1 (Ideal S5) & Theorem: "Everyone Knows" Does Not Equal Common Knowledge](vol1-epistemology.md)
 - **1.6** · [Relaxing Transitivity: How S5 Embeds Into Fallibilist Safety](vol1-epistemology.md)
 - **1.7** · [Relaxing Binary Cutoffs: Binary Certainty as Credence Equal to 1](vol1-epistemology.md)
-- **1.8** · [Theorem 1 (Cromwell's Rule): Why $0$ and $1$ Are Absorbing States in Bayesian Updating](vol1-epistemology.md)
+- **1.8** · [Theorem 1 (Cromwell's Rule): Why 0 and 1 Are Absorbing States in Bayesian Updating](vol1-epistemology.md)
 - **1.9** · [Theorem 2 (Order Invariance): Sequential Updating Equals Joint Updating](vol1-epistemology.md)
 - **1.10** · [Theorem 3 (Confirmation Boost & Information Theory): Rarer Predictions Carry More Information](vol1-epistemology.md)
 

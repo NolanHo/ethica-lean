@@ -266,7 +266,10 @@ def render_entry_block(e: Entry, lang: str, rel_prefix: str = "../..") -> List[s
     out: List[str] = []
     out.append(f"## {e.id} · {etitle}")
     out.append("")
-    out.append(f"> **{ethesis}**")
+    if "$" in ethesis:
+        out.append(f"> {ethesis}")
+    else:
+        out.append(f"> **{ethesis}**")
     out.append("")
     out.append(eprose)
     out.append("")
