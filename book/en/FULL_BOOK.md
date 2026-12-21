@@ -8,6 +8,103 @@ No logic notation or programming background is required to read this book. Every
 
 ---
 
+# Volume 0: Before We Begin — Basic Concepts & Notation
+
+Just as Euclid begins by defining points and lines, four short sections explain the four building blocks used throughout this book: possible worlds and propositions, closeness and reflexivity, why human perception breaks transitivity, and universal vs. existential modalities.
+
+## 0.1 · What Are "Possible Worlds" and "Propositions"?
+
+> **A "possible world" is simply a complete scenario that could occur, and a "proposition" is a rule that tells us whether a statement is true or false in each scenario.**
+
+In everyday thought we constantly entertain scenarios: "what if it rains this afternoon?", "what if the wall clock had stopped?", "what if the runoff is toxic?" Logic calls each such complete scenario a **possible world** (usually written `w` or `v`).
+
+A **proposition** (`p`)—such as "it is currently noon"—is simply a truth test over scenarios: hand it any world `v`, and it answers whether the claim holds there.
+
+One small Lean notation note: instead of writing `p(v)` with parentheses, Lean uses a space and writes `p v`. Whenever you see `p v` inside a proof card, simply read it as **"proposition `p` holds in scenario `v`."**
+
+<details>
+<summary>Inspect formal statement & Lean 4 proof (Core Concept · 0 sorry)</summary>
+
+- **Formal Statement**：Defines `WorldProp W := W → Prop`; the juxtaposition `p v` means proposition `p` holds at world `v`.
+- **Lean Identifier**：`Ethica.Core.WorldProp`
+- **Logical Dependencies**：None (foundational)
+- **Axiom Audit**：Explicit axiom/definition (Lean 4 type-checked)
+- **Source**：[`Ethica/Core/Modal.lean#L10`](../../Ethica/Core/Modal.lean#L10)
+
+```lean
+abbrev WorldProp (W : Type u) := W → Prop
+```
+</details>
+
+## 0.2 · What Are "Closeness Relations" and "Reflexivity"?
+
+> **A "relation" marks which alternative scenarios lie close to our current one; "reflexivity" states the baseline truism that every scenario is close to itself.**
+
+Whenever we ask "what if things had been slightly different?", we need a criterion marking which alternative scenarios are **close** or **indistinguishable** from where we stand—such as glancing at a clock one minute later, or a tree being one inch taller. Logic models this criterion as a binary **relation** between worlds.
+
+**Reflexivity** is the simplest possible baseline on such a relation: **every scenario counts as close to itself**. It sounds obvious, yet a proof checker refuses to assume it silently—without reflexivity, knowing something holds in all "nearby" worlds would not even guarantee it holds in the actual world.
+
+<details>
+<summary>Inspect formal statement & Lean 4 proof (Core Concept · 0 sorry)</summary>
+
+- **Formal Statement**：A binary relation `R : W → W → Prop` is reflexive (`IsReflexive R`) iff `∀ w, R w w`.
+- **Lean Identifier**：`Ethica.Core.IsReflexive`
+- **Logical Dependencies**：`0.1`
+- **Axiom Audit**：Explicit axiom/definition (Lean 4 type-checked)
+- **Source**：[`Ethica/Core/Modal.lean#L102`](../../Ethica/Core/Modal.lean#L102)
+
+```lean
+def IsReflexive  : Prop := ∀ w, R w w
+```
+</details>
+
+## 0.3 · What Is "Transitivity"—and Why Do Human Senses Break It?
+
+> **Transitivity says that if A is indistinguishable from B, and B from C, then A must be indistinguishable from C—a rule that tiny perceptual errors routinely break.**
+
+Line up three color swatches: light blue, medium blue, and dark blue. Your eye cannot tell light from medium, nor medium from dark—yet place light and dark side by side and the difference is obvious.
+
+**Transitivity** would force light and dark to look identical too. Real human perception has small margins of error, which is why closeness and indistinguishability are *not* transitive—the exact key behind Volume I's Theorem of Epistemic Humility.
+
+<details>
+<summary>Inspect formal statement & Lean 4 proof (Core Concept · 0 sorry)</summary>
+
+- **Formal Statement**：`IsTransitive R := ∀ w v u, R w v → R v u → R w u`; in modal correspondence theory it holds iff `□p → □□p` (`axiom_4_iff_transitive`).
+- **Lean Identifier**：`Ethica.Core.IsTransitive`
+- **Logical Dependencies**：`0.2`
+- **Axiom Audit**：Explicit axiom/definition (Lean 4 type-checked)
+- **Source**：[`Ethica/Core/Modal.lean#L129`](../../Ethica/Core/Modal.lean#L129)
+
+```lean
+def IsTransitive : Prop := ∀ w v u, R w v → R v u → R w u
+```
+</details>
+
+## 0.4 · "Holding Across All Relevant Scenarios" vs. "Existing as a Possibility"
+
+> **Once we specify which alternative scenarios are relevant from here, one single logical pair lets us express knowing, obligation, risk, and permission.**
+
+Once a relevance relation picks out which alternative scenarios matter from our current vantage point, two universal operators do almost all the work across both epistemology and ethics:
+- **Universal view (`Box`)**: holds in *every* relevant scenario—capturing knowledge (true across all indistinguishable scenarios) and obligation (true across all morally ideal scenarios).
+- **Existential view (`Dia`)**: holds in *at least one* relevant scenario—capturing epistemic possibility, foreseeable risk, and moral permission.
+
+<details>
+<summary>Inspect formal statement & Lean 4 proof (Core Concept · 0 sorry)</summary>
+
+- **Formal Statement**：Given relation `R` on `W`, `Box R p w := ∀ v, R w v → p v` and `Dia R p w := ∃ v, R w v ∧ p v`.
+- **Lean Identifier**：`Ethica.Core.Box`
+- **Logical Dependencies**：`0.1`, `0.2`
+- **Axiom Audit**：Explicit axiom/definition (Lean 4 type-checked)
+- **Source**：[`Ethica/Core/Modal.lean#L58`](../../Ethica/Core/Modal.lean#L58)
+
+```lean
+def Box (R : W → W → Prop) (p : WorldProp W) : WorldProp W :=
+  fun w => ∀ v, R w v → p v
+```
+</details>
+
+---
+
 # Volume I: What Does It Mean to Truly Know?
 
 Starting from a stopped clock: why doesn't a lucky guess count as knowledge? If finite minds can never guarantee infallibility, how do we steadily approach truth? Four clear steps build a grounded account of reliable knowledge, humility, and evidence.
@@ -27,7 +124,7 @@ We therefore define **Safe Knowledge** around stability: a belief counts as know
 
 - **Formal Statement**：Given a reflexive closeness relation `Close`, an agent has `SafeKnowledge` of `p` at `w` iff `Bel p w` and for every `v` with `Close w v`, `Bel p v → p v`.
 - **Lean Identifier**：`Ethica.System.SafeKnowledge`
-- **Logical Dependencies**：None (foundational)
+- **Logical Dependencies**：`0.1`, `0.2`
 - **Axiom Audit**：Explicit axiom/definition (Lean 4 type-checked)
 - **Source**：[`Ethica/System/Epistemology.lean#L14`](../../Ethica/System/Epistemology.lean#L14)
 
@@ -107,7 +204,7 @@ Yet you do *not* safely know that you know it: for all you can tell, the tree mi
 
 - **Formal Statement**：On the reflexive, symmetric, non-transitive margin-of-error frame `marginSafetyFrame`, we exhibit an explicit countermodel where `SafeKnowledge p s0` holds while `SafeKnowledge (SafeKnowledge p) s0` fails.
 - **Lean Identifier**：`Ethica.System.fallibilist_humility`
-- **Logical Dependencies**：`D1.1`
+- **Logical Dependencies**：`0.3`, `D1.1`
 - **Axiom Audit**：Depends on Lean axioms: `propext`, `Classical.choice` (zero sorry)
 - **Source**：[`Ethica/System/Epistemology.lean#L114`](../../Ethica/System/Epistemology.lean#L114)
 
@@ -145,7 +242,7 @@ Think of solving a mystery with ten suspects. Each piece of truthful evidence cr
 
 - **Formal Statement**：Restricting an epistemic relation via `UpdateRel R e w v := R w v ∧ e v` preserves all prior knowledge (`Box R p w → Box (UpdateRel R e) p w`) and yields `Box (UpdateRel R e) e w`.
 - **Lean Identifier**：`Ethica.System.evidence_update_preserves_and_gains`
-- **Logical Dependencies**：`D1.1`
+- **Logical Dependencies**：`0.4`, `D1.1`
 - **Axiom Audit**：Purely constructive (zero classical axioms, zero sorry)
 - **Source**：[`Ethica/System/Epistemology.lean#L184`](../../Ethica/System/Epistemology.lean#L184)
 

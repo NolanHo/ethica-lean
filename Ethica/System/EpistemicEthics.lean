@@ -55,7 +55,7 @@ prose_en: |
   A common excuse for recklessness is: "Nobody knows for sure that anything bad will happen!"
 
   Put Volume I's bounded knowledge together with Volume II's dignity boundary, and the flaw becomes clear. Imagine a doctor choosing between a thoroughly safe treatment and an untested drug that could be fatal under realistic conditions. Even without knowing for certain how this patient will react, the safe choice guarantees protection while the gamble introduces a foreseeable risk of grave harm. Uncertainty calls for precaution, not reckless betting.
-formal_zh: 在自反认知决策模型 `D` 中，若 `EpistemicallySafe D safeAct w` 且 `ForeseeableRisk D riskyAct w`，则必然 `D.SafeOutcome safeAct w ∧ ¬ EpistemicallySafe D riskyAct w`。
+formal_zh: 在满足自反性（0.2）的认知决策模型 `D` 中，若行动 `safeAct` 在所有认知可能场景中皆安全，且 `riskyAct` 存在至少一个导致伤害的认知可能场景，则 `safeAct` 在现实场景中必然安全，而 `riskyAct` 不具备认知安全性。
 formal_en: In any reflexive `EpistemicDecision`, `EpistemicallySafe D safeAct w` and `ForeseeableRisk D riskyAct w` imply `D.SafeOutcome safeAct w ∧ ¬ EpistemicallySafe D riskyAct w`.
 @end
 -/
@@ -93,7 +93,7 @@ prose_en: |
   Suppose a factory manager suspects chemical runoff might be toxic, and the lab report is sitting unopened on the desk. The manager refuses to open it, orders the dump, and later protests: "I genuinely didn't know it was poisonous!"
 
   We must sharply separate two kinds of ignorance: excusable human limits after honest inquiry, and *willful ignorance*—deliberately staying in the dark to manufacture plausible deniability. Whenever an available truthful check would have revealed the harm, acting without checking both inflicts real harm and carries foreseeable risk.
-formal_zh: 若真实证据 `e`（`e w`）一旦引入即可揭示行动 `a` 必然导致伤害（`Box (UpdateRel D.KRel e) (¬ SafeOutcome a) w`），则行动 `a` 必在现实世界造成伤害且原本即具可预见风险：`¬ D.SafeOutcome a w ∧ ForeseeableRisk D a w`。
+formal_zh: 若证据 `e` 在现实场景 `w` 为真，且引入证据 `e` 后即可确知行动 `a` 必然导致尊严伤害，则行动 `a` 在现实中必然造成伤害，且在主体原有认知范围内即已构成可预见风险。
 formal_en: If truthful evidence `e w` would establish `Box (UpdateRel D.KRel e) (mNot (D.SafeOutcome a)) w`, then `¬ D.SafeOutcome a w ∧ ForeseeableRisk D a w`.
 @end
 -/

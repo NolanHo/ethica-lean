@@ -21,7 +21,7 @@ We therefore define **Safe Knowledge** around stability: a belief counts as know
 
 - **Formal Statement**：Given a reflexive closeness relation `Close`, an agent has `SafeKnowledge` of `p` at `w` iff `Bel p w` and for every `v` with `Close w v`, `Bel p v → p v`.
 - **Lean Identifier**：`Ethica.System.SafeKnowledge`
-- **Logical Dependencies**：None (foundational)
+- **Logical Dependencies**：`0.1`, `0.2`
 - **Axiom Audit**：Explicit axiom/definition (Lean 4 type-checked)
 - **Source**：[`Ethica/System/Epistemology.lean#L14`](../../Ethica/System/Epistemology.lean#L14)
 
@@ -101,7 +101,7 @@ Yet you do *not* safely know that you know it: for all you can tell, the tree mi
 
 - **Formal Statement**：On the reflexive, symmetric, non-transitive margin-of-error frame `marginSafetyFrame`, we exhibit an explicit countermodel where `SafeKnowledge p s0` holds while `SafeKnowledge (SafeKnowledge p) s0` fails.
 - **Lean Identifier**：`Ethica.System.fallibilist_humility`
-- **Logical Dependencies**：`D1.1`
+- **Logical Dependencies**：`0.3`, `D1.1`
 - **Axiom Audit**：Depends on Lean axioms: `propext`, `Classical.choice` (zero sorry)
 - **Source**：[`Ethica/System/Epistemology.lean#L114`](../../Ethica/System/Epistemology.lean#L114)
 
@@ -139,7 +139,7 @@ Think of solving a mystery with ten suspects. Each piece of truthful evidence cr
 
 - **Formal Statement**：Restricting an epistemic relation via `UpdateRel R e w v := R w v ∧ e v` preserves all prior knowledge (`Box R p w → Box (UpdateRel R e) p w`) and yields `Box (UpdateRel R e) e w`.
 - **Lean Identifier**：`Ethica.System.evidence_update_preserves_and_gains`
-- **Logical Dependencies**：`D1.1`
+- **Logical Dependencies**：`0.4`, `D1.1`
 - **Axiom Audit**：Purely constructive (zero classical axioms, zero sorry)
 - **Source**：[`Ethica/System/Epistemology.lean#L184`](../../Ethica/System/Epistemology.lean#L184)
 

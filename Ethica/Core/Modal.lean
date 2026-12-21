@@ -7,6 +7,33 @@
 
 namespace Ethica.Core
 
+/-
+@entry
+id: 0.1
+kind: definition
+volume: 0
+lean_name: Ethica.Core.WorldProp
+depends: []
+title_zh: 什么是“可能世界”与“命题”？
+title_en: What Are "Possible Worlds" and "Propositions"?
+thesis_zh: 哲学里的“可能世界”不是科幻平行宇宙，而是一种可能发生的完整场景；“命题”就是判断某句话在每个场景里是真是假的规则。
+thesis_en: A "possible world" is simply a complete scenario that could occur, and a "proposition" is a rule that tells us whether a statement is true or false in each scenario.
+prose_zh: |
+  在日常说话里，我们经常做假设：“假如今天下午下雨”、“假如那块挂钟没停”、“假如工厂偷偷排了废水”。逻辑学把每一种这样完整设想出来的处境，称为一个**可能世界**（常简记为字母 `w` 或 `v`）。
+
+  那么，什么叫一个**命题**（常记为 `p`）？比如“现在是中午十二点”。它在一个场景里可能是真的，在另一个场景里可能是假的。因此，在形式化系统里，我们把命题定义为一把检验尺：你把任意一个场景交进去，它就回答“在这个场景里，这件事是真的还是假的”。
+
+  顺带一提一个 Lean 语言的记号习惯：数学里把函数作用在参数上通常加括号写成 `p(v)`，而 Lean 沿用函数式语言传统，**省略括号、直接用空格隔开**，写成 `p v`。以后在折叠卡片的代码里看到 `p v`，直接把它读成“**命题 `p` 在场景 `v` 中成立**”即可。
+prose_en: |
+  In everyday thought we constantly entertain scenarios: "what if it rains this afternoon?", "what if the wall clock had stopped?", "what if the runoff is toxic?" Logic calls each such complete scenario a **possible world** (usually written `w` or `v`).
+
+  A **proposition** (`p`)—such as "it is currently noon"—is simply a truth test over scenarios: hand it any world `v`, and it answers whether the claim holds there.
+
+  One small Lean notation note: instead of writing `p(v)` with parentheses, Lean uses a space and writes `p v`. Whenever you see `p v` inside a proof card, simply read it as **"proposition `p` holds in scenario `v`."**
+formal_zh: 将可能世界集合 `W` 上的命题 `WorldProp W` 定义为从世界到真值命题的函数 `W → Prop`；记号 `p v` 表示命题 `p` 在世界 `v` 中成立（即 `p(v)`）。
+formal_en: Defines `WorldProp W := W → Prop`; the juxtaposition `p v` means proposition `p` holds at world `v`.
+@end
+-/
 /-- A proposition evaluated across possible worlds `W`. -/
 abbrev WorldProp (W : Type u) := W → Prop
 
@@ -28,6 +55,33 @@ section ModalOperators
 
 variable {W : Type u}
 
+/-
+@entry
+id: 0.4
+kind: definition
+volume: 0
+lean_name: Ethica.Core.Box
+depends: [0.1, 0.2]
+title_zh: 什么是“在一切相关处境下都成立”与“存在某种可能”？
+title_en: "Holding Across All Relevant Scenarios" vs. "Existing as a Possibility"
+thesis_zh: 只要划定了“哪些替代场景与眼下有关”，我们就能用同一把逻辑工具，精确表达“知道”“应当”“有风险”和“被允许”。
+thesis_en: Once we specify which alternative scenarios are relevant from here, one single logical pair lets us express knowing, obligation, risk, and permission.
+prose_zh: |
+  想象你站在一间屋子里，看不见窗外，但能听见雨声。对你而言，哪些场景是你无法排除的？所有“正在下雨”的场景都是可能的，而“万里无云”被排除了。
+
+  逻辑学提炼出两个极其通用的基本操作：
+  - **全称视野（在所有相关场景里都为真）**：如果一件事在你当前无法排除的所有场景里都成立，就说你**知道**它；如果一件事在所有道德上理想的场景里都成立，就说你**应当**做它。
+  - **存在视野（至少在一个相关场景里为真）**：只要在你无法排除的某个场景里会出现严重伤害，就说这件事**存在可预见风险**；只要在某个道德上可接受的场景里你做了这件事，就说这件事**被允许**。
+
+  整本书横跨认知哲学与伦理学，底层用的其实都是这一对朴素工具。
+prose_en: |
+  Once a relevance relation picks out which alternative scenarios matter from our current vantage point, two universal operators do almost all the work across both epistemology and ethics:
+  - **Universal view (`Box`)**: holds in *every* relevant scenario—capturing knowledge (true across all indistinguishable scenarios) and obligation (true across all morally ideal scenarios).
+  - **Existential view (`Dia`)**: holds in *at least one* relevant scenario—capturing epistemic possibility, foreseeable risk, and moral permission.
+formal_zh: 给定世界集合 `W` 上的二元关系 `R`，定义全称模态算子 `Box R p w := ∀ v, R w v → p v`（对所有从 `w` 可达的 `v`，`p` 均成立）与存在模态算子 `Dia R p w := ∃ v, R w v ∧ p v`（存在从 `w` 可达的 `v` 使 `p` 成立）。
+formal_en: Given relation `R` on `W`, `Box R p w := ∀ v, R w v → p v` and `Dia R p w := ∃ v, R w v ∧ p v`.
+@end
+-/
 /-- Universal modal operator `□`: holds at `w` iff `p` holds at all `R`-accessible worlds. -/
 def Box (R : W → W → Prop) (p : WorldProp W) : WorldProp W :=
   fun w => ∀ v, R w v → p v
@@ -45,8 +99,58 @@ section FrameProperties
 
 variable {W : Type u} (R : W → W → Prop)
 
+/-
+@entry
+id: 0.2
+kind: definition
+volume: 0
+lean_name: Ethica.Core.IsReflexive
+depends: [0.1]
+title_zh: 什么是“相近关系”与“自反性”？
+title_en: What Are "Closeness Relations" and "Reflexivity"?
+thesis_zh: “关系”用来标明哪些替代场景离眼下很近；“自反性”则是一条最起码的常识：任何场景自己一定和自己相近。
+thesis_en: A "relation" marks which alternative scenarios lie close to our current one; "reflexivity" states the baseline truism that every scenario is close to itself.
+prose_zh: |
+  谈论“万一情况稍微变了一点会怎样”时，我们需要一把尺子，把那些**离现实很近、稍有变化就可能发生的替代场景**挑出来——比如“晚一分钟抬头看挂钟”，或者“这棵树实际高了一英寸”。在逻辑里，这把用来判断两个场景是否“相近”或“肉眼无法区分”的尺子，就叫作世界之间的**关系**（比如后面第一卷里的“相近关系”）。
+
+  我们故意不把这把尺子写死成某一个具体例子，因为无论讨论挂钟、树高还是医学化验，都可以套用同一套推理。
+
+  那么，什么叫**自反性（Reflexive）**？其实只有一句大白话：**任何场景自己一定和自己相近**（现实本身当然在“与现实相近的范围”之内）。别看它像句废话，计算机校验极其严格——只有明确写下这条底线，机器才允许我们从“所有相近场景里都为真”推导出“在眼下的现实里也必然为真”。
+prose_en: |
+  Whenever we ask "what if things had been slightly different?", we need a criterion marking which alternative scenarios are **close** or **indistinguishable** from where we stand—such as glancing at a clock one minute later, or a tree being one inch taller. Logic models this criterion as a binary **relation** between worlds.
+
+  **Reflexivity** is the simplest possible baseline on such a relation: **every scenario counts as close to itself**. It sounds obvious, yet a proof checker refuses to assume it silently—without reflexivity, knowing something holds in all "nearby" worlds would not even guarantee it holds in the actual world.
+formal_zh: 二元关系 `R : W → W → Prop` 满足自反性（`IsReflexive R`），当且仅当对一切世界 `w`，均有 `R w w` 成立（每个世界皆与自身相关）。
+formal_en: A binary relation `R : W → W → Prop` is reflexive (`IsReflexive R`) iff `∀ w, R w w`.
+@end
+-/
 def IsReflexive  : Prop := ∀ w, R w w
 def IsSerial     : Prop := ∀ w, ∃ v, R w v
+/-
+@entry
+id: 0.3
+kind: definition
+volume: 0
+lean_name: Ethica.Core.IsTransitive
+depends: [0.2]
+title_zh: 什么是“传递性”？为什么现实中的感官常常不满足它？
+title_en: What Is "Transitivity"—and Why Do Human Senses Break It?
+thesis_zh: “传递性”说的是：如果甲和乙差不多、乙和丙差不多，那么甲和丙也一定差不多。可只要有一点点误差累积，这条规律在现实中就会失效。
+thesis_en: Transitivity says that if A is indistinguishable from B, and B from C, then A must be indistinguishable from C—a rule that tiny perceptual errors routinely break.
+prose_zh: |
+  把三张颜色极其接近的色卡排成一排：浅蓝、中蓝、深蓝。你的肉眼分不清浅蓝和中蓝，也分不清中蓝和深蓝——可把浅蓝和深蓝直接并排放在一起时，你一眼就能看出它们颜色不同！
+
+  如果“看不出差别”满足**传递性**，那就意味着你应该也分不清浅蓝和深蓝——但这显然违背现实。正因为现实人类的感官、测量和判断都存在微小误差，**“相近”与“分不清”天生是不具备传递性的**。
+
+  记住这个非常直观的现象：它正是第一卷中证明“我们可能知道一件事，却不能百分之百确信自己知道”（认知谦逊）的关键钥匙。
+prose_en: |
+  Line up three color swatches: light blue, medium blue, and dark blue. Your eye cannot tell light from medium, nor medium from dark—yet place light and dark side by side and the difference is obvious.
+
+  **Transitivity** would force light and dark to look identical too. Real human perception has small margins of error, which is why closeness and indistinguishability are *not* transitive—the exact key behind Volume I's Theorem of Epistemic Humility.
+formal_zh: 二元关系 `R` 满足传递性（`IsTransitive R`），当且仅当对一切世界 `w, v, u`，若 `R w v` 且 `R v u`，必有 `R w u`；在模态逻辑中它等价于正自省公理 `□p → □□p`（见 `axiom_4_iff_transitive`）。
+formal_en: `IsTransitive R := ∀ w v u, R w v → R v u → R w u`; in modal correspondence theory it holds iff `□p → □□p` (`axiom_4_iff_transitive`).
+@end
+-/
 def IsTransitive : Prop := ∀ w v u, R w v → R v u → R w u
 def IsSymmetric  : Prop := ∀ w v, R w v → R v w
 def IsEuclidean  : Prop := ∀ w v u, R w v → R w u → R v u

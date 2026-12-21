@@ -9,6 +9,12 @@
 
 ```mermaid
 flowchart TD
+  subgraph VOL0["Vol. 0: Basic Concepts & Notation"]
+    N_0_1["0.1: 什么是“可能世界”与“命题”？"]
+    N_0_2["0.2: 什么是“相近关系”与“自反性”？"]
+    N_0_3["0.3: 什么是“传递性”？为什么现实中的感官常常不满足它？"]
+    N_0_4["0.4: 什么是“在一切相关处境下都成立”与“存在某种可能”？"]
+  end
   subgraph AUD["Appendix: Historical Thought Experiments"]
     N_A1["A1: 停摆的钟：有理由且恰好说对，为什么还不算知道？"]
     N_A2["A2: 菲奇悖论：如果“一切真理都终能被知道”，那我们现在就已经全知了？"]
@@ -37,9 +43,17 @@ flowchart TD
     N_EM3_2["EM3.2: 故意不看，不能算“不知道”"]
     N_EM3_3["EM3.3: 诚实对话，为什么总比一个人闷头想更接近真相？"]
   end
+  N_0_1 --> N_0_2
+  N_0_2 --> N_0_3
+  N_0_1 --> N_0_4
+  N_0_2 --> N_0_4
+  N_0_1 --> N_D1_1
+  N_0_2 --> N_D1_1
   N_D1_1 --> N_E1_1
   N_D1_1 --> N_E1_2
+  N_0_3 --> N_E1_3
   N_D1_1 --> N_E1_3
+  N_0_4 --> N_E1_4
   N_D1_1 --> N_E1_4
   N_A2_1 --> N_D2_1
   N_A2_1 --> N_M2_1
@@ -65,6 +79,10 @@ flowchart TD
 
 | ID | Volume | Kind | Title (ZH / EN) | Lean Axiom Footprint | Source |
 | :--- | :---: | :---: | :--- | :--- | :--- |
+| **0.1** | 0 | Core Concept | 什么是“可能世界”与“命题”？<br>_What Are "Possible Worlds" and "Propositions"?_ | Type-checked def/axiom | [`Modal.lean#L10`](../Ethica/Core/Modal.lean#L10) |
+| **0.2** | 0 | Core Concept | 什么是“相近关系”与“自反性”？<br>_What Are "Closeness Relations" and "Reflexivity"?_ | Type-checked def/axiom | [`Modal.lean#L102`](../Ethica/Core/Modal.lean#L102) |
+| **0.3** | 0 | Core Concept | 什么是“传递性”？为什么现实中的感官常常不满足它？<br>_What Is "Transitivity"—and Why Do Human Senses Break It?_ | Type-checked def/axiom | [`Modal.lean#L129`](../Ethica/Core/Modal.lean#L129) |
+| **0.4** | 0 | Core Concept | 什么是“在一切相关处境下都成立”与“存在某种可能”？<br>_"Holding Across All Relevant Scenarios" vs. "Existing as a Possibility"_ | Type-checked def/axiom | [`Modal.lean#L58`](../Ethica/Core/Modal.lean#L58) |
 | **D1.1** | I | Core Concept | 知道一件事，不只是这一次恰好猜对<br>_Knowing Means More Than Guessing Right Once_ | Type-checked def/axiom | [`Epistemology.lean#L14`](../Ethica/System/Epistemology.lean#L14) |
 | **E1.1** | I | Conclusion | 凡是真正的知识，必然是真的<br>_What You Truly Know Cannot Be False_ | **Constructive (0 axioms)** | [`Epistemology.lean#L54`](../Ethica/System/Epistemology.lean#L54) |
 | **E1.2** | I | Conclusion | 靠运气蒙对，永远不算知识<br>_A Lucky Guess Never Counts as Knowledge_ | **Constructive (0 axioms)** | [`Epistemology.lean#L83`](../Ethica/System/Epistemology.lean#L83) |

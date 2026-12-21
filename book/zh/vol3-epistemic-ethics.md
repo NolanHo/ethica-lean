@@ -19,7 +19,7 @@
 <details>
 <summary>查看形式化陈述与 Lean 4 机检证明（推论 · 零 sorry）</summary>
 
-- **形式化陈述**：在自反认知决策模型 `D` 中，若 `EpistemicallySafe D safeAct w` 且 `ForeseeableRisk D riskyAct w`，则必然 `D.SafeOutcome safeAct w ∧ ¬ EpistemicallySafe D riskyAct w`。
+- **形式化陈述**：在满足自反性（0.2）的认知决策模型 `D` 中，若行动 `safeAct` 在所有认知可能场景中皆安全，且 `riskyAct` 存在至少一个导致伤害的认知可能场景，则 `safeAct` 在现实场景中必然安全，而 `riskyAct` 不具备认知安全性。
 - **Lean 标识符**：`Ethica.System.precautionary_duty_under_uncertainty`
 - **逻辑前置依赖**：`E1.1`, `M2.2`
 - **公理审计**：纯构造性证明（零经典公理、零 sorry）
@@ -54,7 +54,7 @@ theorem precautionary_duty_under_uncertainty {W : Type u} {Act : Type v}
 <details>
 <summary>查看形式化陈述与 Lean 4 机检证明（推论 · 零 sorry）</summary>
 
-- **形式化陈述**：若真实证据 `e`（`e w`）一旦引入即可揭示行动 `a` 必然导致伤害（`Box (UpdateRel D.KRel e) (¬ SafeOutcome a) w`），则行动 `a` 必在现实世界造成伤害且原本即具可预见风险：`¬ D.SafeOutcome a w ∧ ForeseeableRisk D a w`。
+- **形式化陈述**：若证据 `e` 在现实场景 `w` 为真，且引入证据 `e` 后即可确知行动 `a` 必然导致尊严伤害，则行动 `a` 在现实中必然造成伤害，且在主体原有认知范围内即已构成可预见风险。
 - **Lean 标识符**：`Ethica.System.willful_ignorance_no_excuse`
 - **逻辑前置依赖**：`E1.4`, `EM3.1`
 - **公理审计**：纯构造性证明（零经典公理、零 sorry）

@@ -17,7 +17,7 @@ id: D1.1
 kind: definition
 volume: I
 lean_name: Ethica.System.SafeKnowledge
-depends: []
+depends: [0.1, 0.2]
 title_zh: 知道一件事，不只是这一次恰好猜对
 title_en: Knowing Means More Than Guessing Right Once
 thesis_zh: 真正的知识不是在眼下碰巧答对，而是即便换到稍有差异的相近处境里，你的判断依然不会出错。
@@ -36,7 +36,7 @@ prose_en: |
   Your belief is true, and you had an ordinary reason to trust the clock. Still, you do not really *know* the time: had you looked a minute earlier or later, you would have formed the exact same belief and been wrong.
 
   We therefore define **Safe Knowledge** around stability: a belief counts as knowledge only when it would still be right across all closely similar situations, not just by accident right now.
-formal_zh: 给定刻画“处境相近性”的自反关系 `Close`，主体在现实世界 `w` 对命题 `p` 拥有安全知识，当且仅当主体在 `w` 相信 `p`，且对一切与 `w` 相近的世界 `v`，凡主体相信 `p` 必有 `p v`。
+formal_zh: 给定满足自反性（0.2）的“相近关系” `Close`，主体在现实场景 `w` 对命题 `p`（0.1）拥有安全知识，当且仅当：主体在 `w` 相信 `p`，且在所有与 `w` 相近的场景 `v` 中，凡主体相信 `p` 时，命题 `p` 在场景 `v` 中必然成立（Lean 记作 `p v`）。
 formal_en: Given a reflexive closeness relation `Close`, an agent has `SafeKnowledge` of `p` at `w` iff `Bel p w` and for every `v` with `Close w v`, `Bel p v → p v`.
 @end
 -/
@@ -99,7 +99,7 @@ prose_en: |
   In markets, guesses, and bad arguments, people routinely mistake a lucky outcome for genuine insight.
 
   This theorem draws an uncompromising line between coincidence and knowledge: if a small, easily realized shift in circumstances would have led your same method into error, your current right answer is mere luck, not knowledge.
-formal_zh: 若存在与现实相近的世界 `v` 满足主体相信 `p` 而 `¬ p v`，则主体在 `w` 不具有关于 `p` 的安全知识：`¬ SafeKnowledge F Bel p w`。
+formal_zh: 若存在与现实场景 `w` 相近的场景 `v`，满足主体在 `v` 中相信 `p` 但命题 `p` 在 `v` 中不成立，则主体在 `w` 不具有关于 `p` 的安全知识。
 formal_en: If `∃ v, F.Close w v ∧ Bel p v ∧ ¬ p v`, then `¬ SafeKnowledge F Bel p w`.
 @end
 -/
@@ -117,7 +117,7 @@ id: E1.3
 kind: theorem
 volume: I
 lean_name: Ethica.System.fallibilist_humility
-depends: [D1.1]
+depends: [0.3, D1.1]
 title_zh: 知道一件事，不代表你确定无疑地知道自己知道
 title_en: Knowing Does Not Guarantee Knowing That You Know
 thesis_zh: 人的感官和判断总有微小误差，因此我们可能确实知道某个事实，却依然无权宣称“我百分之百确信自己没看错”。
@@ -187,7 +187,7 @@ id: E1.4
 kind: theorem
 volume: I
 lean_name: Ethica.System.evidence_update_preserves_and_gains
-depends: [D1.1]
+depends: [0.4, D1.1]
 title_zh: 面对真实证据，人的认识只会越来越清晰
 title_en: Honest Evidence Only Sharpens What We Know
 thesis_zh: 每当你接受一条真实的新证据、划掉那些与事实不符的猜想，你原本真正知道的东西不会丢失，而且你会稳步获得新的知识。
@@ -202,7 +202,7 @@ prose_en: |
   If finite minds are neither omniscient nor infallible, is seeking truth hopeless?
 
   Think of solving a mystery with ten suspects. Each piece of truthful evidence crosses out scenarios that can no longer hold. Nothing you already genuinely knew is lost by narrowing the field, and the new evidence itself becomes part of what you now know. Knowledge grows incrementally by eliminating error.
-formal_zh: 以真实证据 `e` 限制认知可达关系（`UpdateRel R e w v := R w v ∧ e v`）后，既有知识得以保持（`Box R p w → Box (UpdateRel R e) p w`）且必获新知 `Box (UpdateRel R e) e w`。
+formal_zh: 用真实证据 `e` 限制认知可达关系（只保留满足 `e` 的场景 `v`）后，主体原有的所有知识全部保留，且必然获得关于证据 `e` 本身的新知识。
 formal_en: Restricting an epistemic relation via `UpdateRel R e w v := R w v ∧ e v` preserves all prior knowledge (`Box R p w → Box (UpdateRel R e) p w`) and yields `Box (UpdateRel R e) e w`.
 @end
 -/

@@ -21,6 +21,7 @@
 
 | 卷次 | 这一卷在回答什么问题？ | 直接阅读 |
 | :--- | :--- | :--- |
+| **第零卷** | **开始之前：基本概念与记号** —— 讲清什么是可能世界、命题与 `p v`、相近关系、自反性、传递性与模态视野。 | [中文版](book/zh/vol0-foundations.md) · [English](book/en/vol0-foundations.md) |
 | **第一卷** | **我们凭什么说自己“知道”？** —— 从停摆的钟说起，重新理解可靠知识、认知谦逊与诚实面对证据。 | [中文版](book/zh/vol1-epistemology.md) · [English](book/en/vol1-epistemology.md) |
 | **第二卷** | **怎样的世界才算“更好”？** —— 为什么不能拿一个人的尊严去换多数人的快乐，以及犯错之后该如何补救。 | [中文版](book/zh/vol2-ethics.md) · [English](book/en/vol2-ethics.md) |
 | **第三卷** | **看不清未来时，人该怎么负责任地行动？** —— 风险面前的谨慎、“故意不看”的责任，以及为什么诚实对话比独断更接近真相。 | [中文版](book/zh/vol3-epistemic-ethics.md) · [English](book/en/vol3-epistemic-ethics.md) |

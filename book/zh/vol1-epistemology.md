@@ -21,9 +21,9 @@
 <details>
 <summary>查看形式化陈述与 Lean 4 机检证明（核心概念 · 零 sorry）</summary>
 
-- **形式化陈述**：给定刻画“处境相近性”的自反关系 `Close`，主体在现实世界 `w` 对命题 `p` 拥有安全知识，当且仅当主体在 `w` 相信 `p`，且对一切与 `w` 相近的世界 `v`，凡主体相信 `p` 必有 `p v`。
+- **形式化陈述**：给定满足自反性（0.2）的“相近关系” `Close`，主体在现实场景 `w` 对命题 `p`（0.1）拥有安全知识，当且仅当：主体在 `w` 相信 `p`，且在所有与 `w` 相近的场景 `v` 中，凡主体相信 `p` 时，命题 `p` 在场景 `v` 中必然成立（Lean 记作 `p v`）。
 - **Lean 标识符**：`Ethica.System.SafeKnowledge`
-- **逻辑前置依赖**：无（起点）
+- **逻辑前置依赖**：`0.1`, `0.2`
 - **公理审计**：显式公理 / 概念定义（已通过 Lean 4 类型检查）
 - **源码位置**：[`Ethica/System/Epistemology.lean#L14`](../../Ethica/System/Epistemology.lean#L14)
 
@@ -71,7 +71,7 @@ theorem safe_knowledge_is_factive {W : Type u} (F : SafetyFrame W)
 <details>
 <summary>查看形式化陈述与 Lean 4 机检证明（推论 · 零 sorry）</summary>
 
-- **形式化陈述**：若存在与现实相近的世界 `v` 满足主体相信 `p` 而 `¬ p v`，则主体在 `w` 不具有关于 `p` 的安全知识：`¬ SafeKnowledge F Bel p w`。
+- **形式化陈述**：若存在与现实场景 `w` 相近的场景 `v`，满足主体在 `v` 中相信 `p` 但命题 `p` 在 `v` 中不成立，则主体在 `w` 不具有关于 `p` 的安全知识。
 - **Lean 标识符**：`Ethica.System.safe_knowledge_excludes_lucky_guess`
 - **逻辑前置依赖**：`D1.1`
 - **公理审计**：纯构造性证明（零经典公理、零 sorry）
@@ -105,7 +105,7 @@ theorem safe_knowledge_excludes_lucky_guess {W : Type u} (F : SafetyFrame W)
 
 - **形式化陈述**：在自反且对称但不要求传递的 ±1 误差安全框架 `marginSafetyFrame` 上，构造反模型证出 `SafeKnowledge p s0` 成立，而二阶安全知识 `SafeKnowledge (SafeKnowledge p) s0` 不成立。
 - **Lean 标识符**：`Ethica.System.fallibilist_humility`
-- **逻辑前置依赖**：`D1.1`
+- **逻辑前置依赖**：`0.3`, `D1.1`
 - **公理审计**：依赖 Lean 标准公理：`propext`, `Classical.choice`（零 sorry）
 - **源码位置**：[`Ethica/System/Epistemology.lean#L114`](../../Ethica/System/Epistemology.lean#L114)
 
@@ -143,9 +143,9 @@ theorem fallibilist_humility :
 <details>
 <summary>查看形式化陈述与 Lean 4 机检证明（推论 · 零 sorry）</summary>
 
-- **形式化陈述**：以真实证据 `e` 限制认知可达关系（`UpdateRel R e w v := R w v ∧ e v`）后，既有知识得以保持（`Box R p w → Box (UpdateRel R e) p w`）且必获新知 `Box (UpdateRel R e) e w`。
+- **形式化陈述**：用真实证据 `e` 限制认知可达关系（只保留满足 `e` 的场景 `v`）后，主体原有的所有知识全部保留，且必然获得关于证据 `e` 本身的新知识。
 - **Lean 标识符**：`Ethica.System.evidence_update_preserves_and_gains`
-- **逻辑前置依赖**：`D1.1`
+- **逻辑前置依赖**：`0.4`, `D1.1`
 - **公理审计**：纯构造性证明（零经典公理、零 sorry）
 - **源码位置**：[`Ethica/System/Epistemology.lean#L184`](../../Ethica/System/Epistemology.lean#L184)
 

@@ -21,6 +21,7 @@ In **ethica-lean**, every chapter is compiled directly from Lean 4 sources into 
 
 | Volume | The Question It Answers | Read Now |
 | :--- | :--- | :--- |
+| **Vol. 0** | **Basic Concepts & Notation** — Possible worlds, propositions (`p v`), closeness, reflexivity, transitivity, and modal operators. | [English](book/en/vol0-foundations.md) · [中文](book/zh/vol0-foundations.md) |
 | **Vol. I** | **What Does It Mean to Truly Know?** — From a stopped clock to reliable knowledge, humility, and honest evidence. | [English](book/en/vol1-epistemology.md) · [中文](book/zh/vol1-epistemology.md) |
 | **Vol. II** | **What Makes One World Better Than Another?** — Why dignity cannot be traded for majority pleasure, and how ethics guides repair after mistakes. | [English](book/en/vol2-ethics.md) · [中文](book/zh/vol2-ethics.md) |
 | **Vol. III** | **How Should We Act When We Cannot Be Certain?** — Precaution under risk, accountability for willful ignorance, and why honest dialogue sharpens truth. | [English](book/en/vol3-epistemic-ethics.md) · [中文](book/zh/vol3-epistemic-ethics.md) |

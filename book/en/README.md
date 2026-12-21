@@ -8,6 +8,15 @@
 
 ## Table of Contents
 
+### [Volume 0: Before We Begin — Basic Concepts & Notation](vol0-foundations.md) (4 sections)
+
+Just as Euclid begins by defining points and lines, four short sections explain the four building blocks used throughout this book: possible worlds and propositions, closeness and reflexivity, why human perception breaks transitivity, and universal vs. existential modalities.
+
+- **0.1** · [What Are "Possible Worlds" and "Propositions"?](vol0-foundations.md)
+- **0.2** · [What Are "Closeness Relations" and "Reflexivity"?](vol0-foundations.md)
+- **0.3** · [What Is "Transitivity"—and Why Do Human Senses Break It?](vol0-foundations.md)
+- **0.4** · ["Holding Across All Relevant Scenarios" vs. "Existing as a Possibility"](vol0-foundations.md)
+
 ### [Volume I: What Does It Mean to Truly Know?](vol1-epistemology.md) (5 sections)
 
 Starting from a stopped clock: why doesn't a lucky guess count as knowledge? If finite minds can never guarantee infallibility, how do we steadily approach truth? Four clear steps build a grounded account of reliable knowledge, humility, and evidence.

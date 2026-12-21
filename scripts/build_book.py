@@ -30,6 +30,14 @@ ENTRY_BLOCK_RE = re.compile(r"/-\s*\n@entry\s*\n(.*?)\n@end\s*\n-/", re.DOTALL)
 
 VOLUMES = [
     (
+        "0",
+        "vol0-foundations.md",
+        "第零卷：开始之前——全书的基本概念与记号",
+        "Volume 0: Before We Begin — Basic Concepts & Notation",
+        "就像《几何原本》开篇先界定什么是点、线、面一样，这一卷用四小节日常语言讲清全书底层反复用到的四个基本工具：什么是“可能世界”、什么是“相近关系”与“自反性”、为什么现实感官常不满足“传递性”，以及怎样表达“一切相关处境下都成立”。读完这四小节，后文所有折叠卡片里的形式化表述都会一目了然。",
+        "Just as Euclid begins by defining points and lines, four short sections explain the four building blocks used throughout this book: possible worlds and propositions, closeness and reflexivity, why human perception breaks transitivity, and universal vs. existential modalities.",
+    ),
+    (
         "I",
         "vol1-epistemology.md",
         "第一卷：我们凭什么说自己“知道”？",
@@ -431,6 +439,7 @@ def render_blueprint(entries: List[Entry]) -> str:
     ]
 
     vol_names = {
+        "0": 'subgraph VOL0["Vol. 0: Basic Concepts & Notation"]',
         "A": 'subgraph AUD["Appendix: Historical Thought Experiments"]',
         "I": 'subgraph VOL1["Vol. I: What Does It Mean to Know?"]',
         "II": 'subgraph VOL2["Vol. II: What Makes a World Better?"]',
@@ -443,7 +452,7 @@ def render_blueprint(entries: List[Entry]) -> str:
     def node_id(eid: str) -> str:
         return "N_" + eid.replace(".", "_")
 
-    for vid in ["A", "I", "II", "III"]:
+    for vid in ["0", "A", "I", "II", "III"]:
         if vid not in by_vol:
             continue
         lines.append(f"  {vol_names[vid]}")
