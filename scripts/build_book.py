@@ -42,7 +42,7 @@ VOLUMES = [
         "vol1-epistemology.md",
         "第一卷：我们凭什么说自己“知道”？",
         "Volume I: What Does It Mean to Truly Know?",
-        "从一块停摆的钟说起：为什么“恰好猜对”不算知识？如果人永远无法保证自己绝不出错，我们又该如何稳步接近真相？这一卷不靠空泛口号，而是用四步清晰的推理，把“可靠知识”“认知谦逊”和“证据成长”搭成一个站得住脚的起点。",
+        "从一块停摆的钟说起：为什么恰好猜对不算知识？如果人永远无法保证自己绝不出错，我们又该如何稳步接近真相？这一卷用四步清晰的推理，把可靠知识、认知谦逊和证据更新连接成一个站得住脚的起点。",
         "Starting from a stopped clock: why doesn't a lucky guess count as knowledge? If finite minds can never guarantee infallibility, how do we steadily approach truth? Four clear steps build a grounded account of reliable knowledge, humility, and evidence.",
     ),
     (
@@ -254,9 +254,9 @@ def format_axioms_badge(e: Entry, lang: str) -> str:
     if e.kind in ("axiom", "definition"):
         return "显式公理 / 概念定义（已通过 Lean 4 类型检查）" if lang == "zh" else "Explicit axiom/definition (Lean 4 type-checked)"
     if not e.axioms:
-        return "纯构造性证明（零经典公理、零 sorry）" if lang == "zh" else "Purely constructive (zero classical axioms, zero sorry)"
+        return "纯构造性证明（不依赖经典公理）" if lang == "zh" else "Purely constructive (no classical axioms)"
     ax_str = ", ".join(f"`{a}`" for a in e.axioms)
-    return f"依赖 Lean 标准公理：{ax_str}（零 sorry）" if lang == "zh" else f"Depends on Lean axioms: {ax_str} (zero sorry)"
+    return f"依赖 Lean 标准公理：{ax_str}" if lang == "zh" else f"Depends on Lean axioms: {ax_str}"
 
 
 def render_entry_block(e: Entry, lang: str, rel_prefix: str = "../..") -> List[str]:
@@ -277,9 +277,9 @@ def render_entry_block(e: Entry, lang: str, rel_prefix: str = "../..") -> List[s
     out.append(eprose)
     out.append("")
     summary = (
-        f"查看形式化陈述与 Lean 4 机检证明（{k_label} · 零 sorry）"
+        f"查看形式化陈述与 Lean 4 证明（{k_label}）"
         if lang == "zh"
-        else f"Inspect formal statement & Lean 4 proof ({k_label} · 0 sorry)"
+        else f"Inspect formal statement & Lean 4 proof ({k_label})"
     )
     out.append("<details>")
     out.append(f"<summary>{summary}</summary>")
@@ -336,7 +336,7 @@ def render_full_book(by_vol: Dict[str, List[Entry]], lang: str) -> str:
             "",
             "# Ethica：一本写给普通人读、并由计算机验证的哲学小书",
             "",
-            "你不需要懂任何数学符号或编程语言就能读完这本书。正文只讲清日常语言里能听懂的道理；如果你对某一条结论的严密性产生怀疑，随时可以点开它下方的折叠卡片，查看零 `sorry` 的 Lean 4 机器证明。",
+            "阅读这本书不需要数学符号或编程基础。正文只用日常语言讲清每一步道理；如果想核对某条结论的推理结构，点开它下方的折叠栏即可看到对应的 Lean 4 证明。",
             "",
             "[分卷目录](README.md) · [English Complete Book](../en/FULL_BOOK.md) · [全体系依赖蓝图](../BLUEPRINT.md)",
             "",
@@ -349,7 +349,7 @@ def render_full_book(by_vol: Dict[str, List[Entry]], lang: str) -> str:
             "",
             "# Ethica: A Readable Philosophy Book Verified by Machine",
             "",
-            "No logic notation or programming background is required to read this book. Every section is written in plain prose; whenever you want to inspect the deductive skeleton, expand the verification card underneath to see the zero-`sorry` Lean 4 proof.",
+            "No logic notation or programming background is required to read this book. Every section is written in plain prose; expand the collapsible block underneath any section to inspect its Lean 4 proof.",
             "",
             "[Chapter Index](README.md) · [中文通读版](../zh/FULL_BOOK.md) · [System Blueprint](../BLUEPRINT.md)",
             "",
@@ -430,7 +430,7 @@ def render_blueprint(entries: List[Entry]) -> str:
         "# System Dependency Blueprint & Axiom Audit Ledger",
         "# 全体系公理依赖蓝图与机检账本",
         "",
-        "> Every node below is live-verified against Lean 4 (`lake env lean`) with **zero `sorry`**.",
+        "> Every node below is verified against Lean 4 (`lake env lean`).",
         "",
         "## 1. Philosophical Architecture DAG (Mermaid)",
         "",
@@ -481,7 +481,7 @@ def render_blueprint(entries: List[Entry]) -> str:
     lines.extend([
         "```",
         "",
-        "## 2. Machine-Checked Axiom Audit Ledger (零 `sorry` 核验账本)",
+        "## 2. Machine-Checked Axiom Audit Ledger (公理依赖账本)",
         "",
         "| ID | Volume | Kind | Title (ZH / EN) | Lean Axiom Footprint | Source |",
         "| :--- | :---: | :---: | :--- | :--- | :--- |",
@@ -527,7 +527,7 @@ def main() -> None:
     entries = load_entries()
     print(f"[build_book] Parsed {len(entries)} @entry nodes from Ethica/")
     verify_with_lean(entries)
-    print(f"[build_book] Lean 4 verification passed for all {len(entries)} nodes (0 sorry).")
+    print(f"[build_book] Lean 4 verification passed for all {len(entries)} nodes.")
 
     by_vol: Dict[str, List[Entry]] = {}
     for e in entries:

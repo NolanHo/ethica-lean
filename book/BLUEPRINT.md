@@ -3,7 +3,7 @@
 # System Dependency Blueprint & Axiom Audit Ledger
 # 全体系公理依赖蓝图与机检账本
 
-> Every node below is live-verified against Lean 4 (`lake env lean`) with **zero `sorry`**.
+> Every node below is verified against Lean 4 (`lake env lean`).
 
 ## 1. Philosophical Architecture DAG (Mermaid)
 
@@ -75,13 +75,13 @@ flowchart TD
   N_A6 -. motivates .-> N_D2_1
 ```
 
-## 2. Machine-Checked Axiom Audit Ledger (零 `sorry` 核验账本)
+## 2. Machine-Checked Axiom Audit Ledger (公理依赖账本)
 
 | ID | Volume | Kind | Title (ZH / EN) | Lean Axiom Footprint | Source |
 | :--- | :---: | :---: | :--- | :--- | :--- |
 | **0.1** | 0 | Core Concept | 什么是“可能世界”与“命题”？<br>_What Are "Possible Worlds" and "Propositions"?_ | Type-checked def/axiom | [`Modal.lean#L10`](../Ethica/Core/Modal.lean#L10) |
 | **0.2** | 0 | Core Concept | 什么是“相近关系”与“自反性”？<br>_What Are "Closeness Relations" and "Reflexivity"?_ | Type-checked def/axiom | [`Modal.lean#L102`](../Ethica/Core/Modal.lean#L102) |
-| **0.3** | 0 | Core Concept | 什么是“传递性”？为什么现实中的感官常常不满足它？<br>_What Is "Transitivity"—and Why Do Human Senses Break It?_ | Type-checked def/axiom | [`Modal.lean#L129`](../Ethica/Core/Modal.lean#L129) |
+| **0.3** | 0 | Core Concept | 什么是“传递性”？为什么现实中的感官常常不满足它？<br>_What Is "Transitivity"—and Why Do Human Senses Break It?_ | Type-checked def/axiom | [`Modal.lean#L133`](../Ethica/Core/Modal.lean#L133) |
 | **0.4** | 0 | Core Concept | 什么是“在一切相关处境下都成立”与“存在某种可能”？<br>_"Holding Across All Relevant Scenarios" vs. "Existing as a Possibility"_ | Type-checked def/axiom | [`Modal.lean#L58`](../Ethica/Core/Modal.lean#L58) |
 | **D1.1** | I | Core Concept | 知道一件事，不只是这一次恰好猜对<br>_Knowing Means More Than Guessing Right Once_ | Type-checked def/axiom | [`Epistemology.lean#L14`](../Ethica/System/Epistemology.lean#L14) |
 | **E1.1** | I | Conclusion | 凡是真正的知识，必然是真的<br>_What You Truly Know Cannot Be False_ | **Constructive (0 axioms)** | [`Epistemology.lean#L54`](../Ethica/System/Epistemology.lean#L54) |

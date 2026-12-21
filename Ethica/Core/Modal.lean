@@ -16,14 +16,14 @@ lean_name: Ethica.Core.WorldProp
 depends: []
 title_zh: 什么是“可能世界”与“命题”？
 title_en: What Are "Possible Worlds" and "Propositions"?
-thesis_zh: 哲学里的“可能世界”不是科幻平行宇宙，而是一种可能发生的完整场景；“命题”就是判断某句话在每个场景里是真是假的规则。
-thesis_en: A "possible world" is simply a complete scenario that could occur, and a "proposition" is a rule that tells us whether a statement is true or false in each scenario.
+thesis_zh: “可能世界”指的就是世界可能处于的某种状态，或者可能发生的某种情况；“命题”则是判断某句话在每种情况下是真是假的规则。
+thesis_en: A "possible world" simply means a state the world might be in, or a situation that might occur; a "proposition" is a rule telling us whether a statement holds in each state.
 prose_zh: |
-  在日常说话里，我们经常做假设：“假如今天下午下雨”、“假如那块挂钟没停”、“假如工厂偷偷排了废水”。逻辑学把每一种这样完整设想出来的处境，称为一个**可能世界**（常简记为字母 `w` 或 `v`）。
+  在日常思考里，我们经常设想各种情况：“假如今天下午下雨”、“假如挂钟昨晚停了”、“假如排放的废水有毒”。哲学和逻辑学里常说的“可能世界”（通常用字母 `w` 或 `v` 表示），指的就是**世界可能处于的某种状态，或者可能发生的某种情况**。
 
-  那么，什么叫一个**命题**（常记为 `p`）？比如“现在是中午十二点”。它在一个场景里可能是真的，在另一个场景里可能是假的。因此，在形式化系统里，我们把命题定义为一把检验尺：你把任意一个场景交进去，它就回答“在这个场景里，这件事是真的还是假的”。
+  那么，什么叫一个**命题**（常记为 `p`）？比如“现在是中午十二点”。这句话在某种状态下为真，在另一种状态下为假。因此在形式系统里，命题被写成一条规则：给它任意一种状态，它回答这句话在该状态下是真是假。
 
-  顺带一提一个 Lean 语言的记号习惯：数学里把函数作用在参数上通常加括号写成 `p(v)`，而 Lean 沿用函数式语言传统，**省略括号、直接用空格隔开**，写成 `p v`。以后在折叠卡片的代码里看到 `p v`，直接把它读成“**命题 `p` 在场景 `v` 中成立**”即可。
+  顺带说明一个 Lean 的书写习惯：数学里常把函数加括号写成 `p(v)`，而 Lean 省略括号、直接用空格隔开，写成 `p v`。在折叠栏的代码里看到 `p v`，直接读作“**命题 `p` 在状态 `v` 下成立**”即可。
 prose_en: |
   In everyday thought we constantly entertain scenarios: "what if it rains this afternoon?", "what if the wall clock had stopped?", "what if the runoff is toxic?" Logic calls each such complete scenario a **possible world** (usually written `w` or `v`).
 
@@ -115,11 +115,15 @@ prose_zh: |
 
   我们故意不把这把尺子写死成某一个具体例子，因为无论讨论挂钟、树高还是医学化验，都可以套用同一套推理。
 
-  那么，什么叫**自反性（Reflexive）**？其实只有一句大白话：**任何场景自己一定和自己相近**（现实本身当然在“与现实相近的范围”之内）。别看它像句废话，计算机校验极其严格——只有明确写下这条底线，机器才允许我们从“所有相近场景里都为真”推导出“在眼下的现实里也必然为真”。
-prose_en: |
-  Whenever we ask "what if things had been slightly different?", we need a criterion marking which alternative scenarios are **close** or **indistinguishable** from where we stand—such as glancing at a clock one minute later, or a tree being one inch taller. Logic models this criterion as a binary **relation** between worlds.
+  那么，什么叫**自反性（Reflexive）**？意思很简单：**任何状态自己一定和自己相近**（现实本身当然落在“与现实相近的范围”之内）。只有明确写下这一条，形式推演才允许我们从“所有相近状态下都为真”推出“在眼下的现实状态中也一定为真”。
 
-  **Reflexivity** is the simplest possible baseline on such a relation: **every scenario counts as close to itself**. It sounds obvious, yet a proof checker refuses to assume it silently—without reflexivity, knowing something holds in all "nearby" worlds would not even guarantee it holds in the actual world.
+  这里有必要坦诚指出形式化方法的边界：抽象逻辑只规定“相近关系”需要满足哪些结构性质，却**无法凭空规定现实中到底多近才算“足够近”**。在具体问题里，什么情况算相近，仍需要依赖各领域的经验标准（例如仪器的测量误差、医学上的风险阈值）以及人类自身的理性判断来划定。形式体系的作用，是在边界划定之后，保证从前提到结论的推演严密无误。
+prose_en: |
+  Whenever we ask "what if things had been slightly different?", we need a criterion marking which alternative states are **close** or **indistinguishable** from where we stand—such as glancing at a clock one minute later, or a tree being one inch taller. Logic models this criterion as a binary **relation** between states.
+
+  **Reflexivity** states the baseline requirement that **every state counts as close to itself**. Without stating it explicitly, a proof checker will not let us infer that what holds in all nearby states also holds in the actual state.
+
+  Note an important boundary of formalization: logic specifies the structural rules a closeness relation obeys, but it cannot by itself empirically determine *how close is close enough* in real life. Setting that threshold still relies on domain evidence (such as measurement error or risk standards) and human judgment.
 formal_zh: 二元关系 `R : W → W → Prop` 满足自反性（`IsReflexive R`），当且仅当对一切世界 `w`，均有 `R w w` 成立（每个世界皆与自身相关）。
 formal_en: A binary relation `R : W → W → Prop` is reflexive (`IsReflexive R`) iff `∀ w, R w w`.
 @end

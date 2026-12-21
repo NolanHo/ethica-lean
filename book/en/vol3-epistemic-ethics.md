@@ -15,12 +15,12 @@ A common excuse for recklessness is: "Nobody knows for sure that anything bad wi
 Put Volume I's bounded knowledge together with Volume II's dignity boundary, and the flaw becomes clear. Imagine a doctor choosing between a thoroughly safe treatment and an untested drug that could be fatal under realistic conditions. Even without knowing for certain how this patient will react, the safe choice guarantees protection while the gamble introduces a foreseeable risk of grave harm. Uncertainty calls for precaution, not reckless betting.
 
 <details>
-<summary>Inspect formal statement & Lean 4 proof (Conclusion · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Conclusion)</summary>
 
 - **Formal Statement**：In any reflexive `EpistemicDecision`, `EpistemicallySafe D safeAct w` and `ForeseeableRisk D riskyAct w` imply `D.SafeOutcome safeAct w ∧ ¬ EpistemicallySafe D riskyAct w`.
 - **Lean Identifier**：`Ethica.System.precautionary_duty_under_uncertainty`
 - **Logical Dependencies**：`E1.1`, `M2.2`
-- **Axiom Audit**：Purely constructive (zero classical axioms, zero sorry)
+- **Axiom Audit**：Purely constructive (no classical axioms)
 - **Source**：[`Ethica/System/EpistemicEthics.lean#L37`](../../Ethica/System/EpistemicEthics.lean#L37)
 
 ```lean
@@ -46,12 +46,12 @@ Suppose a factory manager suspects chemical runoff might be toxic, and the lab r
 We must sharply separate two kinds of ignorance: excusable human limits after honest inquiry, and *willful ignorance*—deliberately staying in the dark to manufacture plausible deniability. Whenever an available truthful check would have revealed the harm, acting without checking both inflicts real harm and carries foreseeable risk.
 
 <details>
-<summary>Inspect formal statement & Lean 4 proof (Conclusion · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Conclusion)</summary>
 
 - **Formal Statement**：If truthful evidence `e w` would establish `Box (UpdateRel D.KRel e) (mNot (D.SafeOutcome a)) w`, then `¬ D.SafeOutcome a w ∧ ForeseeableRisk D a w`.
 - **Lean Identifier**：`Ethica.System.willful_ignorance_no_excuse`
 - **Logical Dependencies**：`E1.4`, `EM3.1`
-- **Axiom Audit**：Purely constructive (zero classical axioms, zero sorry)
+- **Axiom Audit**：Purely constructive (no classical axioms)
 - **Source**：[`Ethica/System/EpistemicEthics.lean#L73`](../../Ethica/System/EpistemicEthics.lean#L73)
 
 ```lean
@@ -75,12 +75,12 @@ Volume I established that every individual perspective is limited. How should fi
 Picture two observers watching a valley from opposite ridges: one can rule out smoke on the north side, the other on the south side. When they honestly pool their observations, reality still remains consistent with their joint view, and every fact known to either observer is preserved in their shared picture. Honest dialogue is not just polite—it is structurally superior to solitary certainty.
 
 <details>
-<summary>Inspect formal statement & Lean 4 proof (Conclusion · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Conclusion)</summary>
 
 - **Formal Statement**：For reflexive epistemic relations `R_A` and `R_B`, `PooledRel R_A R_B` remains reflexive and preserves every proposition known under `R_A` or `R_B`.
 - **Lean Identifier**：`Ethica.System.rational_dialogue_epistemic_synergy`
 - **Logical Dependencies**：`E1.3`, `E1.4`
-- **Axiom Audit**：Purely constructive (zero classical axioms, zero sorry)
+- **Axiom Audit**：Purely constructive (no classical axioms)
 - **Source**：[`Ethica/System/EpistemicEthics.lean#L109`](../../Ethica/System/EpistemicEthics.lean#L109)
 
 ```lean

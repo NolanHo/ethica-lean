@@ -2,7 +2,7 @@
 
 # Ethica：一本写给普通人读、并由计算机验证的哲学小书
 
-你不需要懂任何数学符号或编程语言就能读完这本书。正文只讲清日常语言里能听懂的道理；如果你对某一条结论的严密性产生怀疑，随时可以点开它下方的折叠卡片，查看零 `sorry` 的 Lean 4 机器证明。
+阅读这本书不需要数学符号或编程基础。正文只用日常语言讲清每一步道理；如果想核对某条结论的推理结构，点开它下方的折叠栏即可看到对应的 Lean 4 证明。
 
 [分卷目录](README.md) · [English Complete Book](../en/FULL_BOOK.md) · [全体系依赖蓝图](../BLUEPRINT.md)
 
@@ -14,16 +14,16 @@
 
 ## 0.1 · 什么是“可能世界”与“命题”？
 
-> **哲学里的“可能世界”不是科幻平行宇宙，而是一种可能发生的完整场景；“命题”就是判断某句话在每个场景里是真是假的规则。**
+> **“可能世界”指的就是世界可能处于的某种状态，或者可能发生的某种情况；“命题”则是判断某句话在每种情况下是真是假的规则。**
 
-在日常说话里，我们经常做假设：“假如今天下午下雨”、“假如那块挂钟没停”、“假如工厂偷偷排了废水”。逻辑学把每一种这样完整设想出来的处境，称为一个**可能世界**（常简记为字母 `w` 或 `v`）。
+在日常思考里，我们经常设想各种情况：“假如今天下午下雨”、“假如挂钟昨晚停了”、“假如排放的废水有毒”。哲学和逻辑学里常说的“可能世界”（通常用字母 `w` 或 `v` 表示），指的就是**世界可能处于的某种状态，或者可能发生的某种情况**。
 
-那么，什么叫一个**命题**（常记为 `p`）？比如“现在是中午十二点”。它在一个场景里可能是真的，在另一个场景里可能是假的。因此，在形式化系统里，我们把命题定义为一把检验尺：你把任意一个场景交进去，它就回答“在这个场景里，这件事是真的还是假的”。
+那么，什么叫一个**命题**（常记为 `p`）？比如“现在是中午十二点”。这句话在某种状态下为真，在另一种状态下为假。因此在形式系统里，命题被写成一条规则：给它任意一种状态，它回答这句话在该状态下是真是假。
 
-顺带一提一个 Lean 语言的记号习惯：数学里把函数作用在参数上通常加括号写成 `p(v)`，而 Lean 沿用函数式语言传统，**省略括号、直接用空格隔开**，写成 `p v`。以后在折叠卡片的代码里看到 `p v`，直接把它读成“**命题 `p` 在场景 `v` 中成立**”即可。
+顺带说明一个 Lean 的书写习惯：数学里常把函数加括号写成 `p(v)`，而 Lean 省略括号、直接用空格隔开，写成 `p v`。在折叠栏的代码里看到 `p v`，直接读作“**命题 `p` 在状态 `v` 下成立**”即可。
 
 <details>
-<summary>查看形式化陈述与 Lean 4 机检证明（核心概念 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 证明（核心概念）</summary>
 
 - **形式化陈述**：将可能世界集合 `W` 上的命题 `WorldProp W` 定义为从世界到真值命题的函数 `W → Prop`；记号 `p v` 表示命题 `p` 在世界 `v` 中成立（即 `p(v)`）。
 - **Lean 标识符**：`Ethica.Core.WorldProp`
@@ -44,10 +44,12 @@ abbrev WorldProp (W : Type u) := W → Prop
 
 我们故意不把这把尺子写死成某一个具体例子，因为无论讨论挂钟、树高还是医学化验，都可以套用同一套推理。
 
-那么，什么叫**自反性（Reflexive）**？其实只有一句大白话：**任何场景自己一定和自己相近**（现实本身当然在“与现实相近的范围”之内）。别看它像句废话，计算机校验极其严格——只有明确写下这条底线，机器才允许我们从“所有相近场景里都为真”推导出“在眼下的现实里也必然为真”。
+那么，什么叫**自反性（Reflexive）**？意思很简单：**任何状态自己一定和自己相近**（现实本身当然落在“与现实相近的范围”之内）。只有明确写下这一条，形式推演才允许我们从“所有相近状态下都为真”推出“在眼下的现实状态中也一定为真”。
+
+这里有必要坦诚指出形式化方法的边界：抽象逻辑只规定“相近关系”需要满足哪些结构性质，却**无法凭空规定现实中到底多近才算“足够近”**。在具体问题里，什么情况算相近，仍需要依赖各领域的经验标准（例如仪器的测量误差、医学上的风险阈值）以及人类自身的理性判断来划定。形式体系的作用，是在边界划定之后，保证从前提到结论的推演严密无误。
 
 <details>
-<summary>查看形式化陈述与 Lean 4 机检证明（核心概念 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 证明（核心概念）</summary>
 
 - **形式化陈述**：二元关系 `R : W → W → Prop` 满足自反性（`IsReflexive R`），当且仅当对一切世界 `w`，均有 `R w w` 成立（每个世界皆与自身相关）。
 - **Lean 标识符**：`Ethica.Core.IsReflexive`
@@ -71,13 +73,13 @@ def IsReflexive  : Prop := ∀ w, R w w
 记住这个非常直观的现象：它正是第一卷中证明“我们可能知道一件事，却不能百分之百确信自己知道”（认知谦逊）的关键钥匙。
 
 <details>
-<summary>查看形式化陈述与 Lean 4 机检证明（核心概念 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 证明（核心概念）</summary>
 
 - **形式化陈述**：二元关系 `R` 满足传递性（`IsTransitive R`），当且仅当对一切世界 `w, v, u`，若 `R w v` 且 `R v u`，必有 `R w u`；在模态逻辑中它等价于正自省公理 `□p → □□p`（见 `axiom_4_iff_transitive`）。
 - **Lean 标识符**：`Ethica.Core.IsTransitive`
 - **逻辑前置依赖**：`0.2`
 - **公理审计**：显式公理 / 概念定义（已通过 Lean 4 类型检查）
-- **源码位置**：[`Ethica/Core/Modal.lean#L129`](../../Ethica/Core/Modal.lean#L129)
+- **源码位置**：[`Ethica/Core/Modal.lean#L133`](../../Ethica/Core/Modal.lean#L133)
 
 ```lean
 def IsTransitive : Prop := ∀ w v u, R w v → R v u → R w u
@@ -97,7 +99,7 @@ def IsTransitive : Prop := ∀ w v u, R w v → R v u → R w u
 整本书横跨认知哲学与伦理学，底层用的其实都是这一对朴素工具。
 
 <details>
-<summary>查看形式化陈述与 Lean 4 机检证明（核心概念 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 证明（核心概念）</summary>
 
 - **形式化陈述**：给定世界集合 `W` 上的二元关系 `R`，定义全称模态算子 `Box R p w := ∀ v, R w v → p v`（对所有从 `w` 可达的 `v`，`p` 均成立）与存在模态算子 `Dia R p w := ∃ v, R w v ∧ p v`（存在从 `w` 可达的 `v` 使 `p` 成立）。
 - **Lean 标识符**：`Ethica.Core.Box`
@@ -115,11 +117,11 @@ def Box (R : W → W → Prop) (p : WorldProp W) : WorldProp W :=
 
 # 第一卷：我们凭什么说自己“知道”？
 
-从一块停摆的钟说起：为什么“恰好猜对”不算知识？如果人永远无法保证自己绝不出错，我们又该如何稳步接近真相？这一卷不靠空泛口号，而是用四步清晰的推理，把“可靠知识”“认知谦逊”和“证据成长”搭成一个站得住脚的起点。
+从一块停摆的钟说起：为什么恰好猜对不算知识？如果人永远无法保证自己绝不出错，我们又该如何稳步接近真相？这一卷用四步清晰的推理，把可靠知识、认知谦逊和证据更新连接成一个站得住脚的起点。
 
 ## D1.1 · 知道一件事，不只是这一次恰好猜对
 
-> **真正的知识不是在眼下碰巧答对，而是即便换到稍有差异的相近处境里，你的判断依然不会出错。**
+> **真正的知识要求在眼下为真，也要求换到稍有差异的相近处境里依然不会轻易出错。**
 
 想象你抬头看客厅的挂钟，指针指在十二点整，于是你相信“现在是中午十二点”。凑巧的是，眼下确实是十二点——但这块钟其实昨天午夜就已经停了。
 
@@ -130,7 +132,7 @@ def Box (R : W → W → Prop) (p : WorldProp W) : WorldProp W :=
 因此，我们重新刻画“知识”：只有当一种判断不仅在此时此刻为真，而且在周围相近的情境下也足够可靠、不会轻易出错时，它才配得上被称为**可靠的知识**。
 
 <details>
-<summary>查看形式化陈述与 Lean 4 机检证明（核心概念 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 证明（核心概念）</summary>
 
 - **形式化陈述**：给定满足自反性（0.2）的“相近关系” `Close`，主体在现实场景 `w` 对命题 `p`（0.1）拥有安全知识，当且仅当：主体在 `w` 相信 `p`，且在所有与 `w` 相近的场景 `v` 中，凡主体相信 `p` 时，命题 `p` 在场景 `v` 中必然成立（Lean 记作 `p v`）。
 - **Lean 标识符**：`Ethica.System.SafeKnowledge`
@@ -149,17 +151,17 @@ def SafeKnowledge {W : Type u} (F : SafetyFrame W) (Bel : WorldProp W → WorldP
 
 > **只要一种判断满足“在相近处境中稳定可靠”，它所指向的事实就必然在现实中成立。**
 
-人们常说“我以为我知道，后来发现弄错了”——严格来说，那不是“曾经是知识后来变假了”，而是它从一开始就只是误信。
+人们常说“我以为我知道，后来发现弄错了”——严格来说，那意味着它从一开始就只是误信，从未成为过知识。
 
 按照上一节对可靠知识的刻画，我们甚至不需要把“必须为真”硬塞成一条额外规定：因为眼前的现实本身就是离现实最近的情况。既然你在一切相近处境里都不会错，你在现实此刻自然也不会错。可靠自然蕴含真实。
 
 <details>
-<summary>查看形式化陈述与 Lean 4 机检证明（推论 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 证明（推论）</summary>
 
 - **形式化陈述**：对任意满足自反性的安全框架，安全知识必然满足真理性：`SafeKnowledge F Bel p w → p w`。
 - **Lean 标识符**：`Ethica.System.safe_knowledge_is_factive`
 - **逻辑前置依赖**：`D1.1`
-- **公理审计**：纯构造性证明（零经典公理、零 sorry）
+- **公理审计**：纯构造性证明（不依赖经典公理）
 - **源码位置**：[`Ethica/System/Epistemology.lean#L54`](../../Ethica/System/Epistemology.lean#L54)
 
 ```lean
@@ -177,15 +179,15 @@ theorem safe_knowledge_is_factive {W : Type u} (F : SafetyFrame W)
 
 在投资、占卜或盲猜选择题里，人经常因为押对了结果，就误以为自己掌握了规律。
 
-这条推论把“结果恰好正确”和“真正知道”一刀切开：只要在稍微不同的相近情境中，你的同一套判断方式就会把你带进错误，那你此刻的正确就只是运气。知识考验的不是一次中奖，而是抗干扰的能力。
+这条推论将“结果恰好正确”与“真正知道”区分开来：只要在稍微不同的相近情境中，你的同一套判断方式就会把你带进错误，那你此刻的正确就只是运气。知识考验的是判断本身的稳定性，而不只是一次蒙对。
 
 <details>
-<summary>查看形式化陈述与 Lean 4 机检证明（推论 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 证明（推论）</summary>
 
 - **形式化陈述**：若存在与现实场景 `w` 相近的场景 `v`，满足主体在 `v` 中相信 `p` 但命题 `p` 在 `v` 中不成立，则主体在 `w` 不具有关于 `p` 的安全知识。
 - **Lean 标识符**：`Ethica.System.safe_knowledge_excludes_lucky_guess`
 - **逻辑前置依赖**：`D1.1`
-- **公理审计**：纯构造性证明（零经典公理、零 sorry）
+- **公理审计**：纯构造性证明（不依赖经典公理）
 - **源码位置**：[`Ethica/System/Epistemology.lean#L83`](../../Ethica/System/Epistemology.lean#L83)
 
 ```lean
@@ -209,15 +211,15 @@ theorem safe_knowledge_excludes_lucky_guess {W : Type u} (F : SafetyFrame W)
 
 但你能不能因此断定“我确定自己知道它不到 102 英寸”呢？不能！因为从你的眼睛看来，树完全有可能是 101 英寸；而如果它真是 101 英寸，你的误差范围就会延伸到 102 英寸，那样你就不再拥有可靠知识了。
 
-这就是**认知谦逊**的深层来由：承认自己会受限于判断边界，并不是放弃真理，而是诚实地知道，**“我对了”和“我绝对确定我对了”之间，永远隔着一层安全距离**。
+这就是**认知谦逊**的由来：承认判断存在误差边界，并不意味着放弃真理，而是诚实地意识到，“我判断对了”和“我确定无疑地知道自己对了”之间，总隔着一层安全距离。
 
 <details>
-<summary>查看形式化陈述与 Lean 4 机检证明（推论 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 证明（推论）</summary>
 
 - **形式化陈述**：在自反且对称但不要求传递的 ±1 误差安全框架 `marginSafetyFrame` 上，构造反模型证出 `SafeKnowledge p s0` 成立，而二阶安全知识 `SafeKnowledge (SafeKnowledge p) s0` 不成立。
 - **Lean 标识符**：`Ethica.System.fallibilist_humility`
 - **逻辑前置依赖**：`0.3`, `D1.1`
-- **公理审计**：依赖 Lean 标准公理：`propext`, `Classical.choice`（零 sorry）
+- **公理审计**：依赖 Lean 标准公理：`propext`, `Classical.choice`
 - **源码位置**：[`Ethica/System/Epistemology.lean#L114`](../../Ethica/System/Epistemology.lean#L114)
 
 ```lean
@@ -249,15 +251,15 @@ theorem fallibilist_humility :
 
 当然不是。想象你在破案：一开始有十个嫌疑人。每拿到一条真实可靠的线索，你就划掉几个不可能的人选。线索越多，剩下的可能性越少。
 
-这个朴素的过程藏着一条极其坚固的规律：划掉假想并不会推翻你之前已经确知的一切，同时，每一条真实线索本身都会立刻成为你新掌握的知识。人类的理性不是一步登天的全知，而是靠一条条真实证据不断收紧边界。
+这个朴素的过程遵循一条稳定的规律：划掉假想并不会推翻你之前已经确知的一切，同时，每一条真实线索本身都会立刻成为新掌握的知识。人类的理性靠一条条真实证据不断收紧误差范围，逐步接近事实。
 
 <details>
-<summary>查看形式化陈述与 Lean 4 机检证明（推论 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 证明（推论）</summary>
 
 - **形式化陈述**：用真实证据 `e` 限制认知可达关系（只保留满足 `e` 的场景 `v`）后，主体原有的所有知识全部保留，且必然获得关于证据 `e` 本身的新知识。
 - **Lean 标识符**：`Ethica.System.evidence_update_preserves_and_gains`
 - **逻辑前置依赖**：`0.4`, `D1.1`
-- **公理审计**：纯构造性证明（零经典公理、零 sorry）
+- **公理审计**：纯构造性证明（不依赖经典公理）
 - **源码位置**：[`Ethica/System/Epistemology.lean#L184`](../../Ethica/System/Epistemology.lean#L184)
 
 ```lean
@@ -290,7 +292,7 @@ theorem evidence_update_preserves_and_gains {W : Type u}
 2. **充实门槛**：高于基本尊严之上，还存在着真正丰盈、有意义、值得去过的生活水准，它与“刚刚好不算受苦的勉强存活”有着本质差别。
 
 <details>
-<summary>查看形式化陈述与 Lean 4 机检证明（出发点 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 证明（出发点）</summary>
 
 - **形式化陈述**：定义规范参数结构 `DignityStandards`，显式包含尊严底线 `dignityFloor`、繁荣门槛 `flourishingFloor` 及严格序关系 `dignityFloor < flourishingFloor`。
 - **Lean 标识符**：`Ethica.System.DignityStandards`
@@ -318,7 +320,7 @@ structure DignityStandards where
 - **第三顺位（增进总福利）**：只有前两道关都过关且不相上下时，才把大家的幸福加总，谁的总分高谁更好。
 
 <details>
-<summary>查看形式化陈述与 Lean 4 机检证明（核心概念 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 证明（核心概念）</summary>
 
 - **形式化陈述**：在 `DignityStandards` 上定义三层词典式道德排序 `DignityBetter S P Q`：先比全员尊严底线，次比繁荣门槛，最后在反稀释约束下比较总福利 `BetterTotal P Q`。
 - **Lean 标识符**：`Ethica.System.DignityBetter`
@@ -346,15 +348,15 @@ def DignityBetter (S : DignityStandards) (P Q : PosPopulation) : Prop :=
 
 哲学家帕菲特曾经提出过一个让功利主义者非常难堪的难题（见附录 A6）：如果你只看“幸福总分”，那么只要人足够多，哪怕每个人每天只比绝望多出微弱的一点点盼头，一千亿个这样的人加起来的“总分”，也会压过一百万个极度幸福、自由充实的人。
 
-这显然违背了我们对美好生活最起码的直觉。而在我们刚才确立的三步顺序里，计算机已经严格证明：**数量再大，也跨不过质量的门槛**。那个令人不安的“厌恶结论”，在这里被彻底挡在了门外。
+这显然违背了我们对美好生活的基本直觉。而在刚才确立的三步顺序里，我们可以严格证明：**数量再大，也跨不过质量的门槛**。那个“厌恶结论”因此被排除在体系之外。
 
 <details>
-<summary>查看形式化陈述与 Lean 4 机检证明（推论 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 证明（推论）</summary>
 
 - **形式化陈述**：对任意满足全员繁荣的群体 `A` 与任意全员低于繁荣门槛的群体 `Z`，恒有 `¬ DignityBetter S Z A`。
 - **Lean 标识符**：`Ethica.System.dignity_ethics_blocks_repugnant_conclusion`
 - **逻辑前置依赖**：`A2.1`, `D2.1`
-- **公理审计**：依赖 Lean 标准公理：`propext`, `Classical.choice`, `Quot.sound`（零 sorry）
+- **公理审计**：依赖 Lean 标准公理：`propext`, `Classical.choice`, `Quot.sound`
 - **源码位置**：[`Ethica/System/Ethics.lean#L102`](../../Ethica/System/Ethics.lean#L102)
 
 ```lean
@@ -392,15 +394,15 @@ theorem dignity_ethics_blocks_repugnant_conclusion
 
 科幻小说《离开奥梅拉斯的人》里有一个著名场景：一座无比富足快乐的完美城市，前提是地下室里必须关着一个终生受苦的孩子。
 
-如果道德只是一笔算术账，一万个人的幸福加起来轻而易举就能碾压一个孩子的痛苦，替罪羊就会显得“划算”。但本定理在体系最底层画下了一道不可逾越的红线：**人的尊严不是可以拿来凑总分的筹码**。哪怕只伤害一个无辜者的基本尊严，再庞大的集体红利也不能让这件事变得正当。
+如果道德只是一笔算术账，一万个人的幸福加起来很容易压过一个孩子的痛苦，牺牲少数人就会显得“划算”。本定理在体系底层确立了一条明确界限：**个体的基本尊严不能被当作凑总分的筹码**。哪怕只伤害一个无辜者的基本尊严，再庞大的集体红利也不能使这件事变得正当。
 
 <details>
-<summary>查看形式化陈述与 Lean 4 机检证明（推论 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 证明（推论）</summary>
 
 - **形式化陈述**：凡全员满足 `dignityFloor` 的群体 `Fair`，对任意存在成员低于 `dignityFloor` 的群体 `Exploit`，恒有 `DignityBetter S Fair Exploit`。
 - **Lean 标识符**：`Ethica.System.dignity_floor_protects_minority`
 - **逻辑前置依赖**：`A2.1`, `D2.1`
-- **公理审计**：纯构造性证明（零经典公理、零 sorry）
+- **公理审计**：纯构造性证明（不依赖经典公理）
 - **源码位置**：[`Ethica/System/Ethics.lean#L151`](../../Ethica/System/Ethics.lean#L151)
 
 ```lean
@@ -422,12 +424,12 @@ theorem dignity_floor_protects_minority
 现实中的人总会犯错。一套好用的伦理体系，必须能在“已经搞砸了”之后继续给人指路。在这里，只要我们按好坏顺序为各种处境排个名，那么无论你眼下已经偏离理想多远，只要手里还有有限个可选方案，就一定能挑出**当下最好的补救做法**，绝不会陷入逻辑死机。
 
 <details>
-<summary>查看形式化陈述与 Lean 4 机检证明（推论 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 证明（推论）</summary>
 
 - **形式化陈述**：对任意偏好模型 `M : PreferenceModel W` 及任意有限非空候选世界列表 `options`，必存在 `best ∈ options` 使得对所有 `u ∈ options` 均有 `M.rank u ≤ M.rank best`。
 - **Lean 标识符**：`Ethica.System.subideal_repair_always_exists`
 - **逻辑前置依赖**：`A2.1`
-- **公理审计**：依赖 Lean 标准公理：`propext`, `Classical.choice`, `Quot.sound`（零 sorry）
+- **公理审计**：依赖 Lean 标准公理：`propext`, `Classical.choice`, `Quot.sound`
 - **源码位置**：[`Ethica/System/Ethics.lean#L181`](../../Ethica/System/Ethics.lean#L181)
 
 ```lean
@@ -475,15 +477,15 @@ theorem subideal_repair_always_exists {W : Type u} (M : PreferenceModel W)
 
 把第一卷的“有限认知”和第二卷的“尊严底线”拼在一起，答案立刻变得无比清晰。假设医生面前有两种药：一种经过充分验证、在所有可能体质下都不会危及生命；另一种还没测清，在某些完全可能出现的体质下会致命。
 
-这时，即便医生“不确定”眼前这位病人会不会过敏，两种方案在道德上也绝不平等——安全方案在现实中必然守住底线，而冒险方案已经跨进了“可预见伤害”的红区。**不确定性不是免死金牌，反而是应当谨慎的理由。**
+这时，即便医生不确定眼前这位病人会不会过敏，两种方案在道德上依然不平等——安全方案在现实中能保住底线，冒险方案则带来了可预见的严重风险。不确定性应当促使我们更加谨慎，而不是成为冒险的理由。
 
 <details>
-<summary>查看形式化陈述与 Lean 4 机检证明（推论 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 证明（推论）</summary>
 
 - **形式化陈述**：在满足自反性（0.2）的认知决策模型 `D` 中，若行动 `safeAct` 在所有认知可能场景中皆安全，且 `riskyAct` 存在至少一个导致伤害的认知可能场景，则 `safeAct` 在现实场景中必然安全，而 `riskyAct` 不具备认知安全性。
 - **Lean 标识符**：`Ethica.System.precautionary_duty_under_uncertainty`
 - **逻辑前置依赖**：`E1.1`, `M2.2`
-- **公理审计**：纯构造性证明（零经典公理、零 sorry）
+- **公理审计**：纯构造性证明（不依赖经典公理）
 - **源码位置**：[`Ethica/System/EpistemicEthics.lean#L37`](../../Ethica/System/EpistemicEthics.lean#L37)
 
 ```lean
@@ -513,12 +515,12 @@ theorem precautionary_duty_under_uncertainty {W : Type u} {Act : Type v}
 本定理表明，只要那份真实证据一旦查看就会揭示伤害，你的行动就既在事实上造成了伤害，也在你原本的认知边界内构成了可预见风险——装睡的人，躲不掉“应当去查明”的责任。
 
 <details>
-<summary>查看形式化陈述与 Lean 4 机检证明（推论 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 证明（推论）</summary>
 
 - **形式化陈述**：若证据 `e` 在现实场景 `w` 为真，且引入证据 `e` 后即可确知行动 `a` 必然导致尊严伤害，则行动 `a` 在现实中必然造成伤害，且在主体原有认知范围内即已构成可预见风险。
 - **Lean 标识符**：`Ethica.System.willful_ignorance_no_excuse`
 - **逻辑前置依赖**：`E1.4`, `EM3.1`
-- **公理审计**：纯构造性证明（零经典公理、零 sorry）
+- **公理审计**：纯构造性证明（不依赖经典公理）
 - **源码位置**：[`Ethica/System/EpistemicEthics.lean#L73`](../../Ethica/System/EpistemicEthics.lean#L73)
 
 ```lean
@@ -546,12 +548,12 @@ theorem willful_ignorance_no_excuse {W : Type u} {Act : Type v}
 这不只是礼貌或美德，而是有限理性者逼近真理的**结构优势**——开放、诚实的理性对话，天生就比任何单一个体的独断更接近真相。
 
 <details>
-<summary>查看形式化陈述与 Lean 4 机检证明（推论 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 证明（推论）</summary>
 
 - **形式化陈述**：设两个主体持有自反认知关系 `R_A` 与 `R_B`，其联合关系 `PooledRel R_A R_B w v := R_A w v ∧ R_B w v` 仍保持自反，且同时蕴含双方各自的全部原有知识。
 - **Lean 标识符**：`Ethica.System.rational_dialogue_epistemic_synergy`
 - **逻辑前置依赖**：`E1.3`, `E1.4`
-- **公理审计**：纯构造性证明（零经典公理、零 sorry）
+- **公理审计**：纯构造性证明（不依赖经典公理）
 - **源码位置**：[`Ethica/System/EpistemicEthics.lean#L109`](../../Ethica/System/EpistemicEthics.lean#L109)
 
 ```lean
@@ -582,17 +584,17 @@ theorem rational_dialogue_epistemic_synergy {W : Type u}
 
 从柏拉图开始，哲学家们一直沿用一套直观公式：只要你相信一件事、这件事是真的、并且你有正当理由相信它，你就“知道”它。
 
-1963 年，哲学家盖梯尔（以及更早的罗素）举出了一个让整个哲学界拍案的例子：你看着客厅一向很准的挂钟指在十二点，便相信现在是正午。巧合的是，此刻确实是正午——只是挂钟昨天半夜就停摆了。
+1963 年，哲学家盖梯尔（以及更早的罗素）举出了一个著名的反例：你看着客厅一向很准的挂钟指在十二点，便相信现在是正午。巧合的是，此刻确实是正午——只是挂钟昨天半夜就停摆了。
 
 三个条件你全都满足了，可你显然只是撞了大运。我们在计算机里用三个可能场景严格验证了这个反例：它直接促使我们在第一卷里放弃旧定义，改用“在相近处境里依然可靠”来重新定义知识。
 
 <details>
-<summary>查看形式化陈述与 Lean 4 机检证明（反例检验 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 证明（反例检验）</summary>
 
 - **形式化陈述**：构造 3-世界停摆之钟反模型 `clockFrame`，证明存在命题 `isNoon` 在 `luckyStop` 处满足 `JTB` 但不满足 `Knows`，从而证伪 `∀ p w, JTB p w → Knows p w`。
 - **Lean 标识符**：`Ethica.Epistemology.jtb_does_not_imply_knowledge`
 - **逻辑前置依赖**：无（起点）
-- **公理审计**：纯构造性证明（零经典公理、零 sorry）
+- **公理审计**：纯构造性证明（不依赖经典公理）
 - **源码位置**：[`Ethica/Audits/Gettier.lean#L82`](../../Ethica/Audits/Gettier.lean#L82)
 
 ```lean
@@ -614,12 +616,12 @@ theorem jtb_does_not_imply_knowledge :
 可你仔细一想：一旦有人知道了“它是真的，且没人知道它”，那他就同时知道了“它是真的”和“没人知道它”——这立刻自相矛盾！因此，在经典逻辑里，居然根本不可能存在“尚未被知道的真理”。这个令人震撼的悖论提醒我们，必须以更谦逊的有限理性来看待人类认知的边界。
 
 <details>
-<summary>查看形式化陈述与 Lean 4 机检证明（悖论警示 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 证明（悖论警示）</summary>
 
 - **形式化陈述**：在满足真理性、合取分配律与矛盾不可实现规则的抽象认知-模态系统 `FitchSystem` 中，可知性原则 `∀ p w, p w → ◇ K p w` 必然推出全知 `∀ p w, p w → K p w`（Lean 审计显示该推演依赖经典排中律 `Classical.choice`）。
 - **Lean 标识符**：`Ethica.Epistemology.fitch_omniscience_collapse`
 - **逻辑前置依赖**：无（起点）
-- **公理审计**：依赖 Lean 标准公理：`propext`, `Classical.choice`, `Quot.sound`（零 sorry）
+- **公理审计**：依赖 Lean 标准公理：`propext`, `Classical.choice`, `Quot.sound`
 - **源码位置**：[`Ethica/Audits/FitchParadox.lean#L57`](../../Ethica/Audits/FitchParadox.lean#L57)
 
 ```lean
@@ -646,12 +648,12 @@ theorem fitch_omniscience_collapse
 这个清晰的三步反例，正是第一卷《认知谦逊定理》的直接来源。
 
 <details>
-<summary>查看形式化陈述与 Lean 4 机检证明（反例检验 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 证明（反例检验）</summary>
 
 - **形式化陈述**：构造 3-状态误差链 `HeightWorld`（自反、对称但非传递），证出在 `h100` 处 `Box marginRel under102` 成立而 `Box marginRel (Box marginRel under102)` 不成立，从而证伪无条件 KK 原理。
 - **Lean 标识符**：`Ethica.Epistemology.kk_fails_without_transitivity`
 - **逻辑前置依赖**：无（起点）
-- **公理审计**：依赖 Lean 标准公理：`propext`, `Classical.choice`（零 sorry）
+- **公理审计**：依赖 Lean 标准公理：`propext`, `Classical.choice`
 - **源码位置**：[`Ethica/Audits/MooreAndKK.lean#L101`](../../Ethica/Audits/MooreAndKK.lean#L101)
 
 ```lean
@@ -673,12 +675,12 @@ theorem kk_fails_without_transitivity :
 我们用计算机严格验证了这一点：哪怕把现实世界的所有客观事实完全冻结不变，人们依然可以合乎逻辑地建立起两套截然相反的规范标准——一套要求去做某件事，另一套禁止去做同一件事。正因为如此，本体系第二卷从一开始就坦诚写明自己的两条价值公理，绝不拿“事实”假装“应当”。
 
 <details>
-<summary>查看形式化陈述与 Lean 4 机检证明（反例检验 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 证明（反例检验）</summary>
 
 - **形式化陈述**：冻结事实世界 `w` 的全部描述性前提 `FactualPremises w`，对任意偶然命题 `p`，构造两个合法道义框架 `F1`、`F2` 分别满足 `Obligatory F1 p w` 与 `Forbidden F2 p w`，证伪纯事实向规范应当的普遍蕴含。
 - **Lean 标识符**：`Ethica.Ethics.hume_guillotine`
 - **逻辑前置依赖**：无（起点）
-- **公理审计**：纯构造性证明（零经典公理、零 sorry）
+- **公理审计**：纯构造性证明（不依赖经典公理）
 - **源码位置**：[`Ethica/Audits/HumeGuillotine.lean#L44`](../../Ethica/Audits/HumeGuillotine.lean#L44)
 
 ```lean
@@ -712,12 +714,12 @@ theorem hume_guillotine {W : Type u}
 我们在同一份代码里不仅重现了这个崩溃，还演示了真正的出路：把世界按“最好 → 犯错后的次优补救 → 最差”排个名次，四句话立刻和谐共存——这正是第二卷《补救义务定理》的起点。
 
 <details>
-<summary>查看形式化陈述与 Lean 4 机检证明（反例检验 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 证明（反例检验）</summary>
 
 - **形式化陈述**：证明在任意标准道义框架 `DeonticFrame` 中，`O(help) ∧ O(help → tell) ∧ (¬help → O(¬tell)) ∧ ¬help` 联合导出 `False`；并构造 4-世界偏好模型 `chisholmModel` 证明四者在二元条件义务 `DyadicOught` 下同时成立。
 - **Lean 标识符**：`Ethica.Ethics.chisholm_paradox_sdl_inconsistent`
 - **逻辑前置依赖**：无（起点）
-- **公理审计**：纯构造性证明（零经典公理、零 sorry）
+- **公理审计**：纯构造性证明（不依赖经典公理）
 - **源码位置**：[`Ethica/Audits/ChisholmParadox.lean#L37`](../../Ethica/Audits/ChisholmParadox.lean#L37)
 
 ```lean
@@ -741,19 +743,19 @@ theorem chisholm_paradox_sdl_inconsistent {W : Type u} (F : DeonticFrame W)
 
 如果用分数来衡量社会有多好，普通人最容易想到两种办法：要么算**总分**（总功利主义），要么算**平均分**（平均功利主义）。
 
-哲学家德里克·帕菲特展示了这两个办法各自令人窒息的漏洞，我们也把它们全部放进了计算机验证：
+哲学家德里克·帕菲特指出了这两种办法各自严重的缺陷，我们也把它们放进了形式检验：
 - **算总分的问题（厌恶结论）**：不管一个社会有多幸福，只要把另一个世界的人口堆得足够庞大，哪怕每人每天只比绝望高出微弱的一丁点，总分也一定会碾压前者；
 - **算平均分的问题**：如果一个幸福社会的平均分是 100 分，新加入一个生活非常美满（90 分）的人，竟然会拉低平均分、让社会在道德上“变差”；更荒唐的是，给一个充满痛苦的负分社会（-10 分）再添一个同样在受苦的人（-5 分），平均分竟然上升了！
 
 纯算术的两种出口都被堵死了，这正是我们在第二卷中引入“尊严底线与繁荣门槛”的真正原因。
 
 <details>
-<summary>查看形式化陈述与 Lean 4 机检证明（悖论警示 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 证明（悖论警示）</summary>
 
 - **形式化陈述**：证明在总功利主义下对任意群体 `A` 与正数 `ε > 0` 均存在全员福利为 `ε` 的群体 `Z` 满足 `BetterTotal Z A`；并在同一模块中证出平均功利主义的 `average_util_penalizes_happy_addition` 与 `average_util_sadistic_conclusion`。
 - **Lean 标识符**：`Ethica.Ethics.parfit_repugnant_conclusion`
 - **逻辑前置依赖**：无（起点）
-- **公理审计**：依赖 Lean 标准公理：`propext`, `Classical.choice`, `Quot.sound`（零 sorry）
+- **公理审计**：依赖 Lean 标准公理：`propext`, `Classical.choice`, `Quot.sound`
 - **源码位置**：[`Ethica/Audits/ParfitRepugnant.lean#L55`](../../Ethica/Audits/ParfitRepugnant.lean#L55)
 
 ```lean
@@ -781,12 +783,12 @@ theorem parfit_repugnant_conclusion (A : PosPopulation) (ε : Nat) (hε : 0 < ε
 你用来占便宜的规则，在普遍化之后亲手摧毁了它自己赖以成功的土壤。有趣的是，用计算机验证康德的这段推理时，机器还顺手帮我们把康德隐藏的两条社会制度前提（借贷依赖信任、普遍欺骗摧毁信任）清清楚楚地摆到了桌面上。
 
 <details>
-<summary>查看形式化陈述与 Lean 4 机检证明（推论 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 证明（推论）</summary>
 
 - **形式化陈述**：在包含信任依赖性与普遍欺骗摧毁信任两项显式制度公理的 `PromiseInstitution` 结构上，证明 `¬ PassesUniversalizability I .falsePromise`，并给出 `honest_promise_is_universalizable` 作为非空自洽验证。
 - **Lean 标识符**：`Ethica.Ethics.kant_false_promise_self_defeating`
 - **逻辑前置依赖**：无（起点）
-- **公理审计**：纯构造性证明（零经典公理、零 sorry）
+- **公理审计**：纯构造性证明（不依赖经典公理）
 - **源码位置**：[`Ethica/Audits/KantianUniversal.lean#L58`](../../Ethica/Audits/KantianUniversal.lean#L58)
 
 ```lean

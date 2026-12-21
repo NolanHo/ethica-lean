@@ -8,7 +8,7 @@ Just as Euclid begins by defining points and lines, four short sections explain 
 
 ## 0.1 · What Are "Possible Worlds" and "Propositions"?
 
-> **A "possible world" is simply a complete scenario that could occur, and a "proposition" is a rule that tells us whether a statement is true or false in each scenario.**
+> **A "possible world" simply means a state the world might be in, or a situation that might occur; a "proposition" is a rule telling us whether a statement holds in each state.**
 
 In everyday thought we constantly entertain scenarios: "what if it rains this afternoon?", "what if the wall clock had stopped?", "what if the runoff is toxic?" Logic calls each such complete scenario a **possible world** (usually written `w` or `v`).
 
@@ -17,7 +17,7 @@ A **proposition** (`p`)—such as "it is currently noon"—is simply a truth tes
 One small Lean notation note: instead of writing `p(v)` with parentheses, Lean uses a space and writes `p v`. Whenever you see `p v` inside a proof card, simply read it as **"proposition `p` holds in scenario `v`."**
 
 <details>
-<summary>Inspect formal statement & Lean 4 proof (Core Concept · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Core Concept)</summary>
 
 - **Formal Statement**：Defines `WorldProp W := W → Prop`; the juxtaposition `p v` means proposition `p` holds at world `v`.
 - **Lean Identifier**：`Ethica.Core.WorldProp`
@@ -34,12 +34,14 @@ abbrev WorldProp (W : Type u) := W → Prop
 
 > **A "relation" marks which alternative scenarios lie close to our current one; "reflexivity" states the baseline truism that every scenario is close to itself.**
 
-Whenever we ask "what if things had been slightly different?", we need a criterion marking which alternative scenarios are **close** or **indistinguishable** from where we stand—such as glancing at a clock one minute later, or a tree being one inch taller. Logic models this criterion as a binary **relation** between worlds.
+Whenever we ask "what if things had been slightly different?", we need a criterion marking which alternative states are **close** or **indistinguishable** from where we stand—such as glancing at a clock one minute later, or a tree being one inch taller. Logic models this criterion as a binary **relation** between states.
 
-**Reflexivity** is the simplest possible baseline on such a relation: **every scenario counts as close to itself**. It sounds obvious, yet a proof checker refuses to assume it silently—without reflexivity, knowing something holds in all "nearby" worlds would not even guarantee it holds in the actual world.
+**Reflexivity** states the baseline requirement that **every state counts as close to itself**. Without stating it explicitly, a proof checker will not let us infer that what holds in all nearby states also holds in the actual state.
+
+Note an important boundary of formalization: logic specifies the structural rules a closeness relation obeys, but it cannot by itself empirically determine *how close is close enough* in real life. Setting that threshold still relies on domain evidence (such as measurement error or risk standards) and human judgment.
 
 <details>
-<summary>Inspect formal statement & Lean 4 proof (Core Concept · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Core Concept)</summary>
 
 - **Formal Statement**：A binary relation `R : W → W → Prop` is reflexive (`IsReflexive R`) iff `∀ w, R w w`.
 - **Lean Identifier**：`Ethica.Core.IsReflexive`
@@ -61,13 +63,13 @@ Line up three color swatches: light blue, medium blue, and dark blue. Your eye c
 **Transitivity** would force light and dark to look identical too. Real human perception has small margins of error, which is why closeness and indistinguishability are *not* transitive—the exact key behind Volume I's Theorem of Epistemic Humility.
 
 <details>
-<summary>Inspect formal statement & Lean 4 proof (Core Concept · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Core Concept)</summary>
 
 - **Formal Statement**：`IsTransitive R := ∀ w v u, R w v → R v u → R w u`; in modal correspondence theory it holds iff `□p → □□p` (`axiom_4_iff_transitive`).
 - **Lean Identifier**：`Ethica.Core.IsTransitive`
 - **Logical Dependencies**：`0.2`
 - **Axiom Audit**：Explicit axiom/definition (Lean 4 type-checked)
-- **Source**：[`Ethica/Core/Modal.lean#L129`](../../Ethica/Core/Modal.lean#L129)
+- **Source**：[`Ethica/Core/Modal.lean#L133`](../../Ethica/Core/Modal.lean#L133)
 
 ```lean
 def IsTransitive : Prop := ∀ w v u, R w v → R v u → R w u
@@ -83,7 +85,7 @@ Once a relevance relation picks out which alternative scenarios matter from our 
 - **Existential view (`Dia`)**: holds in *at least one* relevant scenario—capturing epistemic possibility, foreseeable risk, and moral permission.
 
 <details>
-<summary>Inspect formal statement & Lean 4 proof (Core Concept · 0 sorry)</summary>
+<summary>Inspect formal statement & Lean 4 proof (Core Concept)</summary>
 
 - **Formal Statement**：Given relation `R` on `W`, `Box R p w := ∀ v, R w v → p v` and `Dia R p w := ∃ v, R w v ∧ p v`.
 - **Lean Identifier**：`Ethica.Core.Box`

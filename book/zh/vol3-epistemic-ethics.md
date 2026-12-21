@@ -14,15 +14,15 @@
 
 把第一卷的“有限认知”和第二卷的“尊严底线”拼在一起，答案立刻变得无比清晰。假设医生面前有两种药：一种经过充分验证、在所有可能体质下都不会危及生命；另一种还没测清，在某些完全可能出现的体质下会致命。
 
-这时，即便医生“不确定”眼前这位病人会不会过敏，两种方案在道德上也绝不平等——安全方案在现实中必然守住底线，而冒险方案已经跨进了“可预见伤害”的红区。**不确定性不是免死金牌，反而是应当谨慎的理由。**
+这时，即便医生不确定眼前这位病人会不会过敏，两种方案在道德上依然不平等——安全方案在现实中能保住底线，冒险方案则带来了可预见的严重风险。不确定性应当促使我们更加谨慎，而不是成为冒险的理由。
 
 <details>
-<summary>查看形式化陈述与 Lean 4 机检证明（推论 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 证明（推论）</summary>
 
 - **形式化陈述**：在满足自反性（0.2）的认知决策模型 `D` 中，若行动 `safeAct` 在所有认知可能场景中皆安全，且 `riskyAct` 存在至少一个导致伤害的认知可能场景，则 `safeAct` 在现实场景中必然安全，而 `riskyAct` 不具备认知安全性。
 - **Lean 标识符**：`Ethica.System.precautionary_duty_under_uncertainty`
 - **逻辑前置依赖**：`E1.1`, `M2.2`
-- **公理审计**：纯构造性证明（零经典公理、零 sorry）
+- **公理审计**：纯构造性证明（不依赖经典公理）
 - **源码位置**：[`Ethica/System/EpistemicEthics.lean#L37`](../../Ethica/System/EpistemicEthics.lean#L37)
 
 ```lean
@@ -52,12 +52,12 @@ theorem precautionary_duty_under_uncertainty {W : Type u} {Act : Type v}
 本定理表明，只要那份真实证据一旦查看就会揭示伤害，你的行动就既在事实上造成了伤害，也在你原本的认知边界内构成了可预见风险——装睡的人，躲不掉“应当去查明”的责任。
 
 <details>
-<summary>查看形式化陈述与 Lean 4 机检证明（推论 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 证明（推论）</summary>
 
 - **形式化陈述**：若证据 `e` 在现实场景 `w` 为真，且引入证据 `e` 后即可确知行动 `a` 必然导致尊严伤害，则行动 `a` 在现实中必然造成伤害，且在主体原有认知范围内即已构成可预见风险。
 - **Lean 标识符**：`Ethica.System.willful_ignorance_no_excuse`
 - **逻辑前置依赖**：`E1.4`, `EM3.1`
-- **公理审计**：纯构造性证明（零经典公理、零 sorry）
+- **公理审计**：纯构造性证明（不依赖经典公理）
 - **源码位置**：[`Ethica/System/EpistemicEthics.lean#L73`](../../Ethica/System/EpistemicEthics.lean#L73)
 
 ```lean
@@ -85,12 +85,12 @@ theorem willful_ignorance_no_excuse {W : Type u} {Act : Type v}
 这不只是礼貌或美德，而是有限理性者逼近真理的**结构优势**——开放、诚实的理性对话，天生就比任何单一个体的独断更接近真相。
 
 <details>
-<summary>查看形式化陈述与 Lean 4 机检证明（推论 · 零 sorry）</summary>
+<summary>查看形式化陈述与 Lean 4 证明（推论）</summary>
 
 - **形式化陈述**：设两个主体持有自反认知关系 `R_A` 与 `R_B`，其联合关系 `PooledRel R_A R_B w v := R_A w v ∧ R_B w v` 仍保持自反，且同时蕴含双方各自的全部原有知识。
 - **Lean 标识符**：`Ethica.System.rational_dialogue_epistemic_synergy`
 - **逻辑前置依赖**：`E1.3`, `E1.4`
-- **公理审计**：纯构造性证明（零经典公理、零 sorry）
+- **公理审计**：纯构造性证明（不依赖经典公理）
 - **源码位置**：[`Ethica/System/EpistemicEthics.lean#L109`](../../Ethica/System/EpistemicEthics.lean#L109)
 
 ```lean

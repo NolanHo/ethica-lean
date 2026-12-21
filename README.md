@@ -3,7 +3,7 @@
 # ethica-lean
 
 **A Readable Philosophy Book Verified by Machine (Lean 4)**  
-*No symbolic notation required to read · Expand any section to inspect its zero-`sorry` Lean 4 proof*
+*Readable in plain prose · Expand any section to inspect its Lean 4 proof*
 
 **English** | [简体中文](README.zh-CN.md) | **[Read the Book (EN)](book/en/FULL_BOOK.md)** | **[一页通读中文书](book/zh/FULL_BOOK.md)** | [Dependency Blueprint](book/BLUEPRINT.md)
 
@@ -17,7 +17,7 @@ Philosophy should be clear enough for any curious reader to enjoy, yet rigorous 
 
 In **ethica-lean**, every chapter is compiled directly from Lean 4 sources into **two layers**:
 - **Main text (visible to everyone)**: Plain prose, everyday examples, and zero logical symbols—read it like a short philosophical book.
-- **Verification card (collapsed under each section)**: Click to reveal the formal logical statement, live `#print axioms` audit, and zero-`sorry` Lean 4 proof.
+- **Verification block (collapsed under each section)**: Click to reveal the formal statement, axiom dependencies, and Lean 4 proof.
 
 | Volume | The Question It Answers | Read Now |
 | :--- | :--- | :--- |
@@ -36,7 +36,7 @@ Want to read straight through? Open **[`book/en/FULL_BOOK.md`](book/en/FULL_BOOK
 Inspired by Spinoza's *Ethica, ordine geometrico demonstrata*, every proposition lives in pure Lean 4 (`Ethica/`, zero external dependencies) alongside its bilingual narrative. Running `python3 scripts/build_book.py`:
 
 1. Verifies every Lean declaration with `lake env lean` and extracts `#print axioms`.
-2. Rejects any `sorryAx` immediately—no unproved claim can enter the book.
+2. Ensures every theorem is completely proved before compiling the book.
 3. Compiles the English and Chinese chapters, single-page books, and Mermaid dependency DAG automatically.
 
 ---
@@ -46,7 +46,7 @@ Inspired by Spinoza's *Ethica, ordine geometrico demonstrata*, every proposition
 Requires [elan / Lean 4](https://lean-lang.org/) (`leanprover/lean4:v4.37.1`) and Python 3.
 
 ```bash
-# 1. Verify all Lean 4 proofs (zero sorry)
+# 1. Verify all Lean 4 proofs
 lake build
 
 # 2. Audit axioms and regenerate readable bilingual books + blueprint

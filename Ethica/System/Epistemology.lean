@@ -20,7 +20,7 @@ lean_name: Ethica.System.SafeKnowledge
 depends: [0.1, 0.2]
 title_zh: 知道一件事，不只是这一次恰好猜对
 title_en: Knowing Means More Than Guessing Right Once
-thesis_zh: 真正的知识不是在眼下碰巧答对，而是即便换到稍有差异的相近处境里，你的判断依然不会出错。
+thesis_zh: 真正的知识要求在眼下为真，也要求换到稍有差异的相近处境里依然不会轻易出错。
 thesis_en: Genuine knowledge is not getting lucky once; it is holding a belief that would not easily have been wrong in closely similar situations.
 prose_zh: |
   想象你抬头看客厅的挂钟，指针指在十二点整，于是你相信“现在是中午十二点”。凑巧的是，眼下确实是十二点——但这块钟其实昨天午夜就已经停了。
@@ -63,7 +63,7 @@ title_en: What You Truly Know Cannot Be False
 thesis_zh: 只要一种判断满足“在相近处境中稳定可靠”，它所指向的事实就必然在现实中成立。
 thesis_en: If a belief is stable across all situations close to reality, then it must be true in reality itself.
 prose_zh: |
-  人们常说“我以为我知道，后来发现弄错了”——严格来说，那不是“曾经是知识后来变假了”，而是它从一开始就只是误信。
+  人们常说“我以为我知道，后来发现弄错了”——严格来说，那意味着它从一开始就只是误信，从未成为过知识。
 
   按照上一节对可靠知识的刻画，我们甚至不需要把“必须为真”硬塞成一条额外规定：因为眼前的现实本身就是离现实最近的情况。既然你在一切相近处境里都不会错，你在现实此刻自然也不会错。可靠自然蕴含真实。
 prose_en: |
@@ -94,7 +94,7 @@ thesis_en: Even if your belief happens to match the facts today, the mere presen
 prose_zh: |
   在投资、占卜或盲猜选择题里，人经常因为押对了结果，就误以为自己掌握了规律。
 
-  这条推论把“结果恰好正确”和“真正知道”一刀切开：只要在稍微不同的相近情境中，你的同一套判断方式就会把你带进错误，那你此刻的正确就只是运气。知识考验的不是一次中奖，而是抗干扰的能力。
+  这条推论将“结果恰好正确”与“真正知道”区分开来：只要在稍微不同的相近情境中，你的同一套判断方式就会把你带进错误，那你此刻的正确就只是运气。知识考验的是判断本身的稳定性，而不只是一次蒙对。
 prose_en: |
   In markets, guesses, and bad arguments, people routinely mistake a lucky outcome for genuine insight.
 
@@ -129,7 +129,7 @@ prose_zh: |
 
   但你能不能因此断定“我确定自己知道它不到 102 英寸”呢？不能！因为从你的眼睛看来，树完全有可能是 101 英寸；而如果它真是 101 英寸，你的误差范围就会延伸到 102 英寸，那样你就不再拥有可靠知识了。
 
-  这就是**认知谦逊**的深层来由：承认自己会受限于判断边界，并不是放弃真理，而是诚实地知道，**“我对了”和“我绝对确定我对了”之间，永远隔着一层安全距离**。
+  这就是**认知谦逊**的由来：承认判断存在误差边界，并不意味着放弃真理，而是诚实地意识到，“我判断对了”和“我确定无疑地知道自己对了”之间，总隔着一层安全距离。
 prose_en: |
   Suppose you judge a tree's height by eye with a margin of error of ±1 inch: you cannot tell 100 from 101, or 101 from 102, though you can tell 100 from 102.
 
@@ -197,7 +197,7 @@ prose_zh: |
 
   当然不是。想象你在破案：一开始有十个嫌疑人。每拿到一条真实可靠的线索，你就划掉几个不可能的人选。线索越多，剩下的可能性越少。
 
-  这个朴素的过程藏着一条极其坚固的规律：划掉假想并不会推翻你之前已经确知的一切，同时，每一条真实线索本身都会立刻成为你新掌握的知识。人类的理性不是一步登天的全知，而是靠一条条真实证据不断收紧边界。
+  这个朴素的过程遵循一条稳定的规律：划掉假想并不会推翻你之前已经确知的一切，同时，每一条真实线索本身都会立刻成为新掌握的知识。人类的理性靠一条条真实证据不断收紧误差范围，逐步接近事实。
 prose_en: |
   If finite minds are neither omniscient nor infallible, is seeking truth hopeless?
 

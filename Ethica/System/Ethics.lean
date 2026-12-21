@@ -113,7 +113,7 @@ thesis_en: No matter how massive a population grows, a world of people barely ge
 prose_zh: |
   哲学家帕菲特曾经提出过一个让功利主义者非常难堪的难题（见附录 A6）：如果你只看“幸福总分”，那么只要人足够多，哪怕每个人每天只比绝望多出微弱的一点点盼头，一千亿个这样的人加起来的“总分”，也会压过一百万个极度幸福、自由充实的人。
 
-  这显然违背了我们对美好生活最起码的直觉。而在我们刚才确立的三步顺序里，计算机已经严格证明：**数量再大，也跨不过质量的门槛**。那个令人不安的“厌恶结论”，在这里被彻底挡在了门外。
+  这显然违背了我们对美好生活的基本直觉。而在刚才确立的三步顺序里，我们可以严格证明：**数量再大，也跨不过质量的门槛**。那个“厌恶结论”因此被排除在体系之外。
 prose_en: |
   Derek Parfit famously showed (Appendix A6) that pure Total Utilitarianism forces an eerie verdict: a vast world of billions whose lives are barely worth living must rank above a thriving society of deeply happy people, simply because tiny positives add up.
 
@@ -162,7 +162,7 @@ thesis_en: A fair arrangement that preserves everyone's dignity always beats an 
 prose_zh: |
   科幻小说《离开奥梅拉斯的人》里有一个著名场景：一座无比富足快乐的完美城市，前提是地下室里必须关着一个终生受苦的孩子。
 
-  如果道德只是一笔算术账，一万个人的幸福加起来轻而易举就能碾压一个孩子的痛苦，替罪羊就会显得“划算”。但本定理在体系最底层画下了一道不可逾越的红线：**人的尊严不是可以拿来凑总分的筹码**。哪怕只伤害一个无辜者的基本尊严，再庞大的集体红利也不能让这件事变得正当。
+  如果道德只是一笔算术账，一万个人的幸福加起来很容易压过一个孩子的痛苦，牺牲少数人就会显得“划算”。本定理在体系底层确立了一条明确界限：**个体的基本尊严不能被当作凑总分的筹码**。哪怕只伤害一个无辜者的基本尊严，再庞大的集体红利也不能使这件事变得正当。
 prose_en: |
   Ursula K. Le Guin's story *The Ones Who Walk Away from Omelas* imagines a blissful city whose prosperity depends on the misery of a single locked-away child.
 
